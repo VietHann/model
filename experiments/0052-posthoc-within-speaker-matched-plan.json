@@ -1,0 +1,19 @@
+{
+  "analysis_id": "0052-posthoc-within-speaker-matched-activation-sensitivity",
+  "registered_utc_date": "2026-11-29",
+  "status": "plan_frozen_before_matched_trace_analysis",
+  "relationship_to_primary_experiment": "Post-hoc sensitivity analysis of the already completed 0052 parent-only run. It does not replace the preregistered analysis and will not be used for tuning.",
+  "question": "Do the exact-vs-non-exact activation RMS differences persist when comparison is restricted to utterance pairs from the same speaker?",
+  "pairing_rule": "Within each of the 30 speakers, use that speaker's two preregistered utterances only if one normalized transcript is exact and the other is non-exact. Include every such mixed-outcome speaker; exclude no pair based on activation values, duration, transcript length, or error type.",
+  "measurements": [
+    "For each included speaker pair, calculate non-exact minus exact RMS for every encoder layer and for mean predictor-output RMS.",
+    "Report the count of included pairs and signed/absolute differences in audio duration and normalized reference word count to show residual matching quality.",
+    "Summarize paired-speaker mean differences and 20,000 paired-speaker bootstrap 95% intervals, resampling included speakers with replacement using seed 20261129."
+  ],
+  "interpretation_limits": [
+    "This is post-hoc sensitivity analysis on the same FLEURS discovery cohort, not independent replication.",
+    "Within-speaker pairing does not fully control utterance length, phonetic content, or error type; report the residual duration and reference-length differences.",
+    "Report the complete encoder-layer profile. Do not select a layer, make causal claims, or use results to tune a model."
+  ],
+  "retention": "Use local manifest and per-item trace only. Publish paired aggregate summaries; do not publish speaker IDs, audio, references, hypotheses, or item-level activations."
+}
