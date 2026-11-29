@@ -17,6 +17,12 @@
 
 All audio is processed locally. No audio or transcripts from these corpora are sent to an external LLM. The official FLEURS test split was evaluated once in experiment 0040 and must not be reused for tuning. The VIVOS official test split was used once in experiment 0036; it must not be reused for tuning. The DNU-ViSpeech and VietMed test splits were each used once for preregistered frozen-candidate evaluation. The VIVOS license is non-commercial/share-alike; use this dataset only for academic research under its stated terms.
 
+## FPT Open Speech Dataset (FOSD), official Mendeley version 4
+
+- Source: [official Mendeley Data record](https://data.mendeley.com/datasets/k9sxg2twv4/4), DOI `10.17632/k9sxg2twv4.4`. The record declares CC BY 4.0 and describes 25,921 Vietnamese clips compiled from three sub-datasets (about 30 hours). Cite FPT Corporation and the DOI when using the corpus.
+- Experiment 0042 preregistered a full-release comparison of frozen candidate 0008 against its parent before downloading the official archive. Preparation verifies the official archive SHA-256, checks all transcript/audio inventory links, confirms duplicate archive entries are byte-identical, and materializes one local audio file per transcript row. The release has no held-out test split or speaker IDs, so report full-corpus point estimates only and make no speaker-level uncertainty claim.
+- This mixed-source release is a diagnostic, not independent speaker-disjoint test evidence. Data quality and model pretraining overlap are unknown. Do not tune or promote candidate 0008 from this one-time comparison. Audio, transcripts, and per-item hypotheses remain local; the repository contains only source hashes and aggregate metrics.
+
 
 - Experiment 0031 preregistered checking shard 00000 for additional fresh speakers. It contained 3,887 rows across 15 speakers, all represented in prior manifests; no new speaker cohort was selected. The temporary shard download was deleted without extracting audio.
 
