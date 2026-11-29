@@ -250,6 +250,8 @@ def main():
                         help="Optional saved additive vector for joiner.output_linear.bias")
     parser.add_argument("--trace-json", type=str, default=None,
                         help="Optional path for compact encoder and per-frame joiner-logit traces (greedy only)")
+    parser.add_argument("--trace-encoder-layers-json", type=str, default=None,
+                        help="Optional per-item RMS summaries for every Zipformer encoder layer")
     parser.add_argument("--trace-counterfactual-bias-patch", type=str, default=None,
                         help="Compute counterfactual argmaxes by adding this vector to traced baseline logits; weights are not changed")
     parser.add_argument(
@@ -349,6 +351,8 @@ def main():
 
     trace_bias_patch = None
     trace_rows = []
+    encoder_layer_trace_rows = []
+    encoder_layer_trace_buffer = {}
     trace_buffers = {"joiner_frames": [], "activations": {}, "predictor_states": []}
     trace_hook_handles = []
     if args.trace_counterfactual_bias_patch and not args.trace_json:
@@ -445,6 +449,42 @@ def main():
                 trace_buffers["joiner_frames"].append(record)
         trace_hook_handles.append(model.joiner.output_linear.register_forward_hook(joiner_logits_hook))
 
+    if args.trace_encoder_layers_json:
+        def encoder_layer_hook(name):
+            def hook(_module, _inputs, output):
+                if not torch.is_tensor(output):
+                    raise TypeError(f"Expected tensor from encoder layer {name}")
+                value = output.detach().float()
+                encoder_layer_trace_buffer.setdefault("layers", {})[name] = {
+                    "shape": list(value.shape),
+                    "rms": float(value.square().mean().sqrt()),
+                    "mean": float(value.mean()),
+                    "std": float(value.std(unbiased=False)),
+                }
+            return hook
+
+        if not hasattr(model.encoder, "encoders"):
+            raise RuntimeError("Expected Zipformer encoder stacks for layer tracing")
+        for stack_index, stack in enumerate(model.encoder.encoders):
+            layers = getattr(stack, "layers", None)
+            if layers is None:
+                raise RuntimeError(f"Encoder stack {stack_index} does not expose layers")
+            for layer_index, layer in enumerate(layers):
+                name = f"stack_{stack_index}_layer_{layer_index}"
+                trace_hook_handles.append(
+                    layer.register_forward_hook(encoder_layer_hook(name))
+                )
+
+        def predictor_rms_hook(_module, _inputs, output):
+            if not torch.is_tensor(output):
+                raise TypeError("Expected tensor from predictor")
+            value = output.detach().float()
+            encoder_layer_trace_buffer.setdefault("predictor_rms", []).append(
+                float(value.square().mean().sqrt())
+            )
+
+        trace_hook_handles.append(model.decoder.register_forward_hook(predictor_rms_hook))
+
     print(f"Model parameters: {sum(p.numel() for p in model.parameters()):,}")
 
     # Sentencepiece for text decoding
@@ -467,6 +507,7 @@ def main():
             trace_buffers["joiner_frames"] = []
             trace_buffers["activations"] = {}
             trace_buffers["predictor_states"] = []
+            encoder_layer_trace_buffer = {"layers": {}, "predictor_rms": []}
             start = time.time()
 
             # Load audio, resample if needed
@@ -514,6 +555,13 @@ def main():
             print(f"  Time: {elapsed:.2f}s | Audio: {audio_duration:.2f}s | RTF: {rtf:.3f}")
             print("RESULT_JSON:" + json.dumps({"file": str(audio_path), "text": text,
                   "elapsed_seconds": elapsed, "audio_seconds": audio_duration, "rtf": rtf}, ensure_ascii=False))
+            if args.trace_encoder_layers_json:
+                encoder_layer_trace_rows.append({
+                    "file": str(audio_path),
+                    "hypothesis": text,
+                    "encoder_layer_activations": encoder_layer_trace_buffer["layers"],
+                    "predictor_rms_by_update": encoder_layer_trace_buffer["predictor_rms"],
+                })
             if args.trace_json:
                 frames = trace_buffers["joiner_frames"]
                 first_divergence = None
@@ -529,8 +577,6 @@ def main():
                 })
 
     if args.trace_json:
-        for handle in trace_hook_handles:
-            handle.remove()
         trace_path = Path(args.trace_json)
         trace_path.parent.mkdir(parents=True, exist_ok=True)
         trace_path.write_text(json.dumps({
@@ -541,6 +587,15 @@ def main():
             "items": trace_rows,
         }, ensure_ascii=False, indent=2) + "\n")
         print(f"TRACE_JSON_SAVED:{trace_path}")
+    if args.trace_encoder_layers_json:
+        layer_trace_path = Path(args.trace_encoder_layers_json)
+        layer_trace_path.parent.mkdir(parents=True, exist_ok=True)
+        layer_trace_path.write_text(
+            json.dumps(encoder_layer_trace_rows, ensure_ascii=False, indent=2) + "\n"
+        )
+        print(f"ENCODER_LAYER_TRACE_SAVED:{layer_trace_path}")
+    for handle in trace_hook_handles:
+        handle.remove()
 
 
 if __name__ == "__main__":
