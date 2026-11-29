@@ -10,6 +10,8 @@ Experiment 0064 adds compact patch `artifacts/candidates/0064-joiner-output-bias
 
 A one-time frozen external evaluation (0065) then compared 0064 with the parent on VIVOS, VietMed, DNU-ViSpeech, and a fixed ViMD sample. Results were mixed: no clear change on VIVOS; small CER reduction on VietMed; small WER reduction on four-speaker DNU; and unfavorable point estimates on the small ViMD sample. These do not establish general superiority, so the parent remains default. See [`experiments/0065-frozen-0064-external-results.json`](experiments/0065-frozen-0064-external-results.json) and the [reproduction notes](scripts/0065-external-eval-notes.md).
 
+The full candidate 0064 evidence summary includes its later FOSD, Speech-MASSIVE, and OpenBibleTTS diagnostics, with limitations and checkpoint reproduction steps: [`docs/CANDIDATE_0064_EVIDENCE.md`](docs/CANDIDATE_0064_EVIDENCE.md). None changes the parent-default decision.
+
 ## Contents
 
 - `models/candidates/0008-gradient-joiner-bias-lr002/`: full PyTorch checkpoint, tokenizer, config, and candidate metadata.
@@ -32,6 +34,17 @@ python scripts/materialize_bias_candidate.py \
 ```
 
 The script verifies expected parent and candidate hashes. The released candidate checkpoint is included directly. See `models/candidates/0008-gradient-joiner-bias-lr002/candidate.json` for hashes and summary metrics.
+
+Candidate 0064 is distributed as the compact patch `artifacts/candidates/0064-joiner-output-bias.pt`. To materialize its full checkpoint, use the same script with that patch and a new output directory:
+
+```bash
+python scripts/materialize_bias_candidate.py \
+  --model-dir gipformer1.5-68M-rnnt \
+  --patch artifacts/candidates/0064-joiner-output-bias.pt \
+  --output-dir /tmp/0064-larger-data-joiner-output-bias
+```
+
+The parent remains the default; see [`docs/CANDIDATE_0064_EVIDENCE.md`](docs/CANDIDATE_0064_EVIDENCE.md) before using candidate 0064.
 
 ## Data and usage notes
 
