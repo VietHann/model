@@ -57,6 +57,7 @@ def main() -> None:
     p.add_argument("--replicates", type=int, default=20000)
     p.add_argument("--seed", type=int, default=20261129)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--leave-one-cohort-out-output", type=Path)
     a = p.parse_args()
     cohort_specs = {entry[0]: (Path(entry[1]), Path(entry[2])) for entry in a.cohort}
     if set(cohort_specs) != set(EXPECTED) or len(a.cohort) != len(EXPECTED):
@@ -172,6 +173,53 @@ def main() -> None:
             totals += arr[selected].sum(axis=0)
         boot_wer[i] = totals[4] / totals[5] - totals[0] / totals[1]
         boot_cer[i] = totals[6] / totals[7] - totals[2] / totals[3]
+
+    influence = None
+    if a.leave_one_cohort_out_output:
+        influence = {}
+        for omitted in sorted(arrays):
+            retained = [cohort_id for cohort_id in sorted(arrays) if cohort_id != omitted]
+            point_totals = sum((arrays[cohort_id].sum(axis=0) for cohort_id in retained), start=np.zeros(8, dtype=np.int64))
+            point_wer = point_totals[4] / point_totals[5] - point_totals[0] / point_totals[1]
+            point_cer = point_totals[6] / point_totals[7] - point_totals[2] / point_totals[3]
+            local_rng = np.random.default_rng(a.seed)
+            loo_wer = np.empty(a.replicates, dtype=np.float64)
+            loo_cer = np.empty(a.replicates, dtype=np.float64)
+            for i in range(a.replicates):
+                totals = np.zeros(8, dtype=np.int64)
+                for cohort_id in retained:
+                    arr = arrays[cohort_id]
+                    selected = local_rng.integers(0, len(arr), size=len(arr))
+                    totals += arr[selected].sum(axis=0)
+                loo_wer[i] = totals[4] / totals[5] - totals[0] / totals[1]
+                loo_cer[i] = totals[6] / totals[7] - totals[2] / totals[3]
+            clusters = sum(len(arrays[cohort_id]) for cohort_id in retained)
+            influence[omitted] = {
+                "omitted_cohort": omitted,
+                "retained_cohorts": retained,
+                "utterances": 2 * clusters,
+                "speaker_clusters": clusters,
+                "delta_candidate_minus_parent": {
+                    "WER": float(point_wer),
+                    "WER_percentage_points": 100 * float(point_wer),
+                    "WER_95pct_stratified_speaker_bootstrap_CI": [float(x) for x in np.quantile(loo_wer, [0.025, 0.975])],
+                    "CER": float(point_cer),
+                    "CER_percentage_points": 100 * float(point_cer),
+                    "CER_95pct_stratified_speaker_bootstrap_CI": [float(x) for x in np.quantile(loo_cer, [0.025, 0.975])],
+                    "bootstrap_replicates": a.replicates,
+                    "bootstrap_seed": a.seed,
+                },
+            }
+        a.leave_one_cohort_out_output.parent.mkdir(parents=True, exist_ok=True)
+        a.leave_one_cohort_out_output.write_text(json.dumps({
+            "analysis_id": "0056-posthoc-pooled-fleurs-leave-one-cohort-out-sensitivity",
+            "status": "completed_posthoc_influence_analysis",
+            "plan": "experiments/0056-posthoc-fleurs-pooled-leave-one-cohort-out-plan.json",
+            "full_pooled_experiment": "0055-posthoc-pooled-fleurs-full-strength-0008-fresh-speaker-cohorts",
+            "leave_one_cohort_out": influence,
+            "interpretation": "Post-hoc influence check. Report every cohort omission; this is not independent validation, cross-domain evidence, or a tuning criterion.",
+            "retention": "Aggregate cohort-level summaries only; all item-level data remain local.",
+        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     delta_wer = candidate_score["WER"] - parent_score["WER"]
     delta_cer = candidate_score["CER"] - parent_score["CER"]
