@@ -1,0 +1,289 @@
+{
+  "experiment": "0073",
+  "analysis": "post-hoc, read-only parameter geometry; no audio, hypotheses, or evaluation metrics used",
+  "vocabulary_size": 2000,
+  "blank_id": 0,
+  "patches": {
+    "0008": {
+      "patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+      "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+      "raw_mean": -0.2463798224925995,
+      "raw_l2": 14.029855728149414,
+      "centered_l2": 8.68509292602539,
+      "centered_std": 0.19420459866523743,
+      "blank_raw": -1.090036392211914,
+      "blank_centered": -0.8436565399169922,
+      "blank_relative_to_nonblank_mean": -0.8440786004066467,
+      "centered_min": -0.8436565399169922,
+      "centered_max": 1.4266104698181152,
+      "top_centered_positive": [
+        {
+          "id": 2,
+          "piece": "<unk>",
+          "value": 1.4266104698181152
+        },
+        {
+          "id": 205,
+          "piece": "▁",
+          "value": 1.4221699237823486
+        },
+        {
+          "id": 514,
+          "piece": "▁C",
+          "value": 0.772854208946228
+        },
+        {
+          "id": 776,
+          "piece": "▁Đ",
+          "value": 0.7231357097625732
+        },
+        {
+          "id": 450,
+          "piece": "▁B",
+          "value": 0.7135052680969238
+        },
+        {
+          "id": 574,
+          "piece": "▁T",
+          "value": 0.709404468536377
+        },
+        {
+          "id": 498,
+          "piece": "▁N",
+          "value": 0.6662274599075317
+        },
+        {
+          "id": 546,
+          "piece": "▁S",
+          "value": 0.6437466144561768
+        },
+        {
+          "id": 562,
+          "piece": "▁A",
+          "value": 0.6316739320755005
+        },
+        {
+          "id": 378,
+          "piece": "▁H",
+          "value": 0.616070032119751
+        },
+        {
+          "id": 715,
+          "piece": "▁K",
+          "value": 0.6096198558807373
+        },
+        {
+          "id": 490,
+          "piece": "▁M",
+          "value": 0.5428733229637146
+        }
+      ],
+      "top_centered_negative": [
+        {
+          "id": 0,
+          "piece": "<blk>",
+          "value": -0.8436565399169922
+        },
+        {
+          "id": 1248,
+          "piece": "Ờ",
+          "value": -0.6884753704071045
+        },
+        {
+          "id": 1145,
+          "piece": "À",
+          "value": -0.6805112361907959
+        },
+        {
+          "id": 1893,
+          "piece": "▁GẠCH",
+          "value": -0.621119499206543
+        },
+        {
+          "id": 993,
+          "piece": "Ơ",
+          "value": -0.5756683349609375
+        },
+        {
+          "id": 4,
+          "piece": "▁VÀ",
+          "value": -0.5420752763748169
+        },
+        {
+          "id": 1416,
+          "piece": "▁TRỪ",
+          "value": -0.5388267040252686
+        },
+        {
+          "id": 995,
+          "piece": "▁NÃ",
+          "value": -0.5379025936126709
+        },
+        {
+          "id": 953,
+          "piece": "▁NỢ",
+          "value": -0.5298492908477783
+        },
+        {
+          "id": 651,
+          "piece": "▁TRÒ",
+          "value": -0.5226707458496094
+        },
+        {
+          "id": 1791,
+          "piece": "▁ĐẠP",
+          "value": -0.5128076076507568
+        },
+        {
+          "id": 1461,
+          "piece": "▁MÂY",
+          "value": -0.5040946006774902
+        }
+      ]
+    },
+    "0064": {
+      "patch": "artifacts/candidates/0064-joiner-output-bias.pt",
+      "patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+      "raw_mean": -0.1668970286846161,
+      "raw_l2": 9.64307689666748,
+      "centered_l2": 6.105708599090576,
+      "centered_std": 0.13652780652046204,
+      "blank_raw": -1.0528926849365234,
+      "blank_centered": -0.885995626449585,
+      "blank_relative_to_nonblank_mean": -0.8864388465881348,
+      "centered_min": -0.885995626449585,
+      "centered_max": 1.3674156665802002,
+      "top_centered_positive": [
+        {
+          "id": 2,
+          "piece": "<unk>",
+          "value": 1.3674156665802002
+        },
+        {
+          "id": 205,
+          "piece": "▁",
+          "value": 1.3621197938919067
+        },
+        {
+          "id": 498,
+          "piece": "▁N",
+          "value": 0.7215666770935059
+        },
+        {
+          "id": 574,
+          "piece": "▁T",
+          "value": 0.7207763195037842
+        },
+        {
+          "id": 514,
+          "piece": "▁C",
+          "value": 0.6479775905609131
+        },
+        {
+          "id": 378,
+          "piece": "▁H",
+          "value": 0.627564013004303
+        },
+        {
+          "id": 562,
+          "piece": "▁A",
+          "value": 0.577688455581665
+        },
+        {
+          "id": 490,
+          "piece": "▁M",
+          "value": 0.5686416625976562
+        },
+        {
+          "id": 546,
+          "piece": "▁S",
+          "value": 0.5555417537689209
+        },
+        {
+          "id": 658,
+          "piece": "▁V",
+          "value": 0.5492346882820129
+        },
+        {
+          "id": 450,
+          "piece": "▁B",
+          "value": 0.5274460315704346
+        },
+        {
+          "id": 715,
+          "piece": "▁K",
+          "value": 0.4980259835720062
+        }
+      ],
+      "top_centered_negative": [
+        {
+          "id": 0,
+          "piece": "<blk>",
+          "value": -0.885995626449585
+        },
+        {
+          "id": 1145,
+          "piece": "À",
+          "value": -0.7241709232330322
+        },
+        {
+          "id": 1248,
+          "piece": "Ờ",
+          "value": -0.6469697952270508
+        },
+        {
+          "id": 1754,
+          "piece": "Ừ",
+          "value": -0.5407977104187012
+        },
+        {
+          "id": 993,
+          "piece": "Ơ",
+          "value": -0.5084497928619385
+        },
+        {
+          "id": 4,
+          "piece": "▁VÀ",
+          "value": -0.4983157813549042
+        },
+        {
+          "id": 83,
+          "piece": "N",
+          "value": -0.47011736035346985
+        },
+        {
+          "id": 1419,
+          "piece": "ÊU",
+          "value": -0.44385913014411926
+        },
+        {
+          "id": 279,
+          "piece": "C",
+          "value": -0.4191124737262726
+        },
+        {
+          "id": 1428,
+          "piece": "▁SỔ",
+          "value": -0.4127860367298126
+        },
+        {
+          "id": 188,
+          "piece": "T",
+          "value": -0.4090181887149811
+        },
+        {
+          "id": 953,
+          "piece": "▁NỢ",
+          "value": -0.38678959012031555
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "centered_cosine_similarity": 0.7559515237808228,
+    "nonblank_residual_cosine_similarity": 0.7533531785011292,
+    "centered_l2_ratio_0064_over_0008": 0.7030101418495178,
+    "blank_relative_delta_0064_minus_0008": -0.04236024618148804
+  },
+  "interpretation": "The centered vectors describe relative output-bias changes because adding one constant to every class bias leaves softmax probabilities unchanged. Similarity is descriptive; it does not establish a causal mechanism or predict behavior on unseen audio."
+}

@@ -62,3 +62,4 @@ These corpora differ in domain, split quality, annotation, normalization, cluste
 - FOSD: `experiments/0068-preregistration-frozen-0064-fosd.json`, `experiments/0068-frozen-0064-fosd-results.json`, `reports/fosd-0068-aggregate.json`.
 - Speech-MASSIVE: experiment 0071 preregistration, amendments, and `reports/speech-massive-0071-aggregate.json`.
 - OpenBibleTTS: experiment 0072 preregistration and `reports/openbible-0072-aggregate.json`.
+- Patch geometry: read-only experiment 0073 in `reports/0073-bias-geometry.json`, reproducible with `scripts/analyze_bias_geometry_0064.py`; no audio, references, or evaluation outputs were used.
