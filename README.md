@@ -59,7 +59,7 @@ The verifier checks the recorded checkpoint hash and confirms that only `joiner.
 
 ## Data and usage notes
 
-No third-party audio, transcripts, or per-item outputs are included. FLEURS, VIVOS, DNU-ViSpeech, VietMed, VietSuperSpeech, and Speech-MASSIVE retain their own terms and limitations; read [`docs/DATASETS.md`](docs/DATASETS.md). VietSuperSpeech comparison is against model-generated pseudo-labels, with non-commercial and provenance caveats. Speech-MASSIVE experiment 0048 is preregistered on its public validation split under CC-BY-NC-SA-4.0; its separate test split will not be accessed. Dataset access and use must follow each source's terms.
+No third-party audio, transcripts, or per-item outputs are included. FLEURS, VIVOS, DNU-ViSpeech, VietMed, VietSuperSpeech, and Speech-MASSIVE retain their own terms and limitations; read [`docs/DATASETS.md`](docs/DATASETS.md). The DNU-ViSpeech metadata review (0076) found too little verified validation coverage to support checkpoint selection, so no DNU adaptation was run. VietSuperSpeech comparison is against model-generated pseudo-labels, with non-commercial and provenance caveats. Speech-MASSIVE experiment 0048 is preregistered on its public validation split under CC-BY-NC-SA-4.0; its separate test split will not be accessed. Dataset access and use must follow each source's terms.
 
 ## License
 
