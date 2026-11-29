@@ -8,7 +8,7 @@
 
 ViCocktail is an audio-visual speech corpus collected from YouTube talk shows and vlogs. The paper reports 269 hours of training data and a 2-hour test set with 1,167 utterances from 36 speakers. It states that test speakers are excluded from train and that all test text labels were manually annotated. The setting includes background noise, simultaneous speech, and environmental noise, making it a closer match to the unresolved natural-speech evaluation need than FLEURS or prompted command datasets.
 
-The public Hugging Face card exposes the dataset and reports the train/test sizes, but does not declare a license. The paper and card do not establish redistribution or local model-evaluation rights for the YouTube audio. The test's manually annotated transcript protocol is described in the paper, but the exact test release/version and audio hashes still need pinning before any evaluation. The data are public to browse/download, which by itself is not permission to use the underlying source recordings.
+The official Hugging Face card exposes the dataset and reports the train/test sizes, but does not declare a license; the official GitHub repository links to that card and likewise gives no data-use terms. A third-party, unofficial Hugging Face mirror labels its copy CC BY 4.0, but the mirror is not the dataset owner and does not establish rights to redistribute or locally evaluate the underlying YouTube audio. The paper and official card do not establish those rights. The test's manually annotated transcript protocol is described in the paper, but the exact test release/version and audio hashes still need pinning before any evaluation. The data are public to browse/download, which by itself is not permission to use the underlying source recordings.
 
 ## Decision
 
@@ -19,5 +19,7 @@ Candidate 0008 remains provisional. No experiment was registered and no model we
 ## Sources
 
 - [ViCocktail dataset card](https://huggingface.co/datasets/nguyenvulebinh/ViCocktail)
+- [Official ViCocktail GitHub repository](https://github.com/nguyenvulebinh/viCocktail)
+- [Unofficial mirror showing a CC BY 4.0 badge](https://huggingface.co/datasets/doof-ferb/ViCocktail)
 - [ViCocktail paper](https://arxiv.org/abs/2506.04635)
 - [Interspeech 2025 paper PDF](https://www.isca-archive.org/interspeech_2025/nguyen25d_interspeech.pdf)
