@@ -1,0 +1,45 @@
+{
+  "experiment_id": "0052-fleurs-fresh-encoder-layer-trace",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_cohort_extraction_and_inference",
+  "question": "On a new speaker- and transcript-disjoint FLEURS train cohort, do per-layer encoder/predictor activation RMS summaries differ between exact and non-exact baseline transcripts?",
+  "hypothesis": "Direction-agnostic exploratory analysis. Encoder and predictor activation summaries may be associated with utterance-level recognition errors, but no causal interpretation or candidate-tuning decision will be made.",
+  "source": {
+    "dataset": "google/fleurs",
+    "config": "vi_vn",
+    "split": "train only",
+    "license": "CC-BY-4.0",
+    "train_tsv_sha256": "c714df11001942e0d1b3a00c0928828b30beb2e6331786032f7bf75d8ff88563",
+    "source_archive_sha256": "016a568afc1909cfaf9efb1a2fc2f1d3311e646d9b52d05dc2e84ac0c17c34ce",
+    "preselection_counts": {
+      "prior_fleurs_manifest_speakers": 410,
+      "prior_fleurs_manifest_filenames": 596,
+      "prior_fleurs_manifest_normalized_references": 410,
+      "eligible_rows_after_exclusions": 2095,
+      "eligible_speakers_with_at_least_two_rows": 805
+    },
+    "selection": "From train.tsv, exclude every speaker ID, filename, and lowercase punctuation-stripped normalized reference present in any local FLEURS manifest. Using Python random.Random seed 20261129, sample 30 eligible speaker IDs, then two eligible rows per speaker. Sort speaker IDs and filenames within the saved manifest. Never sample on audio, decoder output, correctness, or difficulty.",
+    "boundaries": [
+      "Do not access FLEURS dev or test for this experiment.",
+      "Use only the immutable parent checkpoint; do not load candidate 0008 or apply any weight patch.",
+      "Do not use the trace results to tune weights, decoding, data selection, or normalization.",
+      "Keep audio, references, speaker IDs, per-item hypotheses, and activation traces local; publish aggregate summaries only."
+    ]
+  },
+  "frozen_model_and_decode": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "inference": "Strict-loaded PyTorch FP32, CUDA, greedy search, unchanged upstream preprocessing.",
+    "normalization_for_error_grouping": "lowercase, strip punctuation, collapse whitespace; preserve digits",
+    "error_group": "An utterance is non-exact if normalized reference and hypothesis differ; no threshold or item filtering."
+  },
+  "measurements": {
+    "primary": "For every encoder block in each Zipformer stack, compute each utterance's RMS activation (sqrt(mean(square(output))) over frames and dimensions). Compare the mean RMS between exact and non-exact utterances for every block; publish the complete block profile, not a selected block.",
+    "secondary": [
+      "Mean predictor-output RMS per utterance, compared by exact/non-exact output group.",
+      "Baseline WER, CER, and count of exact/non-exact utterances on this discovery cohort."
+    ],
+    "uncertainty": "20,000 speaker-cluster bootstrap replicates resampling the 30 speaker IDs with replacement, retaining both rows per sampled speaker; seed 20261129. Report descriptive intervals for group differences. Do not interpret them as causal or as a candidate-effect test.",
+    "interpretation_boundary": "Single-source read speech and an exploratory activation association only. The model's pretraining overlap with FLEURS is unknown. No candidate is evaluated or promoted."
+  },
+  "retention": "Keep the selected manifest, audio, references, IDs, hypotheses, and per-item activation summaries local under the FLEURS terms. Publish code, pinned hashes, selection counts, and aggregate-only results."
+}
