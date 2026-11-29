@@ -1,0 +1,49 @@
+{
+  "experiment_id": "0053-frozen-0008-fleurs-fresh-train-120-speaker-replication",
+  "status": "completed_frozen_candidate_same_source_replication_no_promotion",
+  "preregistration": "experiments/0053-preregistration-frozen-0008-fleurs-fresh-120-speakers.json",
+  "aggregate_report": "reports/fleurs-0053-aggregate.json",
+  "selection_script": "scripts/prepare_fleurs_0053.py",
+  "selection_script_sha256": "c174be4b6ba37b5708b080a0ca5d70b39e68d7eaa90fae38dceff99de6344fb6",
+  "aggregate_analysis_script": "scripts/analyze_fleurs_0053.py",
+  "aggregate_analysis_script_sha256": "a68ba8851e0635a49487b199adf01780f490558e40945ce7ae004195cf6b2ca0",
+  "paired_bootstrap_script": "scripts/paired_bootstrap.py",
+  "paired_bootstrap_script_sha256": "0595d7c33a772fc8bd54678d8d384cdba91ab63cc0b7c61b3fb3a52abe174894",
+  "inference_wrapper": "scripts/evaluate_pytorch_fleurs.py",
+  "inference_wrapper_sha256": "054c10cc834118466c93746c3e6e109c34b55cbe462871f8290a41227486c693",
+  "upstream_inference_sha256": "9e8c92bfa6bcf024f01d143a3dc10221523949c5a62d54134b7375dd6dc9e457",
+  "source_revision": "google/fleurs@70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "source_metadata_sha256": "c714df11001942e0d1b3a00c0928828b30beb2e6331786032f7bf75d8ff88563",
+  "source_archive_sha256": "016a568afc1909cfaf9efb1a2fc2f1d3311e646d9b52d05dc2e84ac0c17c34ce",
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+  "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+  "data_integrity": {
+    "selected_utterances": 240,
+    "speaker_clusters": 120,
+    "utterances_per_speaker": 2,
+    "eligible_speakers_before_selection": 775,
+    "speaker_overlap": 0,
+    "filename_overlap": 0,
+    "normalized_reference_overlap": 0,
+    "sample_rate_hz": 16000,
+    "audio_seconds": 2597.28,
+    "verified_audio_hashes_and_durations": 240,
+    "audio_hash_or_duration_failures": 0
+  },
+  "aggregate_result": {
+    "WER_delta_candidate_minus_parent_pp": 0.07148984844152079,
+    "WER_95pct_CI_pp": [
+      -0.043541364296080555,
+      0.19756989079375734
+    ],
+    "CER_delta_candidate_minus_parent_pp": -0.04866022189061181,
+    "CER_95pct_CI_pp": [
+      -0.1323611782646898,
+      0.039489467044905996
+    ],
+    "changed_hypotheses": 30
+  },
+  "interpretation": "Frozen candidate 0008 has slightly lower CER and slightly higher WER point estimates; both speaker-cluster intervals include zero. Same-source read-speech replication only; no promotion or tuning follows.",
+  "retention": "Only aggregate metrics are published. Audio, manifest, references, hypotheses, and per-item results remain local."
+}

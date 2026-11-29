@@ -1,0 +1,62 @@
+{
+  "experiment_id": "0053-frozen-0008-fleurs-fresh-train-120-speaker-replication",
+  "reference_source": "google/fleurs vi_vn train, pinned revision 70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "license": "CC-BY-4.0",
+  "sample": {
+    "utterances": 240,
+    "speaker_clusters": 120,
+    "utterances_per_speaker": 2
+  },
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "parent": {
+    "WER": 0.08950529024878467,
+    "CER": 0.0627068059430351,
+    "substitutions": 337,
+    "deletions": 25,
+    "insertions": 264
+  },
+  "candidate_0008": {
+    "WER": 0.09022018873319988,
+    "CER": 0.06222020372412898,
+    "substitutions": 340,
+    "deletions": 21,
+    "insertions": 270
+  },
+  "delta_candidate_minus_parent": {
+    "WER": 0.0007148984844152079,
+    "WER_percentage_points": 0.07148984844152079,
+    "WER_95pct_speaker_bootstrap_CI": [
+      -0.00043541364296080553,
+      0.0019756989079375733
+    ],
+    "CER": -0.0004866022189061181,
+    "CER_percentage_points": -0.04866022189061181,
+    "CER_95pct_speaker_bootstrap_CI": [
+      -0.001323611782646898,
+      0.00039489467044905995
+    ],
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20261129
+  },
+  "changed_hypotheses": 30,
+  "speaker_direction_counts": {
+    "WER": {
+      "candidate_better": 5,
+      "equal": 107,
+      "candidate_worse": 8
+    },
+    "CER": {
+      "candidate_better": 16,
+      "equal": 97,
+      "candidate_worse": 7
+    }
+  },
+  "interpretation": "Frozen candidate 0008 has slightly lower CER and slightly higher WER point estimates; both speaker-cluster intervals include zero. Same-source read-speech replication only; no promotion or tuning follows.",
+  "limitations": [
+    "Both paired 95% speaker-cluster bootstrap intervals include zero.",
+    "FLEURS is read speech and possible pretraining overlap is unknown.",
+    "No conversational, noisy, or regional robustness claim follows.",
+    "Candidate remains provisional; do not tune or promote based on this cohort."
+  ],
+  "retention": "Only aggregate metrics are published. Audio, manifest, references, hypotheses, and per-item results remain local."
+}
