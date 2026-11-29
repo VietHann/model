@@ -1,0 +1,21 @@
+{
+  "analysis_id": "0056-posthoc-pooled-fleurs-leave-one-cohort-out-sensitivity",
+  "registered_utc_date": "2026-11-29",
+  "status": "plan_frozen_before_leave_one_cohort_out_recomputation",
+  "relationship_to_prior_analysis": "Post-hoc influence/sensitivity analysis of pooled estimate 0055. All four leave-one-cohort-out cases will be reported; no case will be selected based on its results.",
+  "question": "Does the post-hoc pooled CER/WER estimate from analysis 0055 depend on any single included FLEURS train cohort?",
+  "cohorts": "Use exactly the same four frozen full-strength candidate 0008 paired cohorts as analysis 0055: 0017, 0027, 0038, and 0053.",
+  "procedure": "Recompute the pooled micro WER/CER point changes and stratified speaker-cluster bootstrap intervals four times, omitting one cohort per run and retaining all rows/speakers from the other three cohorts. Report all four omissions and the full pooled result alongside them.",
+  "uncertainty": "20,000 paired speaker-cluster bootstrap replicates, stratified by remaining source cohorts. Within each retained cohort, resample speaker IDs with replacement, preserving two utterances per sampled speaker and the original cluster count for that cohort. Seed 20261129 and percentile 95% intervals for each omission.",
+  "metrics": [
+    "Candidate-minus-parent digit-preserving WER",
+    "Candidate-minus-parent digit-preserving CER",
+    "Remaining utterance and speaker counts"
+  ],
+  "interpretation_limits": [
+    "This analysis is post-hoc and reuses the same FLEURS read-speech cohorts as 0055.",
+    "It is an influence check, not an independent validation or a candidate tuning/promotion gate.",
+    "Do not interpret robustness to cohort omission as cross-domain or broad generalization.",
+    "Keep row-level manifests, IDs, references, hypotheses, and audio local."
+  ]
+}
