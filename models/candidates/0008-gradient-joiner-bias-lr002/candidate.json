@@ -222,5 +222,20 @@
     "changed_hypotheses": 1966,
     "speaker_clusters": null,
     "interpretation": "Full FOSD v4 release is not a held-out test and has no speaker IDs; descriptive point estimates only, no confidence interval. Candidate remains provisional; no tuning or promotion from this result."
+  },
+  "external_openbible_vietnamese_test_0044": {
+    "experiment": "experiments/0044-frozen-0008-openbible-vietnamese-test-results.json",
+    "dataset_revision": "davidguzmanr/open-bible-resources@7fbf0a1fea60bea76dc93a9f82156fdda2ddcac7",
+    "examples": 1523,
+    "diarization_speaker_labels": 2,
+    "speaker_disjoint_from_train": false,
+    "parent_WER": 0.1045035240464345,
+    "candidate_WER": 0.10556592039800995,
+    "WER_delta_percentage_points": 0.10623963515754564,
+    "parent_CER": 0.05507682326226076,
+    "candidate_CER": 0.05477012002713144,
+    "CER_delta_percentage_points": -0.030670323512931724,
+    "changed_hypotheses": 335,
+    "interpretation": "Held-out verses but speaker IDs overlap train; two diarization labels with severe imbalance. Point estimates only, no speaker-cluster CI. Scripture read-speech diagnostic, not broad generalization; candidate remains provisional."
   }
 }

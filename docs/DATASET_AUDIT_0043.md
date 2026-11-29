@@ -16,7 +16,7 @@
 
 VietPrism and CanVEC are not cleared for the planned model comparison. VietPrism has strong reported scale and speaker metadata, but the primary paper does not provide enough release, rights, or split information to authorize a reproducible evaluation. CanVEC's paper describes research availability, while the maintainers' current repository makes access conditional on contacting them; do not infer that a research-purpose statement by itself grants access to the recordings. OpenBibleTTS is directly available under the source's stated CC BY-SA 4.0 terms and has an official test split, but the exact author release has only two diarization speaker IDs that overlap the training split. It can support a limited held-out-verse diagnostic only, not speaker-level evidence. No access agreement or contact was sent.
 
-Experiment 0044 is preregistered separately against the exact author release and its full test split. Audio and transcript files were not accessed before the preregistration was committed. Future evaluation should continue to prioritize sources with speaker-disjoint test data, but may use this corpus as a narrow diagnostic. Do not tune on any test split.
+Experiment 0044 was preregistered before test audio/transcript rows were read, then completed once on the exact author release and its full test split. It is a narrow held-out-verse diagnostic only; the 2-speaker overlap and imbalance prevent a speaker-independent claim. Future evaluation should continue to prioritize sources with larger speaker-disjoint test data. Do not tune on any test split.
 
 ## Sources
 

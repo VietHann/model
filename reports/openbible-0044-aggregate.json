@@ -1,0 +1,60 @@
+{
+  "experiment_id": "0044-frozen-0008-openbible-vietnamese-test",
+  "dataset": "OpenBibleTTS / Open Bible resources - Vietnamese",
+  "repository": "davidguzmanr/open-bible-resources",
+  "revision": "7fbf0a1fea60bea76dc93a9f82156fdda2ddcac7",
+  "license": "CC BY-SA 4.0 for source audio/transcripts; cite Open Bible and OpenBibleTTS authors",
+  "scope": "Complete official test split; held-out verses; speaker labels overlap train",
+  "source_integrity": {
+    "test_rows": 1523,
+    "test_shards_sha256": {
+      "Vietnamese/test-00000-of-00002.parquet": "85a489b7e433a5fac9e8bafe8ffbfc163c40e4d2f8b61bd3454d2ff508a3904a",
+      "Vietnamese/test-00001-of-00002.parquet": "76a6f18e11d426036dd6ee11cfa9fada9b8ce30ff5d942ec7efde4eef0ab92af"
+    },
+    "audio_inventory_sha256_test_order_filename_plus_audio_sha256": "755c23879b8665358e509bcc9d68768d308e7e4f108debb1bb3a24197f76f801",
+    "manifest_sha256": "b98ea2c764ea92b259e377c1526fd2875e268bb3f459bcd4a9a314fdd9c06ea9",
+    "audio_seconds": 12725.016
+  },
+  "speaker_metadata": {
+    "diarization_label_count": 2,
+    "cluster_sizes_sorted": [
+      64,
+      1459
+    ],
+    "speaker_disjoint_from_train": false
+  },
+  "inference": "PyTorch FP32 greedy search on CUDA; unchanged tokenizer and channel policy",
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "parent": {
+    "WER": 0.1045035240464345,
+    "CER": 0.05507682326226076,
+    "substitutions": 2895,
+    "deletions": 477,
+    "insertions": 661
+  },
+  "candidate_0008": {
+    "WER": 0.10556592039800995,
+    "CER": 0.05477012002713144,
+    "substitutions": 2889,
+    "deletions": 439,
+    "insertions": 746
+  },
+  "delta_candidate_minus_parent": {
+    "WER": 0.0010623963515754564,
+    "CER": -0.00030670323512931724
+  },
+  "changed_hypotheses": 335,
+  "limitations": [
+    "Verse-held-out only; both diarization-generated speaker labels occur in train.",
+    "Only two labels are present, with severe cluster imbalance; no speaker-cluster interval is reported.",
+    "Read scripture with narrow vocabulary; do not infer conversational, dialect, or broad speaker generalization.",
+    "Automatic speaker labels may be wrong and pretraining overlap is unknown.",
+    "One-time diagnostic only; do not tune, select, threshold, or promote candidate 0008 from this result."
+  ],
+  "retention": "Only aggregate metrics and integrity hashes are retained in this report; audio, transcripts, speaker IDs, filenames, and per-item hypotheses remain local.",
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194"
+  }
+}

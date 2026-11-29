@@ -1,0 +1,9 @@
+{
+  "experiment_id": "0044-frozen-0008-openbible-vietnamese-test",
+  "registered_utc_date": "2026-11-29",
+  "status": "completed_once_on_complete_pinned_test_split",
+  "preregistration": "experiments/0044-preregistration-frozen-0008-openbible-vietnamese-test.json",
+  "aggregate_report": "reports/openbible-0044-aggregate.json",
+  "preparation_script": "scripts/prepare_openbible_0044.py",
+  "analysis_script": "scripts/analyze_openbible_0044.py"
+}
