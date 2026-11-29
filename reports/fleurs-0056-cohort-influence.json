@@ -1,0 +1,116 @@
+{
+  "analysis_id": "0056-posthoc-pooled-fleurs-leave-one-cohort-out-sensitivity",
+  "status": "completed_posthoc_influence_analysis",
+  "plan": "experiments/0056-posthoc-fleurs-pooled-leave-one-cohort-out-plan.json",
+  "full_pooled_experiment": "0055-posthoc-pooled-fleurs-full-strength-0008-fresh-speaker-cohorts",
+  "leave_one_cohort_out": {
+    "0017": {
+      "omitted_cohort": "0017",
+      "retained_cohorts": [
+        "0027",
+        "0038",
+        "0053"
+      ],
+      "utterances": 420,
+      "speaker_clusters": 210,
+      "delta_candidate_minus_parent": {
+        "WER": 0.00025261030650050587,
+        "WER_percentage_points": 0.025261030650050587,
+        "WER_95pct_stratified_speaker_bootstrap_CI": [
+          -0.0006035549390258247,
+          0.0011452973303570752
+        ],
+        "CER": -0.0010302197802197835,
+        "CER_percentage_points": -0.10302197802197835,
+        "CER_95pct_stratified_speaker_bootstrap_CI": [
+          -0.0019016401379441984,
+          -0.00023212773336908976
+        ],
+        "bootstrap_replicates": 20000,
+        "bootstrap_seed": 20261129
+      }
+    },
+    "0027": {
+      "omitted_cohort": "0027",
+      "retained_cohorts": [
+        "0017",
+        "0038",
+        "0053"
+      ],
+      "utterances": 420,
+      "speaker_clusters": 210,
+      "delta_candidate_minus_parent": {
+        "WER": -8.300132802124827e-05,
+        "WER_percentage_points": -0.008300132802124827,
+        "WER_95pct_stratified_speaker_bootstrap_CI": [
+          -0.0010572640683689193,
+          0.0009058045627103974
+        ],
+        "CER": -0.0009946700698145738,
+        "CER_percentage_points": -0.09946700698145738,
+        "CER_95pct_stratified_speaker_bootstrap_CI": [
+          -0.0017838186776957762,
+          -0.0002478829840123622
+        ],
+        "bootstrap_replicates": 20000,
+        "bootstrap_seed": 20261129
+      }
+    },
+    "0038": {
+      "omitted_cohort": "0038",
+      "retained_cohorts": [
+        "0017",
+        "0027",
+        "0053"
+      ],
+      "utterances": 360,
+      "speaker_clusters": 180,
+      "delta_candidate_minus_parent": {
+        "WER": 9.55109837631335e-05,
+        "WER_percentage_points": 0.00955109837631335,
+        "WER_95pct_stratified_speaker_bootstrap_CI": [
+          -0.0010010169521187599,
+          0.0012095386116269195
+        ],
+        "CER": -0.001248869557727919,
+        "CER_percentage_points": -0.12488695577279191,
+        "CER_95pct_stratified_speaker_bootstrap_CI": [
+          -0.0021346515625661967,
+          -0.000425594856879446
+        ],
+        "bootstrap_replicates": 20000,
+        "bootstrap_seed": 20261129
+      }
+    },
+    "0053": {
+      "omitted_cohort": "0053",
+      "retained_cohorts": [
+        "0017",
+        "0027",
+        "0038"
+      ],
+      "utterances": 240,
+      "speaker_clusters": 120,
+      "delta_candidate_minus_parent": {
+        "WER": -0.0008947211452430687,
+        "WER_percentage_points": -0.08947211452430687,
+        "WER_95pct_stratified_speaker_bootstrap_CI": [
+          -0.0023155451268584712,
+          0.00043518948869720043
+        ],
+        "CER": -0.002011263073209979,
+        "CER_percentage_points": -0.2011263073209979,
+        "CER_95pct_stratified_speaker_bootstrap_CI": [
+          -0.003457841239263766,
+          -0.0007852236706971134
+        ],
+        "bootstrap_replicates": 20000,
+        "bootstrap_seed": 20261129
+      }
+    }
+  },
+  "interpretation": "Post-hoc influence check. Report every cohort omission; this is not independent validation, cross-domain evidence, or a tuning criterion.",
+  "retention": "Aggregate cohort-level summaries only; all item-level data remain local.",
+  "analysis_script": "scripts/analyze_fleurs_fresh_pooled_0055.py",
+  "analysis_script_sha256": "16b77e73d86a1ebcf83e3e3a508989466459b6f885993643e9ca2fc68882af7b"
+}

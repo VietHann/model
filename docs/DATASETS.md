@@ -74,10 +74,7 @@ All audio is processed locally. No audio or transcripts from these corpora are s
 
 
 - Experiment 0040 pinned revision `70bb2e84b976b7e960aa89f1c648e09c59f894dd` and evaluated all 857 official vi_vn test utterances from 347 speaker IDs. The source archive matched its SHA-256; only aggregate metrics and integrity hashes are published. Audio, metadata, transcript-bearing manifests, and per-item hypotheses remain local. The split is spent for candidate 0008.
-## Newly surfaced sources reviewed in audit 0054
-
-The newly surfaced DongLaoAudio-Vi-5000h card describes a large Apache-2.0 synthetic Vietnamese corpus with a speaker-disjoint synthetic test split, but it states that the source news-text rights are not cleared by the dataset license; do not access it for this project until that is clarified. Bud500's card lists Apache-2.0 but warns that copyrighted public-source material may be included and gives no speaker-level test provenance. VietSpeech currently gates access behind unreviewed conditions, and SpeechDataAI's conversational audio is commercial. None adds an authorized natural-speech evaluation source today. See [`docs/DATASET_AUDIT_0054.md`](DATASET_AUDIT_0054.md).
-
+- Experiment 0053 used 240 additional FLEURS vi_vn train clips from 120 speakers, selected after excluding prior train speakers, filenames, and normalized references. The 240 audio files passed hash, sample-rate, and duration checks; audio and the transcript-bearing manifest remain local. The official dev/test splits were not accessed. Analyses 0055 and 0056 use only those already-local cohort outputs and publish aggregate statistics.
 
 ## Newly surfaced sources reviewed in audit 0054
 

@@ -33,6 +33,8 @@ The larger, speaker-disjoint FLEURS train replication in experiment 0053 also le
 
 Post-hoc pooling of four eligible fresh-speaker FLEURS cohorts (0055) estimates a small CER reduction with an interval below zero and no clear WER change. The pooled result shares the same FLEURS source and includes cohorts already used in earlier decisions, so it strengthens only the same-domain CER signal; it does not resolve overall quality or generalization.
 
+The leave-one-cohort-out check (0056) kept the CER interval below zero for all four omissions, while all WER intervals still included zero. It reuses the same cohorts as 0055 and is an influence check, not additional independent evidence.
+
 ## Decision
 
 Keep `0008-gradient-joiner-bias-lr002` as a **provisional CER-focused Pareto candidate**. Do not label it the overall best or a general replacement. Preserve the original checkpoint as the default. Candidate promotion requires a preregistered evaluation on a newly available, authorized corpus with independent human references, speaker/source grouping, and a predeclared WER/CER acceptance rule. Do not tune against the spent test splits summarized above.
@@ -46,6 +48,7 @@ Keep `0008-gradient-joiner-bias-lr002` as a **provisional CER-focused Pareto can
 - ViMD multi-dialect sample: [`experiments/0039-preregistration-vimd-multidialect-test-0008.json`](../experiments/0039-preregistration-vimd-multidialect-test-0008.json), [`reports/vimd-test-0039-aggregate.json`](../reports/vimd-test-0039-aggregate.json)
 - FLEURS train cohort: [`reports/fleurs-fresh-0038-aggregate.json`](../reports/fleurs-fresh-0038-aggregate.json)
 - Post-hoc pooled FLEURS train confirmations: [`experiments/0055-posthoc-pooled-fleurs-full-strength-0008-plan.json`](../experiments/0055-posthoc-pooled-fleurs-full-strength-0008-plan.json), [`reports/fleurs-0055-pooled-aggregate.json`](../reports/fleurs-0055-pooled-aggregate.json)
+- Leave-one-cohort-out sensitivity: [`experiments/0056-posthoc-fleurs-pooled-leave-one-cohort-out-plan.json`](../experiments/0056-posthoc-fleurs-pooled-leave-one-cohort-out-plan.json), [`reports/fleurs-0056-cohort-influence.json`](../reports/fleurs-0056-cohort-influence.json)
 - FOSD: [`reports/fosd-0042-aggregate.json`](../reports/fosd-0042-aggregate.json)
 - OpenBibleTTS: [`reports/openbible-0044-aggregate.json`](../reports/openbible-0044-aggregate.json)
 - VietSuperSpeech: [`reports/vietsuperspeech-validation-0008-paired-analysis.json`](../reports/vietsuperspeech-validation-0008-paired-analysis.json)
