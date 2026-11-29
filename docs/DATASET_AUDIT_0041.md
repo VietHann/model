@@ -27,3 +27,15 @@ Current public sources reviewed here do not provide a clearly accessible, fresh,
 - [VietSpeech dataset card](https://huggingface.co/datasets/NhutP/VietSpeech)
 - [Bud500 dataset card](https://huggingface.co/datasets/linhtran92/viet_bud500)
 - [Common Voice 22.0 mirror card](https://huggingface.co/datasets/fsicoli/common_voice_22_0)
+
+## Follow-up: strongest gated conversational candidate
+
+`davidai-labs/DAI-ASR-I18N` is the strongest new-domain candidate found so far. Its card describes an evaluation-only multilingual benchmark with Vietnamese included, about two public evaluation hours per language, channel-separated unscripted two-person conversations, human-verified speaker-attributed transcripts, and a separate private held-out set. It gates the data under a custom Data Use Agreement: the card permits evaluation and non-commercial research, while prohibiting model training/optimization, re-identification, and redistribution. The public card exposes required account fields and the agreement, but opening the agreement text itself requires authorization.
+
+No access request, agreement acceptance, or download was made. The public card is not a substitute for reviewing and accepting the full agreement. If a properly authorized local copy becomes available, the next study should freeze candidate 0008, use only the Vietnamese public evaluation split, score each speaker channel against its attributed transcript, retain only aggregate metrics, and never use the data to update weights. Record the dataset's exact commit SHA and its own benchmark normalization/scoring rules before download or inference. If those rules cannot be reproduced from the released scorer, stop before inference.
+
+The official VLSP resource page is another possible route, but it requires completing, signing, and emailing a data-use form; no form was sent and no data were accessed.
+
+- [DAI-ASR-I18N dataset card](https://huggingface.co/datasets/davidai-labs/DAI-ASR-I18N)
+- [DAI-ASR-I18N evaluation/scoring code](https://github.com/withdavid-ai/dai-asr-i18n)
+- [VLSP dataset access instructions](https://vlsp.org.vn/resources)
