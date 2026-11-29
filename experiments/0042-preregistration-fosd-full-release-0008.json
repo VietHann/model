@@ -1,0 +1,38 @@
+{
+  "experiment_id": "0042-frozen-0008-fosd-full-release",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_accessing_source_files_or_running_inference",
+  "question": "How does frozen candidate 0008 compare with its immutable parent across the complete official FOSD release?",
+  "hypothesis": "No direction is assumed for the candidate-parent score differences.",
+  "source": {
+    "dataset": "FPT Open Speech Dataset (FOSD) - Vietnamese",
+    "repository": "Mendeley Data",
+    "record_doi": "10.17632/k9sxg2twv4.4",
+    "record": "https://data.mendeley.com/datasets/k9sxg2twv4/4",
+    "revision": "version 4",
+    "scope": "All audio/transcript pairs in the official version-4 release; no sampling or split filtering.",
+    "source_description": "25,921 Vietnamese speech clips manually compiled from three sub-datasets; the record describes approximately 30 hours total.",
+    "license": "CC-BY-4.0 as declared by the official Mendeley record; cite FPT Corporation and the DOI."
+  },
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate": "models/candidates/0008-gradient-joiner-bias-lr002",
+    "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "decoding": "PyTorch FP32 greedy search; unchanged tokenizer, channel policy, and decoding settings."
+  },
+  "sample_selection": {
+    "target": "Complete official version-4 release. Use every official audio/transcript pair exactly once.",
+    "eligibility": "Require every source transcript row to map to exactly one audio file and a non-empty reference. Do not add external data, deduplicate, or filter by model outcome.",
+    "outcome_blinding": "Do not download, decode, or inspect row-level source content or run either checkpoint until this preregistration is committed.",
+    "failure_rule": "If the official source inventory cannot be mapped unambiguously or does not support complete coverage, stop and document the mismatch; do not substitute a third-party rehost or silently omit rows."
+  },
+  "analysis": {
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "primary_metric": "Full-release CER; candidate minus parent absolute difference.",
+    "secondary_metrics": ["full-release WER", "parent and candidate S/D/I counts", "changed hypotheses", "aggregate scores by official source component if that label is explicitly present in the official release metadata"],
+    "uncertainty": "Report complete-corpus point estimates only. The source does not provide speaker IDs or a held-out test split, so no speaker-cluster confidence interval will be claimed. Do not use utterance bootstrap intervals as a substitute for speaker-level uncertainty.",
+    "interpretation": "This is a one-time diagnostic on a mixed-source corpus, not a speaker-disjoint or pristine test. Pretraining overlap is unknown. Do not tune, select, threshold, or promote candidate 0008 based on this result; the candidate remains provisional absent broader independent evidence."
+  },
+  "retention": "Process audio locally. Publish only code, preregistration, official source citation/integrity hashes, and aggregate-only metrics. Do not publish source audio, transcript files, filenames, speaker information if present, or per-item hypotheses."
+}
