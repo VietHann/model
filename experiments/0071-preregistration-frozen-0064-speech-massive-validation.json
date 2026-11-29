@@ -1,0 +1,71 @@
+{
+  "experiment_id": "0071-frozen-0064-speech-massive-validation",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_candidate_0064_inference",
+  "relationship_to_prior_work": "This reuses the exact, previously frozen Speech-MASSIVE validation cohort from experiment 0048. It was evaluated for candidate 0008, but not for candidate 0064. The parent output from 0048 is reused as the paired baseline. No Speech-MASSIVE results may be used to tune or select candidate 0064.",
+  "question": "On the provider-validated vi-VN Speech-MASSIVE validation rows, how does frozen candidate 0064 compare with the immutable parent checkpoint under unchanged FP32 greedy decoding?",
+  "source": {
+    "dataset": "FBK-MT/Speech-MASSIVE",
+    "config": "vi-VN",
+    "split": "validation",
+    "revision": "ff792febc16187a21e5bca38fb02a55daf91dc05",
+    "license": "CC-BY-NC-SA-4.0",
+    "selection": "All 1,978 rows with is_validated=true from the exact 0048 manifest; no reselection or outcome filtering.",
+    "manifest_sha256": "50a9ce7e86d469405f407b1610fff9bce1f370d1556a3b7647c416e90ef925e2",
+    "source_shards": [
+      {
+        "file": "validation-00000-of-00002.parquet",
+        "sha256": "bcd5f497b49baf9dd5672e082c4e8d431dae410c19009615bbeeced616eeaf20",
+        "bytes": 343773691
+      },
+      {
+        "file": "validation-00001-of-00002.parquet",
+        "sha256": "0392e589f7de814ce71755743ac8413d3d7aea5a9f6b605f884c4d344702586b",
+        "bytes": 333895823
+      }
+    ],
+    "examples": 1978,
+    "speaker_clusters": 28,
+    "known_limits": [
+      "Prompted readings of spoken-language-understanding commands, not spontaneous conversation.",
+      "The source paper notes that some recordings may not perfectly match the reference.",
+      "Speaker overlap with train_115 and model pretraining overlap are unknown.",
+      "The validation split was previously evaluated for candidate 0008; it is new only for candidate 0064."
+    ],
+    "access_boundary": "Use only this already-local validation split. Do not access the separate test repository or train_115. Keep licensed data local."
+  },
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate_id": "0064-larger-data-joiner-output-bias",
+    "candidate_patch": "artifacts/candidates/0064-joiner-output-bias.pt",
+    "candidate_patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+    "materialized_candidate_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+    "frozen": true,
+    "no_training_or_tuning_on_validation": true
+  },
+  "comparison": {
+    "arms": ["immutable parent checkpoint", "same parent plus frozen 0064 patch"],
+    "primary_metric": "Full validated-cohort CER delta, candidate minus parent.",
+    "secondary_metrics": ["WER", "word S/D/I counts", "changed hypotheses"],
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "decoder": "PyTorch FP32 CUDA greedy search; unchanged preprocessing and settings",
+    "baseline_run_reuse": {
+      "experiment": "0048 parent inference, identical checkpoint/manifest/decoder",
+      "local_output_sha256": "349df149a9ca3613f2cfe9913b09aa584e4f3eefbd8bcf0818b6b71439f90c06"
+    },
+    "uncertainty": "20,000 paired bootstrap replicates resampling the 28 speaker clusters with replacement; percentile 95% intervals; seed 20261129. No row-level bootstrap."
+  },
+  "interpretation": "One frozen comparison on a prompted SLU validation split. It cannot establish spontaneous-conversation performance, change candidate selection, or promote 0064 regardless of outcome. Parent remains the default absent stronger evidence.",
+  "data_handling": "Reuse the pinned local source and manifest. Publish code, preregistration, source/model/script hashes, and aggregate-only metrics. Do not publish audio, transcripts, speaker IDs, row identifiers, or item-level hypotheses.",
+  "scripts_sha256": {
+    "scripts/evaluate_pytorch_fleurs.py": "327c39c7e315b7eff02ea22f1ed25f9d167581076b0647dde382f9dd2f2c40f8",
+    "vendor/gipformer/infer_pytorch.py": "6287bccce31232a1d7d72a347bfd60b945facf6acb4dd9cc3c1a34741a7ca5dc",
+    "scripts/analyze_speech_massive_0071.py": "79abf36c5dd0eaed60e114144caf1aea38f15ace0678500d29c48bc25b5c1c1b"
+  },
+  "artifacts_to_publish": [
+    "experiments/0071-preregistration-frozen-0064-speech-massive-validation.json",
+    "scripts/analyze_speech_massive_0071.py",
+    "experiments/0071-frozen-0064-speech-massive-results.json",
+    "reports/speech-massive-0071-aggregate.json"
+  ]
+}
