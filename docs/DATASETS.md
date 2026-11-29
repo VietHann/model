@@ -89,3 +89,7 @@ VietPrism follow-up audit 0059 found a 94-row public preview from two videos, bu
 ## G-Group AI Lab domain test sets (source audit 0066)
 
 Four small test-only releases cover technology (508 items), education (495), finance (529), and public administration (515). Their cards state CC BY-NC 4.0 and describe real-world topic speech, but list no speaker IDs or source-held-out protocol, and do not explain reference verification or source-media/consent provenance. The Gipformer 1.5 model card, from the same publisher, already lists all four benchmarks and publishes its WER results on them. This does not prove training leakage, but prevents treating these data as independent confirmation of the base checkpoint. No audio was downloaded or played. Do not use for candidate selection unless provenance and annotation details are clarified; if cleared, report only as narrow domain diagnostics. See [`docs/DATASET_AUDIT_0066.md`](DATASET_AUDIT_0066.md).
+
+## MultiMed Vietnamese test and VietMed overlap (source audit 0067)
+
+The author MultiMed card and ACL 2025 statistics list 3,437 Vietnamese test items over 6.02 hours. The current VietMed test already used in experiment 0065 has 3,437 items and 21,680 seconds (6.02 hours). This exact count/duration match and shared author project strongly suggest the same or overlapping test split; row-level audio hashes were not checked. Do not treat MultiMed's Vietnamese test as new independent evidence or rescore it for 0064. See [`docs/DATASET_AUDIT_0067.md`](DATASET_AUDIT_0067.md).
