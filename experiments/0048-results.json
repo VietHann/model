@@ -17,5 +17,14 @@
     "parent_aggregate_rtf": 0.03240544282286882,
     "candidate_0008_aggregate_rtf": 0.032504663154194875,
     "interpretation": "Descriptive per-item runtime from the same sequential run. Startup excluded; no explicit CUDA synchronization or repeated controlled benchmark, so no speed claim is made."
+  },
+  "posthoc_influence_sensitivity": {
+    "metric": "CER candidate-minus-parent after excluding each speaker cluster one at a time",
+    "range": [
+      -0.0013508166300536233,
+      -0.0007843353102252556
+    ],
+    "all_28_exclusions_still_favor_candidate": true,
+    "interpretation": "Descriptive robustness check on the same validation split, not an independent evaluation or a tuning criterion."
   }
 }

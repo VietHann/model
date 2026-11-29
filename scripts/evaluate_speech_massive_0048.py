@@ -170,6 +170,15 @@ def main():
     sums = matrix[sampled].sum(axis=1)
     word_delta = (sums[:, 3] - sums[:, 2]) / sums[:, 0]
     char_delta = (sums[:, 5] - sums[:, 4]) / sums[:, 1]
+    total_ref_chars = sum(z["ref_chars"] for z in cluster)
+    total_parent_char_errors = sum(z["parent_char_errors"] for z in cluster)
+    total_candidate_char_errors = sum(z["candidate_char_errors"] for z in cluster)
+    leave_one_speaker_out_cer = [
+        (total_candidate_char_errors - z["candidate_char_errors"]
+         - total_parent_char_errors + z["parent_char_errors"])
+        / (total_ref_chars - z["ref_chars"])
+        for z in cluster
+    ]
     delta = {
         "WER": candidate["WER"] - baseline["WER"],
         "WER_95pct_speaker_cluster_CI": np.percentile(word_delta, [2.5, 97.5]).tolist(),
@@ -187,6 +196,13 @@ def main():
             sum(z["candidate_char_errors"] / z["ref_chars"] > z["parent_char_errors"] / z["ref_chars"] for z in cluster),
             sum(z["candidate_char_errors"] == z["parent_char_errors"] for z in cluster),
         ],
+        "posthoc_CER_leave_one_speaker_out_range": [
+            float(min(leave_one_speaker_out_cer)),
+            float(max(leave_one_speaker_out_cer)),
+        ],
+        "posthoc_all_single_speaker_exclusions_still_favor_candidate": all(
+            x < 0 for x in leave_one_speaker_out_cer
+        ),
     }
     aggregate = {
         "experiment_id": "0048-frozen-0008-speech-massive-vi-validation",

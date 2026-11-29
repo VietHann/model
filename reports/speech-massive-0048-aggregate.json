@@ -79,7 +79,12 @@
       15,
       10,
       3
-    ]
+    ],
+    "posthoc_CER_leave_one_speaker_out_range": [
+      -0.0013508166300536233,
+      -0.0007843353102252556
+    ],
+    "posthoc_all_single_speaker_exclusions_still_favor_candidate": true
   },
   "changed_hypotheses": 132,
   "retention": "Per-item audio, references, speaker metadata, and hypotheses remain local; this report contains aggregate metrics only.",
