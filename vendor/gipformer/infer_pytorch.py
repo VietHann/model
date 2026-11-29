@@ -466,7 +466,8 @@ def main():
         if not hasattr(model.encoder, "encoders"):
             raise RuntimeError("Expected Zipformer encoder stacks for layer tracing")
         for stack_index, stack in enumerate(model.encoder.encoders):
-            layers = getattr(stack, "layers", None)
+            core = getattr(stack, "encoder", stack)
+            layers = getattr(core, "layers", None)
             if layers is None:
                 raise RuntimeError(f"Encoder stack {stack_index} does not expose layers")
             for layer_index, layer in enumerate(layers):
