@@ -1,4 +1,4 @@
-# Dataset source audit 0045: Common Voice 27, LSVSC, PhoASR, and ViNV-TTS
+# Dataset source audit 0045: Vietnamese open speech-source review
 
 **Review date:** 2026-11-29  
 **Purpose:** Find an authorized, reproducible Vietnamese evaluation source that can add speaker-independent evidence beyond the completed read-speech and narrow-domain tests.  
