@@ -79,3 +79,5 @@ All audio is processed locally. No audio or transcripts from these corpora are s
 ## Newly surfaced sources reviewed in audit 0054
 
 The newly surfaced DongLaoAudio-Vi-5000h card describes a large Apache-2.0 synthetic Vietnamese corpus with a speaker-disjoint synthetic test split, but it states that the source news-text rights are not cleared by the dataset license; do not access it for this project until that is clarified. Bud500's card lists Apache-2.0 but warns that copyrighted public-source material may be included and gives no speaker-level test provenance. VietSpeech currently gates access behind unreviewed conditions, and SpeechDataAI's conversational audio is commercial. None adds an authorized natural-speech evaluation source today. See [`docs/DATASET_AUDIT_0054.md`](DATASET_AUDIT_0054.md).
+
+Tatoeba's public API currently reports 33,334 Vietnamese sentences but zero with audio; its audio search endpoint is marked unstable, and the audio metadata export does not contain language. Availability and contributor-to-speaker provenance are unresolved, so no experiment is registered. See [`docs/DATASET_AUDIT_0057.md`](DATASET_AUDIT_0057.md).
