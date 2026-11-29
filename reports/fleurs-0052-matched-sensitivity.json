@@ -1,0 +1,171 @@
+{
+  "analysis_id": "0052-posthoc-within-speaker-matched-activation-sensitivity",
+  "status": "completed_posthoc_sensitivity_same_cohort",
+  "matched_speaker_pairs": 3,
+  "speakers_not_included_same_exactness_group": 27,
+  "duration_non_exact_minus_exact_seconds": -0.2599999999999992,
+  "mean_absolute_duration_difference_seconds": 0.9800000000000004,
+  "reference_word_count_non_exact_minus_exact": 0.0,
+  "mean_absolute_reference_word_count_difference": 0.0,
+  "encoder_layer_profile": {
+    "stack_0_layer_0": {
+      "exact_mean_rms": 0.39133649071057636,
+      "non_exact_mean_rms": 0.3922199308872223,
+      "paired_non_exact_minus_exact_mean_rms": 0.0008834401766459147,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.019999980926513672,
+        0.022565513849258423
+      ]
+    },
+    "stack_0_layer_1": {
+      "exact_mean_rms": 0.4419640103975932,
+      "non_exact_mean_rms": 0.4465736548105876,
+      "paired_non_exact_minus_exact_mean_rms": 0.004609644412994385,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.006917029619216919,
+        0.0180070698261261
+      ]
+    },
+    "stack_1_layer_0": {
+      "exact_mean_rms": 0.3669559458891551,
+      "non_exact_mean_rms": 0.3677828907966614,
+      "paired_non_exact_minus_exact_mean_rms": 0.000826944907506307,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.004891127347946167,
+        0.008643001317977905
+      ]
+    },
+    "stack_1_layer_1": {
+      "exact_mean_rms": 0.41682753960291546,
+      "non_exact_mean_rms": 0.42009560267130536,
+      "paired_non_exact_minus_exact_mean_rms": 0.0032680630683898926,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.0024757087230682373,
+        0.008284300565719604
+      ]
+    },
+    "stack_2_layer_0": {
+      "exact_mean_rms": 0.3146718442440033,
+      "non_exact_mean_rms": 0.31592050194740295,
+      "paired_non_exact_minus_exact_mean_rms": 0.0012486577033996582,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.0022397637367248535,
+        0.006024986505508423
+      ]
+    },
+    "stack_2_layer_1": {
+      "exact_mean_rms": 0.32790984710057575,
+      "non_exact_mean_rms": 0.3292294541994731,
+      "paired_non_exact_minus_exact_mean_rms": 0.001319607098897298,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.0020612776279449463,
+        0.005762696266174316
+      ]
+    },
+    "stack_2_layer_2": {
+      "exact_mean_rms": 0.3656039635340373,
+      "non_exact_mean_rms": 0.36963872114817303,
+      "paired_non_exact_minus_exact_mean_rms": 0.004034757614135742,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.0017026662826538086,
+        0.007720202207565308
+      ]
+    },
+    "stack_3_layer_0": {
+      "exact_mean_rms": 0.249037633339564,
+      "non_exact_mean_rms": 0.24861822525660196,
+      "paired_non_exact_minus_exact_mean_rms": -0.00041940808296203613,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.0018012523651123047,
+        0.0015853047370910645
+      ]
+    },
+    "stack_3_layer_1": {
+      "exact_mean_rms": 0.22307195762793222,
+      "non_exact_mean_rms": 0.2228479435046514,
+      "paired_non_exact_minus_exact_mean_rms": -0.0002240141232808431,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.0020389705896377563,
+        0.0012659579515457153
+      ]
+    },
+    "stack_3_layer_2": {
+      "exact_mean_rms": 0.1951817919810613,
+      "non_exact_mean_rms": 0.19492720067501068,
+      "paired_non_exact_minus_exact_mean_rms": -0.00025459130605061847,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.0007127821445465088,
+        0.000626295804977417
+      ]
+    },
+    "stack_3_layer_3": {
+      "exact_mean_rms": 0.16835487882296243,
+      "non_exact_mean_rms": 0.16725031534830728,
+      "paired_non_exact_minus_exact_mean_rms": -0.0011045634746551514,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.003952935338020325,
+        0.00039184093475341797
+      ]
+    },
+    "stack_4_layer_0": {
+      "exact_mean_rms": 0.233474334081014,
+      "non_exact_mean_rms": 0.23421583076318106,
+      "paired_non_exact_minus_exact_mean_rms": 0.0007414966821670532,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.0001275390386581421,
+        0.001962214708328247
+      ]
+    },
+    "stack_4_layer_1": {
+      "exact_mean_rms": 0.2357008010149002,
+      "non_exact_mean_rms": 0.23492630819479624,
+      "paired_non_exact_minus_exact_mean_rms": -0.0007744928201039633,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.0027611851692199707,
+        0.0005189329385757446
+      ]
+    },
+    "stack_4_layer_2": {
+      "exact_mean_rms": 0.25545581181844074,
+      "non_exact_mean_rms": 0.25412782033284503,
+      "paired_non_exact_minus_exact_mean_rms": -0.0013279914855957031,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.005878567695617676,
+        0.003638714551925659
+      ]
+    },
+    "stack_5_layer_0": {
+      "exact_mean_rms": 0.2837159335613251,
+      "non_exact_mean_rms": 0.28471171855926514,
+      "paired_non_exact_minus_exact_mean_rms": 0.0009957849979400635,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.0005085468292236328,
+        0.004001259803771973
+      ]
+    },
+    "stack_5_layer_1": {
+      "exact_mean_rms": 0.34021525581677753,
+      "non_exact_mean_rms": 0.33793148398399353,
+      "paired_non_exact_minus_exact_mean_rms": -0.002283771832784017,
+      "paired_speaker_bootstrap_95pct_ci": [
+        -0.010310351848602295,
+        0.006572902202606201
+      ]
+    }
+  },
+  "predictor_profile": {
+    "exact_mean_rms": 1.0103422617246478,
+    "non_exact_mean_rms": 1.0095654320109773,
+    "paired_non_exact_minus_exact_mean_rms": -0.0007768297136703609,
+    "paired_speaker_bootstrap_95pct_ci": [
+      -0.012433584889068316,
+      0.017899239210016793
+    ]
+  },
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 20261129,
+  "interpretation": "Post-hoc within-speaker sensitivity only. Pairing does not control all utterance-level differences and is not an independent evaluation or tuning criterion.",
+  "retention": "No speaker IDs, references, hypotheses, audio, or item-level traces are included.",
+  "analysis_plan": "experiments/0052-posthoc-within-speaker-matched-plan.json",
+  "analysis_script_sha256": "3919f2bb01423c839db7a51c81b3edff2ccaf64cfe5521b542ee1adb21c3ad87"
+}

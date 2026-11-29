@@ -1,0 +1,85 @@
+{
+  "analysis_id": "0052-posthoc-within-speaker-matched-activation-sensitivity",
+  "status": "completed_posthoc_sensitivity_same_cohort",
+  "plan": "experiments/0052-posthoc-within-speaker-matched-plan.json",
+  "aggregate_report": "reports/fleurs-0052-matched-sensitivity.json",
+  "analysis_script": "scripts/analyze_fleurs_0052_matched_sensitivity.py",
+  "analysis_script_sha256": "3919f2bb01423c839db7a51c81b3edff2ccaf64cfe5521b542ee1adb21c3ad87",
+  "matched_speaker_pairs": 3,
+  "speakers_not_included_same_exactness_group": 27,
+  "mean_absolute_duration_difference_seconds": 0.9800000000000004,
+  "mean_absolute_reference_word_count_difference": 0.0,
+  "predictor_paired_delta": -0.0007768297136703609,
+  "predictor_paired_95pct_ci": [
+    -0.012433584889068316,
+    0.017899239210016793
+  ],
+  "encoder_layer_paired_95pct_ci": {
+    "stack_0_layer_0": [
+      -0.019999980926513672,
+      0.022565513849258423
+    ],
+    "stack_0_layer_1": [
+      -0.006917029619216919,
+      0.0180070698261261
+    ],
+    "stack_1_layer_0": [
+      -0.004891127347946167,
+      0.008643001317977905
+    ],
+    "stack_1_layer_1": [
+      -0.0024757087230682373,
+      0.008284300565719604
+    ],
+    "stack_2_layer_0": [
+      -0.0022397637367248535,
+      0.006024986505508423
+    ],
+    "stack_2_layer_1": [
+      -0.0020612776279449463,
+      0.005762696266174316
+    ],
+    "stack_2_layer_2": [
+      -0.0017026662826538086,
+      0.007720202207565308
+    ],
+    "stack_3_layer_0": [
+      -0.0018012523651123047,
+      0.0015853047370910645
+    ],
+    "stack_3_layer_1": [
+      -0.0020389705896377563,
+      0.0012659579515457153
+    ],
+    "stack_3_layer_2": [
+      -0.0007127821445465088,
+      0.000626295804977417
+    ],
+    "stack_3_layer_3": [
+      -0.003952935338020325,
+      0.00039184093475341797
+    ],
+    "stack_4_layer_0": [
+      -0.0001275390386581421,
+      0.001962214708328247
+    ],
+    "stack_4_layer_1": [
+      -0.0027611851692199707,
+      0.0005189329385757446
+    ],
+    "stack_4_layer_2": [
+      -0.005878567695617676,
+      0.003638714551925659
+    ],
+    "stack_5_layer_0": [
+      -0.0005085468292236328,
+      0.004001259803771973
+    ],
+    "stack_5_layer_1": [
+      -0.010310351848602295,
+      0.006572902202606201
+    ]
+  },
+  "interpretation": "Only three speakers form an exact/non-exact pair. Paired activation differences are small and intervals include zero; this weakens the full-cohort descriptive association but is too underpowered to establish no relationship.",
+  "retention": "No speaker IDs, references, hypotheses, audio, or item-level traces are included."
+}
