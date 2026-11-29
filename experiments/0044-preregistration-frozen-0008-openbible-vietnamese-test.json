@@ -1,0 +1,37 @@
+{
+  "experiment_id": "0044-frozen-0008-openbible-vietnamese-test",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_downloading_or_reading_test_audio_or_transcript_rows_or_running_inference",
+  "question": "How does frozen candidate 0008 compare with its parent on the complete Vietnamese test split in the pinned OpenBibleTTS author release?",
+  "hypothesis": "No direction is assumed for candidate-minus-parent score differences.",
+  "source": {
+    "dataset": "OpenBibleTTS / Open Bible resources - Vietnamese",
+    "repository": "davidguzmanr/open-bible-resources",
+    "revision": "7fbf0a1fea60bea76dc93a9f82156fdda2ddcac7",
+    "test_split": "Vietnamese/test; two Parquet shards",
+    "scope": "All 1,523 rows in the complete pinned test split; no sampling or content-based filtering.",
+    "license": "CC BY-SA 4.0 for the source audio/transcripts, as documented by the OpenBibleTTS paper and Open Bible source. Attribute Open Bible and the OpenBibleTTS authors; share adaptations only under compatible terms.",
+    "metadata_observation_before_registration": "The public dataset statistics endpoint reports 1,523 test verses: SPEAKER_00 1,459 and SPEAKER_01 64. Both speaker labels also occur in the train split. These are metadata counts only; test audio and transcript rows were not accessed before registration."
+  },
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate": "models/candidates/0008-gradient-joiner-bias-lr002",
+    "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "decoding": "PyTorch FP32 greedy search; unchanged tokenizer, channel policy, and decoding settings."
+  },
+  "sample_selection": {
+    "target": "The full test split in the pinned author release. Use every test audio/transcript pair exactly once.",
+    "eligibility": "Require the source's test inventory to map every non-empty reference to exactly one audio item. Do not add external data, deduplicate, filter by model outcome, or access train/validation rows for scoring.",
+    "outcome_blinding": "No test audio/transcript rows or model output will be inspected before this preregistration is committed.",
+    "failure_rule": "If the pinned split is unavailable, the data inventory is ambiguous, or the number of usable aligned pairs differs from the pinned metadata count, stop and document the mismatch; do not substitute another OpenBibleTTS release or silently omit rows."
+  },
+  "analysis": {
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "primary_metric": "Full test split CER; candidate minus parent absolute difference.",
+    "secondary_metrics": ["full test split WER", "parent and candidate S/D/I counts", "changed hypotheses"],
+    "uncertainty": "Report complete-test point estimates only. The split has two diarization-generated speaker IDs, both also present in train, with a 96% utterance concentration in one label. No speaker-cluster confidence interval or speaker-disjoint claim will be made.",
+    "interpretation": "This is a narrow scripture-domain read-speech diagnostic on held-out verses, not independent speaker evidence or conversational/dialect robustness evidence. Speaker labels are automatically diarized and may contain errors. Pretraining overlap is unknown. Do not tune, select, threshold, or promote candidate 0008 based on this result; candidate remains provisional."
+  },
+  "retention": "Process audio locally. Publish only code, source/version citation, integrity hashes, and aggregate-only metrics. Do not publish audio, transcript files, filenames, speaker IDs, or per-item hypotheses."
+}
