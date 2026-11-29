@@ -31,6 +31,8 @@ The script verifies the parent hash and writes candidate metadata with the resul
 
 ## External and domain diagnostics
 
+Experiment 0075 also compared frozen 0064 on the complete official FLEURS test split: WER +0.054 pp (95% speaker-cluster CI [−0.046, +0.160]); CER −0.117 pp (CI [−0.180, −0.054]). Rerunning the parent reproduced the exact 0040 metrics. This test was already used for 0008, and candidate 0064 was developed after those earlier FLEURS results were known. Treat it as a reused-corpus diagnostic only; it is not independent or new-domain evidence and must not be used to tune or select a candidate. Execution source hashes and comparison with the vendored inference code are recorded in experiment 0075 amendment 02. See `experiments/0075-frozen-0064-fleurs-test-results.json` and `reports/fleurs-0075-aggregate.json`.
+
 Experiment 0065 compared the frozen patch on four already-local cohorts. All four had previously been scored for candidate 0008; they were new only for candidate 0064. These are not untouched research benchmarks.
 
 | Cohort | Items / clusters | WER delta, pp (95% CI) | CER delta, pp (95% CI) | Scope and limitation |
@@ -64,3 +66,4 @@ These corpora differ in domain, split quality, annotation, normalization, cluste
 - OpenBibleTTS: experiment 0072 preregistration and `reports/openbible-0072-aggregate.json`.
 - Patch geometry: read-only experiment 0073 in `reports/0073-bias-geometry.json`, reproducible with `scripts/analyze_bias_geometry_0064.py`; no audio, references, or evaluation outputs were used.
 - Materialization integrity: experiment 0074 in `reports/0074-materialization-verification.json`, reproducible with `scripts/verify_materialized_candidate.py` when the parent checkpoint and released patch are available.
+- Previously used official FLEURS test: experiment 0075 preregistrations, execution amendments, aggregate-only report, and `scripts/0075-eval-notes.md`.

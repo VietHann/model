@@ -1,0 +1,45 @@
+{
+  "experiment_id": "0075-frozen-0064-fleurs-official-test-diagnostic",
+  "registered_utc_date": "2026-11-29",
+  "status": "completed_once_on_complete_official_test_split",
+  "preregistration": "experiments/0075-preregistration-frozen-0064-fleurs-test.json",
+  "amendment": "experiments/0075-amendment-01-pinned-asset-downloader.json",
+  "execution_provenance_amendment": "experiments/0075-amendment-02-execution-provenance.json",
+  "downloader": "scripts/download_fleurs_0075_assets.py",
+  "preparation_script": "scripts/prepare_fleurs_test_0040.py",
+  "analysis_script": "scripts/analyze_fleurs_0075.py",
+  "reproduction_notes": "scripts/0075-eval-notes.md",
+  "aggregate_report": "reports/fleurs-0075-aggregate.json",
+  "frozen_candidate_0064_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+  "coverage": {
+    "utterances": 857,
+    "speakers": 347,
+    "candidate_hypotheses_changed_vs_parent": 138
+  },
+  "parent": {
+    "WER": 0.08828981924918894,
+    "CER": 0.06007745176708649,
+    "substitutions": 1341,
+    "deletions": 124,
+    "insertions": 821
+  },
+  "candidate_0064": {
+    "WER": 0.08883052680364592,
+    "CER": 0.058908697624114714,
+    "substitutions": 1355,
+    "deletions": 93,
+    "insertions": 852
+  },
+  "candidate_minus_parent": {
+    "WER_delta": 0.0005407075544569817,
+    "WER_95pct_speaker_cluster_CI": [-0.00045843523395561886, 0.0015960849856717584],
+    "CER_delta": -0.0011687541429717743,
+    "CER_95pct_speaker_cluster_CI": [-0.0017967013376080146, -0.0005408884014150959],
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20261129
+  },
+  "interpretation": "The CER interval favors frozen candidate 0064, while the WER interval includes zero. This split was previously evaluated for candidate 0008 and is same-source read-speech evidence, not an untouched or new-domain replication. Do not tune, select, or promote 0064 from this result; the parent remains default.",
+  "retention": "Only aggregate metrics and source hashes are released; test audio, references, manifest, and item-level outputs remain local."
+}

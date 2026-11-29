@@ -1,0 +1,22 @@
+{
+  "experiment_id": "0075",
+  "amendment": "02",
+  "recorded_utc_date": "2026-11-29",
+  "status": "execution-provenance clarification recorded after both frozen runs and before publication of results",
+  "reason": "The inference was executed from the full local research workspace, while the release repository stores the inference entry point under vendor/.",
+  "execution": {
+    "runtime": "PyTorch FP32, CUDA Tesla T4, greedy_search",
+    "evaluator_source_label": "research-workspace evaluate_pytorch_fleurs.py",
+    "evaluator_source_sha256": "054c10cc834118466c93746c3e6e109c34b55cbe462871f8290a41227486c693",
+    "inference_source_label": "research-workspace upstream/gipformer/infer_pytorch.py",
+    "inference_source_sha256": "9e8c92bfa6bcf024f01d143a3dc10221523949c5a62d54134b7375dd6dc9e457"
+  },
+  "release_repository_sources": {
+    "evaluator": "scripts/evaluate_pytorch_fleurs.py",
+    "evaluator_sha256": "327c39c7e315b7eff02ea22f1ed25f9d167581076b0647dde382f9dd2f2c40f8",
+    "inference": "vendor/gipformer/infer_pytorch.py",
+    "inference_sha256": "6287bccce31232a1d7d72a347bfd60b945facf6acb4dd9cc3c1a34741a7ca5dc"
+  },
+  "source_comparison": "The evaluator wrapper differs only in how it resolves the inference script (local upstream path versus release vendor path). The local inference file adds optional encoder-layer tracing hooks and output; the tracing flag was not enabled. The model loading, feature extraction, greedy decoding, normalization, and scoring paths used in this run match the vendored implementation. This source comparison is based on the full file diff.",
+  "analysis_impact": "This records the exact executed source versions; it does not change data, candidate weights, inference settings, metrics, or interpretation. No second inference was run."
+}

@@ -1,0 +1,81 @@
+{
+  "experiment_id": "0075-frozen-0064-fleurs-official-test-diagnostic",
+  "dataset": "google/fleurs vi_vn official test",
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "license": "CC-BY-4.0",
+  "split_history": "Previously evaluated for candidate 0008 in 0040; new comparison is for frozen 0064 and is not an untouched replication.",
+  "source_integrity": {
+    "test_tsv_sha256": "eb744c2be5f677b49c35527d428a4f647294bd0f67abd790c296e91efaaffb93",
+    "archive_sha256": "b359261216ef14b8eea159abce794e270c2a0be903218cf1e1e8f7c7c1565b5c",
+    "audio_files": 857,
+    "audio_bytes": 692125226,
+    "audio_collection_sha256_sorted_filename_and_file_sha256": "9248ceb3bfe4aa074907ea22a40cc5d2a9b4ac1df37c6293f7b5ac908ead7786",
+    "local_manifest_sha256": "d927e3c7b6b75b114a8e161d4211fc305bf841504f07d8f4ea025bb7ce6e0594"
+  },
+  "sample": {
+    "utterances": 857,
+    "speaker_clusters": 347,
+    "audio_seconds": 10813.68
+  },
+  "normalization": "lowercase, strip ASCII and listed Unicode punctuation, collapse whitespace; preserve digits, matching experiment 0040",
+  "execution_provenance": {
+    "runtime": "PyTorch FP32, CUDA Tesla T4, greedy_search",
+    "evaluator_source_label": "research-workspace evaluate_pytorch_fleurs.py",
+    "evaluator_source_sha256": "054c10cc834118466c93746c3e6e109c34b55cbe462871f8290a41227486c693",
+    "inference_source_label": "research-workspace upstream/gipformer/infer_pytorch.py",
+    "inference_source_sha256": "9e8c92bfa6bcf024f01d143a3dc10221523949c5a62d54134b7375dd6dc9e457"
+  },
+  "release_repository_sources": {
+    "evaluator": "scripts/evaluate_pytorch_fleurs.py",
+    "evaluator_sha256": "327c39c7e315b7eff02ea22f1ed25f9d167581076b0647dde382f9dd2f2c40f8",
+    "inference": "vendor/gipformer/infer_pytorch.py",
+    "inference_sha256": "6287bccce31232a1d7d72a347bfd60b945facf6acb4dd9cc3c1a34741a7ca5dc"
+  },
+  "execution_source_comparison": "The evaluator wrapper differs only in how it resolves the inference script (local upstream path versus release vendor path). The local inference file adds optional encoder-layer tracing hooks and output; the tracing flag was not enabled. The model loading, feature extraction, greedy decoding, normalization, and scoring paths used in this run match the vendored implementation. This source comparison is based on the full file diff.",
+  "parent_reproduction_check": {
+    "prior_experiment": "0040-frozen-0008-fleurs-official-test",
+    "WER_matches_exactly": true,
+    "CER_matches_exactly": true
+  },
+  "parent": {
+    "WER": 0.08828981924918894,
+    "CER": 0.06007745176708649,
+    "substitutions": 1341,
+    "deletions": 124,
+    "insertions": 821
+  },
+  "candidate_0064": {
+    "WER": 0.08883052680364592,
+    "CER": 0.058908697624114714,
+    "substitutions": 1355,
+    "deletions": 93,
+    "insertions": 852
+  },
+  "delta_candidate_minus_parent": {
+    "WER": 0.0005407075544569817,
+    "WER_95pct_speaker_cluster_CI": [
+      -0.00045843523395561886,
+      0.0015960849856717584
+    ],
+    "CER": -0.0011687541429717743,
+    "CER_95pct_speaker_cluster_CI": [
+      -0.0017967013376080146,
+      -0.0005408884014150959
+    ],
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20261129
+  },
+  "changed_hypotheses": 138,
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+    "candidate_patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a"
+  },
+  "limitations": [
+    "The complete official FLEURS test split was previously evaluated for candidate 0008; this is a reused-corpus diagnostic for frozen 0064, not an untouched replication.",
+    "This is read-speech evidence from the same source as earlier FLEURS experiments, not evidence of new-domain generalization.",
+    "Model pretraining overlap with FLEURS is unknown.",
+    "Do not use this result to tune, select, threshold, or promote candidate 0064; the parent remains default."
+  ],
+  "retention": "Audio, TSV, transcript-bearing manifest, and per-item hypotheses remain local; only aggregate metrics and hashes are released."
+}
