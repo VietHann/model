@@ -1,0 +1,43 @@
+# Evidence summary for candidate 0008
+
+**As of:** 2026-11-29  
+**Purpose:** Summarize the frozen candidate's comparable, completed evaluations without pooling different datasets or treating diagnostics as independent test evidence. All deltas are candidate minus parent in percentage points (pp); negative values favor candidate. Candidate 0008 is unchanged throughout the evaluations listed here.
+
+## Human-reference final evaluations
+
+| Evaluation | Items / clusters | WER delta (95% paired cluster CI) | CER delta (95% paired cluster CI) | Scope note |
+|---|---:|---:|---:|---|
+| FLEURS official test, exp. 0040 | 857 / 347 speakers | +0.050 [−0.053, +0.162] | **−0.124 [−0.190, −0.058]** | Read speech; same corpus used in development; test split spent. |
+| VIVOS official test, exp. 0036 | 760 / 19 speakers | +0.091 [0.000, +0.208] | +0.037 [−0.009, +0.086] | Read speech; test split spent; model pretraining overlap is unknown. |
+| DNU-ViSpeech v1.1 test, exp. 0034 | 3,345 / 4 speakers | −0.029 [−0.052, 0.000] | −0.040 [−0.085, +0.005] | Four clusters limit uncertainty estimates; recording setup and speaker shift are confounded. |
+| VietMed test, exp. 0035 | 3,437 / 27 speakers | +0.034 [−0.038, +0.112] | −0.058 [−0.125, +0.014] | Medical domain; test split spent. |
+| ViMD multi-dialect test sample, exp. 0039 | 120 / 60 speakers | +0.158 [−0.019, +0.335] | +0.069 [−0.107, +0.245] | Equal-region macro result; broadcast speech; test sample spent. |
+
+The point estimate for WER is lower on one of these five evaluations. CER is lower on three; only the FLEURS CER interval excludes zero. None of these evaluations establishes a general WER improvement. The positive FLEURS CER result is limited to the same read-speech corpus, and the other human-reference results have intervals that include zero. Do not pool these intervals: the datasets, split designs, scoring protocols, cluster counts, and domains differ.
+
+## Other evidence (not counted as independent human-reference tests)
+
+| Evidence | Result | Interpretation boundary |
+|---|---|---|
+| Fresh FLEURS train-speaker cohort, exp. 0038 | 120 items / 60 speakers; WER −0.062 pp (CI [−0.235, +0.064]); CER −0.120 pp (CI [−0.334, +0.029]). | New speakers, but same dataset/domain; both intervals include zero. |
+| FOSD v4 full release, exp. 0042 | 25,921 pairs; WER −0.035 pp; CER −0.106 pp. | No held-out split or speaker IDs; descriptive full-release comparison only, no interval. |
+| OpenBibleTTS Vietnamese test, exp. 0044 | 1,523 verses; WER +0.106 pp; CER −0.031 pp. | Verse-held-out, but two diarization labels overlap train and are highly imbalanced; no interval. |
+| VietSuperSpeech validation, exp. 0037 | 240 clips / 60 source-video clusters; WER +0.020 pp (CI [−0.386, +0.383]); CER −1.129 pp (CI [−1.919, −0.479]). | Agreement with Zipformer pseudo-labels, not human-reference accuracy. |
+
+These results can motivate follow-up hypotheses, but they do not change the candidate decision.
+
+## Decision
+
+Keep `0008-gradient-joiner-bias-lr002` as a **provisional CER-focused Pareto candidate**. Do not label it the overall best or a general replacement. Preserve the original checkpoint as the default. Candidate promotion requires a preregistered evaluation on a newly available, authorized corpus with independent human references, speaker/source grouping, and a predeclared WER/CER acceptance rule. Do not tune against the spent test splits summarized above.
+
+## Source records
+
+- FLEURS official test: [`experiments/0040-preregistration-fleurs-official-test-0008.json`](../experiments/0040-preregistration-fleurs-official-test-0008.json), [`reports/fleurs-test-0040-aggregate.json`](../reports/fleurs-test-0040-aggregate.json)
+- VIVOS official test: [`experiments/0036-preregistration-vivos-official-test-0008.json`](../experiments/0036-preregistration-vivos-official-test-0008.json)
+- DNU-ViSpeech v1.1 test: [`experiments/0034-preregistration-dnu-vispeech-final-test-0008.json`](../experiments/0034-preregistration-dnu-vispeech-final-test-0008.json)
+- VietMed test: [`experiments/0035-preregistration-vietmed-test-0008.json`](../experiments/0035-preregistration-vietmed-test-0008.json)
+- ViMD multi-dialect sample: [`experiments/0039-preregistration-vimd-multidialect-test-0008.json`](../experiments/0039-preregistration-vimd-multidialect-test-0008.json), [`reports/vimd-test-0039-aggregate.json`](../reports/vimd-test-0039-aggregate.json)
+- FLEURS train cohort: [`reports/fleurs-fresh-0038-aggregate.json`](../reports/fleurs-fresh-0038-aggregate.json)
+- FOSD: [`reports/fosd-0042-aggregate.json`](../reports/fosd-0042-aggregate.json)
+- OpenBibleTTS: [`reports/openbible-0044-aggregate.json`](../reports/openbible-0044-aggregate.json)
+- VietSuperSpeech: [`reports/vietsuperspeech-validation-0008-paired-analysis.json`](../reports/vietsuperspeech-validation-0008-paired-analysis.json)
