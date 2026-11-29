@@ -1,0 +1,79 @@
+{
+  "experiment_id": "0078-frozen-0064-vivos-previously-unseen-train-speakers",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_downloading_or_reading_selected_speaker_rows",
+  "question": "How does frozen candidate 0064 compare with its immutable parent on all VIVOS v1.0 train utterances from the 11 speaker IDs absent from every prior project VIVOS manifest?",
+  "hypothesis": "No direction is assumed for candidate-minus-parent WER or CER.",
+  "relationship_to_prior_work": {
+    "cohort": "The 11 listed VIVOS train speaker IDs were identified by comparing existing local project manifests with the corpus's published 46-train-speaker inventory. They have not appeared in prior project VIVOS manifests. Candidate 0008 was evaluated on other VIVOS train-speaker subsets, and frozen candidate 0064 was evaluated on the official VIVOS test; this is new-speaker evidence for 0064 within an already studied corpus, not an untouched corpus replication.",
+    "candidate_history": "Candidate 0064 is frozen and its patch/checkpoint hashes are recorded below. Its fit used FLEURS train only. Earlier VIVOS results for candidate 0008 were already known when the 0064 approach was designed; therefore this is a one-time frozen diagnostic and not blinded confirmatory evidence.",
+    "interpretation_boundary": "Do not tune, select, threshold, promote, or change any model from this result. The immutable parent remains default regardless of outcome. This cohort is from the VIVOS train split, not the official test; VIVOS is prepared read speech, and overlap with the parent model's pretraining is unknown."
+  },
+  "source": {
+    "dataset": "AILAB/HCMUS VIVOS v1.0 via Hugging Face mirror duymanh1606/vietnamese_asr",
+    "revision": "851c7ed399625a22da0ddf4037c76fed830c30fe",
+    "split": "train only; two pinned Parquet shards, filtered to the fixed speaker list below",
+    "license": "CC BY-NC-SA 4.0; non-commercial research only",
+    "files": [
+      {
+        "path": "data/train-00001-of-00003.parquet",
+        "bytes": 616772234,
+        "sha256": "4d0c1817e18134d9504d0f62d731c52d3bf4ed509a97908ecb2b62729a4f2caf"
+      },
+      {
+        "path": "data/train-00002-of-00003.parquet",
+        "bytes": 656491530,
+        "sha256": "d66668d62bf623bbde983ddb7542f894b0ef8e17e5f8118c0d8560a692ca9399"
+      }
+    ],
+    "fixed_speakers": [
+      "VIVOSSPK23",
+      "VIVOSSPK26",
+      "VIVOSSPK27",
+      "VIVOSSPK30",
+      "VIVOSSPK32",
+      "VIVOSSPK33",
+      "VIVOSSPK34",
+      "VIVOSSPK35",
+      "VIVOSSPK38",
+      "VIVOSSPK39",
+      "VIVOSSPK45"
+    ],
+    "speaker_exclusion": "Before any source-shard download, compare the fixed list to all local VIVOS manifests and stop if there is any speaker overlap. Do not substitute speakers."
+  },
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate": "frozen candidate 0064",
+    "candidate_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+    "patch": "artifacts/candidates/0064-joiner-output-bias.pt",
+    "patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+    "decoding": "PyTorch FP32 greedy search; unchanged tokenizer, preprocessing, and decoding settings"
+  },
+  "sample_selection": {
+    "target": "Every train row belonging to the 11 fixed speaker IDs in the two pinned shards, exactly once, sorted by speaker ID then source row. No sampling, balancing by outcome, filtering by model output, or replacement.",
+    "expected_speakers": 11,
+    "pre_inference_checks": [
+      "Verify both complete Parquet shard SHA-256 values and byte lengths.",
+      "Verify all 11 fixed speakers occur in the pinned train shards and none occur in any prior project VIVOS manifest.",
+      "Select every row for those speakers; require no other speaker ID in the manifest and unique audio filenames.",
+      "Verify every extracted WAV matches its Parquet audio payload hash and required 16 kHz mono format.",
+      "Write the local transcript-bearing manifest and its SHA-256 before inference."
+    ],
+    "failure_rule": "If any source hash, fixed speaker, row mapping, audio hash, or format check fails, stop before inference. Do not access any test shard, alter the fixed speaker set, or replace rows."
+  },
+  "analysis": {
+    "primary_metric": "CER; candidate 0064 minus parent, reported in percentage points",
+    "secondary_metrics": [
+      "WER",
+      "S/D/I counts",
+      "changed hypotheses",
+      "utterance and speaker counts",
+      "number of speakers with lower/equal/higher candidate error"
+    ],
+    "normalization": "lowercase, strip ASCII and listed Unicode punctuation, collapse whitespace; preserve digits; use identically for both arms",
+    "uncertainty": "20,000 paired speaker-cluster bootstrap replicates; resample the 11 speaker IDs with replacement and retain every utterance for each sampled speaker; seed 20261130; percentile 95% intervals. Interpret interval resolution cautiously with only 11 clusters.",
+    "analysis_script": "scripts/analyze_vivos_0078.py",
+    "interpretation": "Report this fixed-cohort comparison only. Do not pool across corpora, claim broad dialect/noise/conversation robustness, or use the result for further candidate selection or patch changes. The parent-default decision remains unchanged."
+  },
+  "retention": "Keep source Parquet shards, extracted audio, transcript-bearing manifests, hypotheses, and per-item outputs local. Publish preregistration, code, source/model/script hashes, and aggregate metrics only."
+}
