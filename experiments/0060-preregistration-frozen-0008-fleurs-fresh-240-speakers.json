@@ -1,0 +1,43 @@
+{
+  "experiment_id": "0060-frozen-0008-fleurs-fresh-train-240-speaker-replication",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_sample_selection_and_inference",
+  "question": "Does frozen candidate 0008 retain its paired CER/WER behavior on a newly selected 480-utterance FLEURS vi_vn train cohort from speakers, filenames, and normalized references absent from all prior FLEURS train manifests?",
+  "hypothesis": "Based on prior same-source FLEURS results, candidate 0008 may reduce CER while WER remains uncertain. This is a fresh-speaker, same-source read-speech replication only and cannot establish cross-domain robustness.",
+  "source": {
+    "dataset": "google/fleurs vi_vn train",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "license": "CC-BY-4.0",
+    "metadata_path": "data/vi_vn/train.tsv",
+    "metadata_sha256": "c714df11001942e0d1b3a00c0928828b30beb2e6331786032f7bf75d8ff88563",
+    "audio_archive_bytes": 1607278457,
+    "audio_archive_sha256": "016a568afc1909cfaf9efb1a2fc2f1d3311e646d9b52d05dc2e84ac0c17c34ce"
+  },
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate": "models/candidates/0008-gradient-joiner-bias-lr002",
+    "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "decoding": "PyTorch FP32 greedy search; no decoding changes"
+  },
+  "sample_selection": {
+    "target": "480 utterances from 240 speakers, exactly 2 utterances per speaker",
+    "eligibility": "FLEURS vi_vn train only. Exclude every speaker ID, filename, and lowercase punctuation-stripped normalized reference appearing in every pre-existing FLEURS vi_vn train manifest available in the research workspace, including experiments 0017, 0027, 0038, 0052, and 0053. Do not inspect audio or model output during selection.",
+    "speaker_order": "Sort eligible speaker IDs by SHA256 of UTF-8 string 0060|20261129|speaker_id; select the first 240 with at least 2 eligible rows.",
+    "utterance_order": "Within each selected speaker sort eligible filenames by SHA256 of UTF-8 string 0060|20261129|utterance|filename; select the first two.",
+    "failure_rule": "If fewer than 240 eligible speakers remain, stop before extracting audio or running inference; do not relax exclusions or reduce the target."
+  },
+  "analysis": {
+    "primary_metric": "CER delta, candidate minus parent, using lowercase, punctuation stripped, whitespace collapsed, digits preserved.",
+    "secondary_metric": "WER delta under the same normalization; Vietnamese whitespace-token WER is approximate syllable error rate.",
+    "uncertainty": "20,000 paired bootstrap replicates resampling speaker clusters with replacement; seed 20261129; report percentile 95% confidence intervals.",
+    "descriptives": [
+      "WER and CER point estimates",
+      "S/D/I counts",
+      "number of changed hypotheses",
+      "speaker-level paired deltas"
+    ],
+    "interpretation": "Same-source FLEURS read-speech replication. Potential pretraining overlap is unknown. This cohort is not to be used for patch tuning, threshold adjustment, candidate promotion, or selecting among candidate variants."
+  },
+  "retention": "Keep audio, transcript-bearing manifest, references, hypotheses, and per-item outputs local under FLEURS CC-BY-4.0 attribution requirements. Publish preregistration, sample-selection/inference/analysis code, pinned hashes, and aggregate-only results."
+}
