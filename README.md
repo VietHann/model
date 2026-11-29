@@ -4,7 +4,7 @@ This repository records a reproducible research program around the MIT-licensed 
 
 ## Current conclusion
 
-Candidate `0008-gradient-joiner-bias-lr002` edits only `joiner.output_linear.bias` (2,000 parameters) and is a **provisional CER-focused Pareto candidate**, not a generally better model. FLEURS paired results favor CER with uncertain WER; official VIVOS, DNU-ViSpeech, and VietMed test results show tradeoffs. Experiment 0037 found lower CER agreement but flat WER against VietSuperSpeech pseudo-labels; this is not human-reference accuracy. See [`docs/FINDINGS.md`](docs/FINDINGS.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md) before using the candidate.
+Candidate `0008-gradient-joiner-bias-lr002` edits only `joiner.output_linear.bias` (2,000 parameters) and is a **provisional CER-focused Pareto candidate**, not a generally better model. FLEURS cohorts show small favorable CER point estimates; the fresh 0038 WER and CER intervals both include zero; official VIVOS, DNU-ViSpeech, and VietMed test results show tradeoffs. Experiment 0037 found lower CER agreement but flat WER against VietSuperSpeech pseudo-labels; this is not human-reference accuracy. Experiment 0038 found favorable but uncertain WER/CER point estimates on 120 additional fresh FLEURS train clips. See [`docs/FINDINGS.md`](docs/FINDINGS.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md) before using the candidate.
 
 ## Contents
 

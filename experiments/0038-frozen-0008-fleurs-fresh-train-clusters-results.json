@@ -1,0 +1,41 @@
+{
+  "experiment_id": "0038-frozen-0008-fleurs-fresh-train-clusters-results",
+  "preregistration": "experiments/0038-preregistration-fleurs-fresh-train-clusters.json",
+  "status": "completed_frozen_candidate_replication_no_promotion",
+  "selection_manifest_sha256_local_only": "51bd856f97b7c66d89c52bf3fb592030e37333416f5baa38ab0bc20fd6c396b7",
+  "selection_code": "prepare_fleurs_fresh_0038.py",
+  "selection_code_sha256": "e3adde83365cd1aafe398d752dba80465d3f017cb1448fea8b604b06272c26d5",
+  "aggregate_report": "reports/fleurs-fresh-0038-aggregate.json",
+  "aggregate_report_sha256": "bc1216ef2177e9d4b4df008dc415fd0218f0add05420a1df52df1fa11b6b269e",
+  "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+  "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+  "data_integrity": {
+    "selected_clips": 120,
+    "speaker_clusters": 60,
+    "speaker_overlap_with_prior_fleurs_train_manifests": 0,
+    "filename_overlap_with_prior_fleurs_train_manifests": 0,
+    "exact_normalized_reference_overlap_with_candidate_fit": 0,
+    "verified_audio_hash_rate_or_duration_failures": 0,
+    "sample_rate_hz": 16000,
+    "total_audio_seconds": 1196.7,
+    "pinned_audio_archive_sha256": "016a568afc1909cfaf9efb1a2fc2f1d3311e646d9b52d05dc2e84ac0c17c34ce"
+  },
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "baseline": {"WER": 0.05479876160990712, "CER": 0.038196398424310635, "S": 93, "D": 11, "I": 73},
+  "candidate_0008": {"WER": 0.05417956656346749, "CER": 0.03700056274620146, "S": 94, "D": 8, "I": 73},
+  "paired_delta_candidate_minus_baseline": {
+    "WER_percentage_points": -0.06191950464396259,
+    "WER_95pct_speaker_bootstrap_CI_percentage_points": [-0.2347417840375586, 0.06357279084551761],
+    "CER_percentage_points": -0.11958356781091722,
+    "CER_95pct_speaker_bootstrap_CI_percentage_points": [-0.33440703271855974, 0.02862561419835381],
+    "replicates": 20000,
+    "seed": 20261129
+  },
+  "changed_hypotheses": 10,
+  "speaker_direction_counts": {
+    "WER": {"candidate_better": 2, "equal": 57, "candidate_worse": 1},
+    "CER": {"candidate_better": 6, "equal": 52, "candidate_worse": 2}
+  },
+  "interpretation": "Point estimates favor candidate 0008, but both paired speaker-bootstrap intervals include zero. This is a same-source read-speech replication only; it does not support general promotion or cross-domain robustness.",
+  "retention": "The transcript-bearing manifest and per-item baseline/candidate reports remain local and are excluded from the public repository. Only preregistration, source code, and aggregate results are shared."
+}

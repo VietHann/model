@@ -144,5 +144,21 @@
     ],
     "changed_hypotheses": 133,
     "interpretation": "CER agreement with pseudo-labels favored 0008; WER was effectively flat. This is not human-reference accuracy or evidence of broad generalization; no promotion."
+  },
+  "external_fleurs_fresh_train_0038": {
+    "sample_utterances": 120,
+    "speaker_clusters": 60,
+    "speaker_and_fit_text_disjoint": true,
+    "wer_delta_percentage_points": -0.06191950464396259,
+    "wer_95pct_speaker_cluster_ci_percentage_points": [
+      -0.2347417840375586,
+      0.0635727908455176
+    ],
+    "cer_delta_percentage_points": -0.11958356781091722,
+    "cer_95pct_speaker_cluster_ci_percentage_points": [
+      -0.33440703271855976,
+      0.02862561419835381
+    ],
+    "interpretation": "Same-source FLEURS read-speech replication; point estimates favor candidate but both intervals include zero. Does not establish generalization or promotion."
   }
 }

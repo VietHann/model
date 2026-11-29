@@ -1,0 +1,59 @@
+{
+  "experiment_id": "0038-frozen-0008-fleurs-fresh-train-clusters",
+  "reference_source": "google/fleurs vi_vn train, pinned revision 70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "interpretation": "same-source speaker-disjoint and fit-text-disjoint read-speech replication; not cross-domain evidence",
+  "license": "CC-BY-4.0",
+  "sample": {
+    "utterances": 120,
+    "speaker_clusters": 60,
+    "utterances_per_speaker": 2
+  },
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "parent": {
+    "WER": 0.05479876160990712,
+    "CER": 0.038196398424310635,
+    "substitutions": 93,
+    "deletions": 11,
+    "insertions": 73
+  },
+  "candidate_0008": {
+    "WER": 0.05417956656346749,
+    "CER": 0.03700056274620146,
+    "substitutions": 94,
+    "deletions": 8,
+    "insertions": 73
+  },
+  "delta_candidate_minus_parent": {
+    "WER": -0.0006191950464396259,
+    "WER_95pct_speaker_bootstrap_CI": [
+      -0.002347417840375586,
+      0.000635727908455175
+    ],
+    "CER": -0.0011958356781091722,
+    "CER_95pct_speaker_bootstrap_CI": [
+      -0.0033440703271855974,
+      0.0002862561419835381
+    ],
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20261129
+  },
+  "changed_hypotheses": 10,
+  "speaker_direction_counts": {
+    "WER": {
+      "candidate_better": 2,
+      "equal": 57,
+      "candidate_worse": 1
+    },
+    "CER": {
+      "candidate_better": 6,
+      "equal": 52,
+      "candidate_worse": 2
+    }
+  },
+  "limitations": [
+    "Both paired 95% intervals include zero.",
+    "The sample is from FLEURS read speech; no conversational, noisy, or regional robustness claim follows.",
+    "Bootstrap clusters are speakers, with only two utterances per sampled speaker.",
+    "Candidate status remains provisional; this result does not authorize tuning or promotion."
+  ]
+}
