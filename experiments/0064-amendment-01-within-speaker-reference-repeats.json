@@ -1,0 +1,19 @@
+{
+  "amendment_id": "0064-amendment-01",
+  "registered_utc_date": "2026-11-29",
+  "applies_to": "experiments/0064-preregistration-more-data-joiner-bias.json",
+  "status": "registered_after_metadata_only_selector_bug_and_before_audio_materialization_or_training",
+  "reason": "The first selector implementation incorrectly required the two clips selected for one speaker to have different normalized references. FLEURS vi_vn train metadata shows that clips grouped under the same speaker may repeat the same normalized reference. The selector stopped with an apparent zero eligible speakers before extracting audio or producing a manifest; the output path does not exist and no audio, model hypotheses, or evaluation results were inspected.",
+  "amendment": {
+    "fit_and_evaluation_cohort_rule": "A selected speaker must have at least two distinct filenames with the same normalized reference, and that reference must be absent from all prior FLEURS train manifests. The two clips from that speaker may share that normalized reference, as is common in this release.",
+    "cross_cohort_disjointness": "A normalized reference may repeat among the two clips from its own speaker, but no normalized reference, speaker ID, or filename may occur in both fit and evaluation cohorts. If one normalized reference is associated with multiple speakers, select at most one speaker for that reference by the predeclared hash ordering.",
+    "selection_order": "Sort candidate speaker IDs by SHA256 of UTF-8 string 0064|20261129|<speaker_id>. Process in that order; select the first 300 eligible speakers for fit, then the next 240 whose speaker and normalized-reference groups remain unused. Within each speaker, sort matching filenames by SHA256 of UTF-8 string 0064|20261129|utterance|<filename> and select the first two.",
+    "failure_rule": "The original 300-fit/240-evaluation speaker targets and all model/training/analysis settings are unchanged. If the corrected metadata-only selector finds fewer than 540 eligible unique speaker-reference groups, stop before materializing audio or training."
+  },
+  "non_changes": [
+    "No audio was extracted or accessed by the failed attempt.",
+    "No transcript-bearing sample manifest was written.",
+    "No model training, inference, tuning, or scoring occurred.",
+    "Fit/evaluation sizes, exclusion sets, model hashes, optimizer settings, comparison arms, metric normalization, bootstrap, retention gate, and publication policy are unchanged."
+  ]
+}
