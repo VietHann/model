@@ -11,7 +11,7 @@
     "dataset_license": "CC-BY-4.0",
     "files": [
       {"path": "data/vi_vn/test.tsv", "bytes": 613728, "git_blob_oid": "5e6d9d0bb2252181c78080eb80d5c0af09b5c42f"},
-      {"path": "data/vi_vn/audio/test.tar.gz", "bytes": 544139865, "git_blob_oid": "a6589f9f49709e35218e49678968e586b785f925", "lfs_sha256": "a6589f9f49709e35218e49678968e586b785f925"}
+      {"path": "data/vi_vn/audio/test.tar.gz", "bytes": 544139865, "git_blob_oid": "a6589f9f49709e35218e49678968e586b785f925", "lfs_sha256": "b359261216ef14b8eea159abce794e270c2a0be903218cf1e1e8f7c7c1565b5c"}
     ]
   },
   "frozen_models": {
