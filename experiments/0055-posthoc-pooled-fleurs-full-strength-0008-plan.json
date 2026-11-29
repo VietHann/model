@@ -1,0 +1,35 @@
+{
+  "analysis_id": "0055-posthoc-pooled-fleurs-full-strength-0008-fresh-speaker-cohorts",
+  "registered_utc_date": "2026-11-29",
+  "status": "posthoc_analysis_plan_frozen_before_pooled_recomputation",
+  "relationship_to_prior_results": "Post-hoc pooling of all eligible, already completed full-strength candidate 0008 FLEURS vi_vn train speaker-disjoint confirmation cohorts. It does not replace the separately reported experiments and must not be treated as a new independent validation.",
+  "question": "What are the pooled paired WER and CER changes for the unchanged full-strength candidate 0008 across all eligible preregistered fresh-speaker FLEURS train confirmation cohorts?",
+  "inclusion_rule": "Include every already completed cohort that (a) is a preregistered, frozen parent-versus-full-strength-0008 comparison; (b) uses FLEURS vi_vn train only; (c) was selected as a new speaker-disjoint cohort after the candidate was frozen, not as the discovery sample used for candidate development; (d) uses the same lowercase, punctuation-stripped, whitespace-collapsed, digit-preserving normalization; and (e) has no speaker, filename, or normalized-reference overlap with the other included cohorts or the candidate fit manifest. Under this outcome-blind rule the eligible experiments are 0017, 0027, 0038, and 0053. Include every selected utterance from each eligible cohort.",
+  "excluded_data": "Exclude experiment 0015 because its cohort was used during candidate development/discovery; exclude experiment 0021 because it evaluates the half-strength alpha=0.5 patch rather than candidate 0008; exclude all other splits, domains, and candidate versions.",
+  "frozen_models": {
+    "candidate": "0008-gradient-joiner-bias-lr002",
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194"
+  },
+  "analysis": {
+    "primary_metric": "Pooled micro-aggregate CER delta, candidate minus parent, over all included utterances.",
+    "secondary_metric": "Pooled micro-aggregate WER delta under the same normalization.",
+    "uncertainty": "20,000 paired speaker-cluster bootstrap replicates, stratified by source cohort. Within each cohort, resample speaker IDs with replacement, retaining both utterances per sampled speaker and the cohort sample size. Sum paired edit counts and reference lengths across the four strata per replicate, then calculate candidate-minus-parent WER/CER. Seed 20261129; percentile 95% intervals.",
+    "additional_reporting": "Report each cohort separately beside the pooled estimate; report pooled parent/candidate point metrics, S/D/I counts, changed transcript count, speaker/utterance counts, and speaker-cluster direction counts.",
+    "interpretation_limits": [
+      "Post-hoc aggregate of the same FLEURS read-speech source; not independent replication or a generalization claim.",
+      "Earlier cohorts contributed to candidate retention decisions; the pooled estimate is descriptive and not a fresh confirmatory test.",
+      "Do not tune, change candidate status, or access any spent dev/test set based on this analysis.",
+      "Keep all audio, manifests, speaker IDs, references, hypotheses, and item-level traces local. Publish aggregate statistics only."
+    ]
+  },
+  "source": "google/fleurs vi_vn train, pinned revision 70bb2e84b976b7e960aa89f1c648e09c59f894dd, CC-BY-4.0",
+  "cohorts": [
+    "0017-frozen-0008-fresh-confirmation-results.json",
+    "0027-0008-casefold-confirmation-results.json",
+    "0038-frozen-0008-fleurs-fresh-train-clusters-results.json",
+    "0053-frozen-0008-fleurs-fresh-120-speaker-results.json"
+  ],
+  "retention": "Publish plan, analysis code, and aggregate-only result. Source manifests and per-item inference outputs remain local."
+}
