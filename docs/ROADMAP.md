@@ -60,4 +60,4 @@ Freeze candidate and code before held-out evaluation. Run the evaluator outside 
 - Experiment 0040 completed a full official FLEURS test comparison of frozen 0008: CER improved by 0.124 pp (speaker-cluster 95% CI [−0.190, −0.058] pp), while WER increased by 0.050 pp (CI [−0.053, +0.162] pp). This confirms a same-source CER/WER tradeoff only; the candidate remains provisional and the split cannot be reused. Prioritize genuinely new licensed conversational, noisy, or regional data for future independent evidence.
 
 
-- Dataset source audit 0041 screened Common Voice, a public leaderboard mirror, a commercial conversational source, and Bud500. It downloaded no data. No new corpus is currently cleared for an independent speaker-clustered evaluation; see `docs/DATASET_AUDIT_0041.md`.
+- Dataset source audit 0041 screened Common Voice, a public leaderboard mirror, a commercial conversational source, Bud500, and VietSpeech. It downloaded no data. No new corpus is currently cleared for an independent speaker-clustered evaluation; see `docs/DATASET_AUDIT_0041.md`.
