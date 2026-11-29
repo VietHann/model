@@ -23,6 +23,7 @@ The point estimate for WER is lower on one of these five evaluations. CER is low
 | Speech-MASSIVE Vietnamese validation, exp. 0048 | 1,978 provider-validated prompt recordings / 28 speaker clusters; WER +0.011 pp (CI [−0.065, +0.093]); CER −0.121 pp (CI [−0.253, −0.013]). | Public validation split, not a final test. Prompted SLU command reading, not spontaneous conversation; the paper notes some recordings may not fully match references. |
 | Fresh FLEURS train speakers, exp. 0053 | 240 utterances / 120 speakers; WER +0.071 pp (CI [−0.044, +0.198]); CER −0.049 pp (CI [−0.132, +0.039]). | New speaker- and reference-disjoint samples, but same FLEURS read-speech source; both intervals include zero. |
 | Post-hoc pooled fresh FLEURS confirmations, exp. 0055 | 480 utterances / 240 speakers; WER −0.007 pp (CI [−0.098, +0.083]); CER −0.124 pp (CI [−0.204, −0.049]). | Combines experiments 0017, 0027, 0038, and 0053; overlaps those rows/cohorts and is not independent evidence. WER remains uncertain; CER favors 0008 on the same read-speech source. |
+| Fresh FLEURS speaker replication, exp. 0060 | 480 utterances / 240 new speakers; WER +0.022 pp (CI [−0.066, +0.113]); CER −0.108 pp (CI [−0.187, −0.033]). | Preregistered new speakers, filenames, and normalized references relative to all scanned earlier FLEURS train manifests. Independently confirms a same-source CER reduction; WER remains uncertain. Does not establish cross-domain generalization. |
 | FOSD v4 full release, exp. 0042 | 25,921 pairs; WER −0.035 pp; CER −0.106 pp. | No held-out split or speaker IDs; descriptive full-release comparison only, no interval. |
 | OpenBibleTTS Vietnamese test, exp. 0044 | 1,523 verses; WER +0.106 pp; CER −0.031 pp. | Verse-held-out, but two diarization labels overlap train and are highly imbalanced; no interval. |
 | VietSuperSpeech validation, exp. 0037 | 240 clips / 60 source-video clusters; WER +0.020 pp (CI [−0.386, +0.383]); CER −1.129 pp (CI [−1.919, −0.479]). | Agreement with Zipformer pseudo-labels, not human-reference accuracy. |
@@ -34,6 +35,8 @@ The larger, speaker-disjoint FLEURS train replication in experiment 0053 also le
 Post-hoc pooling of four eligible fresh-speaker FLEURS cohorts (0055) estimates a small CER reduction with an interval below zero and no clear WER change. The pooled result shares the same FLEURS source and includes cohorts already used in earlier decisions, so it strengthens only the same-domain CER signal; it does not resolve overall quality or generalization.
 
 The leave-one-cohort-out check (0056) kept the CER interval below zero for all four omissions, while all WER intervals still included zero. It reuses the same cohorts as 0055 and is an influence check, not additional independent evidence.
+
+The separately preregistered fresh-speaker cohort (0060) also had a CER interval below zero, with WER unchanged within uncertainty. This is new evidence for the same FLEURS read-speech CER effect, not evidence that 0008 is generally better. The candidate remains provisional pending independent natural-speech evidence.
 
 ## Decision
 
@@ -49,6 +52,7 @@ Keep `0008-gradient-joiner-bias-lr002` as a **provisional CER-focused Pareto can
 - FLEURS train cohort: [`reports/fleurs-fresh-0038-aggregate.json`](../reports/fleurs-fresh-0038-aggregate.json)
 - Post-hoc pooled FLEURS train confirmations: [`experiments/0055-posthoc-pooled-fleurs-full-strength-0008-plan.json`](../experiments/0055-posthoc-pooled-fleurs-full-strength-0008-plan.json), [`reports/fleurs-0055-pooled-aggregate.json`](../reports/fleurs-0055-pooled-aggregate.json)
 - Leave-one-cohort-out sensitivity: [`experiments/0056-posthoc-fleurs-pooled-leave-one-cohort-out-plan.json`](../experiments/0056-posthoc-fleurs-pooled-leave-one-cohort-out-plan.json), [`reports/fleurs-0056-cohort-influence.json`](../reports/fleurs-0056-cohort-influence.json)
+- Fresh FLEURS speaker replication: [`experiments/0060-preregistration-frozen-0008-fleurs-fresh-240-speakers.json`](../experiments/0060-preregistration-frozen-0008-fleurs-fresh-240-speakers.json), [`experiments/0060-frozen-0008-fleurs-fresh-240-speaker-results.json`](../experiments/0060-frozen-0008-fleurs-fresh-240-speaker-results.json), [`reports/fleurs-0060-aggregate.json`](../reports/fleurs-0060-aggregate.json)
 - FOSD: [`reports/fosd-0042-aggregate.json`](../reports/fosd-0042-aggregate.json)
 - OpenBibleTTS: [`reports/openbible-0044-aggregate.json`](../reports/openbible-0044-aggregate.json)
 - VietSuperSpeech: [`reports/vietsuperspeech-validation-0008-paired-analysis.json`](../reports/vietsuperspeech-validation-0008-paired-analysis.json)

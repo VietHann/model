@@ -32,7 +32,7 @@ def main():
             for r in csv.reader(f,delimiter='\t'):
                 if len(r)>=7: entries.append({'speaker_id':r[0],'filename':r[1],'reference':r[2],'gender':r[6]})
     if a.limit: entries=entries[:a.limit]
-    source=Path('upstream/gipformer/infer_pytorch.py').resolve()
+    source=(Path(__file__).resolve().parents[1]/'vendor/gipformer/infer_pytorch.py').resolve()
     audio_root=(a.split_dir/'audio'/'dev').resolve()
     audio_paths=[str(Path(e['audio']).resolve()) if a.manifest else str(audio_root/e['filename']) for e in entries]
     argv=[sys.executable,str(source),'--model-dir',str(a.model_dir.resolve()),'--device','cuda','--decoding-method',a.decoding_method,'--beam-size',str(a.beam_size),'--icefall-dir',str(Path('runtime/icefall').resolve())]

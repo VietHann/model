@@ -1,0 +1,75 @@
+{
+  "experiment_id": "0060-frozen-0008-fleurs-fresh-train-240-speaker-replication",
+  "status": "completed_frozen_same_source_replication",
+  "source": "google/fleurs vi_vn train, pinned revision 70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "license": "CC-BY-4.0",
+  "frozen_hashes": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "manifest_sha256": "7bbedf5a7bc229e6ff2fc73ef2948c1981355a041f89f737f88cae69c8a1db56"
+  },
+  "sample": {
+    "utterances": 480,
+    "speaker_clusters": 240,
+    "utterances_per_speaker": 2
+  },
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "parent": {
+    "WER": 0.1036201084566906,
+    "CER": 0.0773785761809714,
+    "substitutions": 717,
+    "deletions": 55,
+    "insertions": 642
+  },
+  "candidate_0008": {
+    "WER": 0.10383995309980946,
+    "CER": 0.07629740518962076,
+    "substitutions": 717,
+    "deletions": 45,
+    "insertions": 655
+  },
+  "delta_candidate_minus_parent": {
+    "WER": 0.00021984464311886054,
+    "WER_percentage_points": 0.021984464311886054,
+    "WER_95pct_speaker_bootstrap_CI": [
+      -0.0006622540925280758,
+      0.0011334446942844053
+    ],
+    "CER": -0.0010811709913506329,
+    "CER_percentage_points": -0.10811709913506329,
+    "CER_95pct_speaker_bootstrap_CI": [
+      -0.0018687231303378602,
+      -0.00033306452183447537
+    ],
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20261129
+  },
+  "changed_hypotheses": 78,
+  "speaker_direction_counts": {
+    "WER": {
+      "candidate_better": 13,
+      "equal": 213,
+      "candidate_worse": 14
+    },
+    "CER": {
+      "candidate_better": 34,
+      "equal": 190,
+      "candidate_worse": 16
+    }
+  },
+  "speaker_level_delta_spread": {
+    "WER": {
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.0
+    },
+    "CER": {
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.0
+    }
+  },
+  "interpretation": "Fresh speakers, filenames, and normalized references relative to all scanned prior FLEURS train manifests. This is a same-source read-speech replication; do not tune or promote candidate 0008 from this result. Potential pretraining overlap is unknown.",
+  "retention": "Only aggregate metrics are published. Audio, manifest, references, hypotheses, and per-item results remain local."
+}
