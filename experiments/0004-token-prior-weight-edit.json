@@ -1,0 +1,22 @@
+{
+  "id": "0004-token-prior-weight-edit",
+  "status": "completed_no_model_promotion",
+  "hypothesis": "A small additive BPE token prior on joiner output bias, estimated from supervised train-only transcript-vs-hypothesis counts, may reduce systematic token over/under-generation.",
+  "parent": "strict-loaded Gipformer 1.5 FP32 PyTorch checkpoint",
+  "edit_target": "model.joiner.output_linear.bias",
+  "patch_method": "For each token i >= 3, delta_i = alpha * log((reference_count_i + 10)/(hypothesis_count_i + 10)); center mean over regular tokens, clip, preserve blank/SOS/UNK. Train counts from FLEURS train subset only.",
+  "fit_data": "59 FLEURS vi_vn train utterances, 59 speaker groups; 20 separate speaker groups reserved as discovery; fit/discovery speaker overlap 0.",
+  "candidates": [
+    {"alpha": 0.05, "patch_l2": 0.1479179, "dev_WER": 0.0802469, "dev_CER": 0.0539941, "interpretation": "1 transcript changed; no WER change."},
+    {"alpha": 0.5, "dev_WER": 0.0799576, "dev_CER": 0.0537765, "dev_delta_WER": -0.0002894, "dev_WER_95pct_CI": [-0.0008893, 0.0002034], "interpretation": "19 transcripts changed; effect not significant on WER."},
+    {"alpha": 1.0, "dev_WER": 0.0800540, "dev_CER": 0.0534285, "dev_delta_WER": -0.0001929, "dev_WER_95pct_CI": [-0.0010076, 0.0006041], "dev_CER_95pct_CI": [-0.0011492, -0.0000454], "interpretation": "Small CER gain on exploratory dev; WER effect uncertain."},
+    {"alpha": 2.0, "dev_WER": 0.0791860, "dev_CER": 0.0529934, "dev_delta_WER": -0.0010610, "dev_WER_95pct_CI": [-0.0023926, 0.0001858], "dev_CER_95pct_CI": [-0.0018479, -0.0002336], "interpretation": "Chosen for a confirmatory check based on dev only; exploratory effect remains uncertain."}
+  ],
+  "confirmatory_results_alpha_2": {
+    "split_1": {"n": 79, "speaker_clusters": 77, "speaker_overlap_with_fit_or_discovery": 0, "baseline_WER": 0.0777355, "candidate_WER": 0.0777355, "baseline_CER": 0.0556245, "candidate_CER": 0.0554336, "delta_WER": 0.0, "delta_CER": -0.0001908, "delta_CER_95pct_CI": [-0.0004854, 0.0]},
+    "split_2": {"n": 77, "speaker_clusters": 74, "speaker_overlap_with_fit_discovery_or_split_1": 0, "baseline_WER": 0.0884532, "candidate_WER": 0.0884532, "baseline_CER": 0.0602127, "candidate_CER": 0.0595296, "delta_WER": 0.0, "delta_CER": -0.0006831, "delta_CER_95pct_CI": [-0.0017530, 0.0001027]}
+  },
+  "conclusion": "The edit changed outputs but did not improve WER on either independent speaker-disjoint confirmation subset. CER moved slightly lower, with uncertainty intervals touching/crossing zero. Do not promote or export this patch as a better model. Preserve the patch and negative result for future work.",
+  "resource_cost": "Three candidate passes on 361 dev examples plus two small confirmation passes, one Tesla T4.",
+  "next_step": "Use error analysis to formulate a more localized hypothesis; test any new patch on fresh speaker-disjoint validation and keep official FLEURS test untouched."
+}

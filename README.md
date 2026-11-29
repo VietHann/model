@@ -1,0 +1,38 @@
+# Vietnamese Gipformer 1.5 research release
+
+This repository records a reproducible research program around the MIT-licensed Gipformer 1.5 68M Vietnamese RNN-T checkpoint. It includes a provisional experimental checkpoint, its small weight patch, experiment plans, code, documentation, and aggregate results.
+
+## Current conclusion
+
+Candidate `0008-gradient-joiner-bias-lr002` edits only `joiner.output_linear.bias` (2,000 parameters) and is a **provisional CER-focused Pareto candidate**, not a generally better model. FLEURS paired results favor CER with uncertain WER; official VIVOS, DNU-ViSpeech, and VietMed test results show tradeoffs. Experiment 0037 found lower CER agreement but flat WER against VietSuperSpeech pseudo-labels; this is not human-reference accuracy. See [`docs/FINDINGS.md`](docs/FINDINGS.md) and [`docs/ROADMAP.md`](docs/ROADMAP.md) before using the candidate.
+
+## Contents
+
+- `models/candidates/0008-gradient-joiner-bias-lr002/`: full PyTorch checkpoint, tokenizer, config, and candidate metadata.
+- `patches/`: compact candidate patch and research variants.
+- `experiments/`: preregistrations and aggregate experiment records. These do not include source audio, transcripts, or per-utterance hypotheses.
+- `reports/`: selected aggregate-only diagnostics and paired analysis.
+- `scripts/`: research and evaluation code.
+- `vendor/gipformer/`: upstream PyTorch inference entry point and upstream project README.
+- `docs/`: baseline, data provenance, findings, roadmap, and methods.
+
+## Reproduce the candidate checkpoint
+
+The parent checkpoint is available from the upstream Hugging Face model repository under MIT terms. Download it to `gipformer1.5-68M-rnnt/model.pt`, then run:
+
+```bash
+python scripts/materialize_bias_candidate.py \
+  --model-dir gipformer1.5-68M-rnnt \
+  --patch patches/joiner-bias-gradient-fit59-lr02.pt \
+  --output-dir /tmp/0008-gradient-joiner-bias-lr002
+```
+
+The script verifies expected parent and candidate hashes. The released candidate checkpoint is included directly. See `models/candidates/0008-gradient-joiner-bias-lr002/candidate.json` for hashes and summary metrics.
+
+## Data and usage notes
+
+No third-party audio, transcripts, or per-item outputs are included. FLEURS, VIVOS, DNU-ViSpeech, VietMed, and VietSuperSpeech retain their own terms and limitations; read [`docs/DATASETS.md`](docs/DATASETS.md). VietSuperSpeech comparison is against model-generated pseudo-labels, with non-commercial and provenance caveats. Dataset access and use must follow each source's terms.
+
+## License
+
+Model and project license: MIT, see [`LICENSE`](LICENSE). The vendored inference entry point comes from [ggroup-ai-lab/gipformer](https://github.com/ggroup-ai-lab/gipformer); see [`vendor/gipformer/UPSTREAM-README.md`](vendor/gipformer/UPSTREAM-README.md). Dataset terms remain separate.

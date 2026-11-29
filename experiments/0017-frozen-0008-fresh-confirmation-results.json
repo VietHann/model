@@ -1,0 +1,76 @@
+{
+  "id": "0017-frozen-0008-fresh-confirmation-results",
+  "date": "2026-11-29",
+  "preregistration": "experiments/0016-preregistration-frozen-0008-confirmation.json",
+  "question": "Does frozen candidate 0008 reproduce a CER reduction on a new speaker-disjoint FLEURS train cohort while keeping normalized and raw WER tradeoffs bounded?",
+  "cohort": {
+    "manifest": "datasets/manifests/fleurs-vi-confirm-0008-fresh-20261201.jsonl",
+    "examples": 60,
+    "speakers": 30,
+    "speaker_overlap_with_prior_manifests": 0,
+    "filename_overlap_with_prior_manifests": 0,
+    "selection_seed": 20261201,
+    "test_split_accessed": false
+  },
+  "candidate": {
+    "id": "0008-gradient-joiner-bias-lr002",
+    "frozen_patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "hypothesis_strings_changed": 12,
+    "number_bearing_utterances_unchanged": 14,
+    "all_transcript_changes_on_utterances_without_digit_strings": true
+  },
+  "bootstrap": {
+    "unit": "speaker cluster",
+    "speakers": 30,
+    "replicates": 10000,
+    "seed": 20261201,
+    "ci": "95% percentile"
+  },
+  "results": {
+    "digit_preserving": {
+      "baseline_WER": 0.08333333333333333,
+      "candidate_WER": 0.08114035087719298,
+      "delta_WER": -0.002192982456140344,
+      "delta_WER_CI95": [-0.006030330025539325, 0.001165535164951736],
+      "baseline_CER": 0.06551807813637467,
+      "candidate_CER": 0.06297015287551565,
+      "delta_CER": -0.0025479252608590214,
+      "delta_CER_CI95": [-0.004850836835241278, -0.0007102146711078129]
+    },
+    "spoken_number_proxy": {
+      "baseline_WER": 0.054787234042553194,
+      "candidate_WER": 0.052659574468085106,
+      "delta_WER": -0.002127659574468088,
+      "delta_WER_CI95": [-0.005865220003943447, 0.0011274594105694963],
+      "baseline_CER": 0.03519303201506591,
+      "candidate_CER": 0.032721280602636536,
+      "delta_CER": -0.0024717514124293766,
+      "delta_CER_CI95": [-0.0047281634448034645, -0.0006811680307113867]
+    },
+    "raw_orthographic": {
+      "delta_WER": 0.0010964912280702066,
+      "delta_WER_CI95": [-0.0009990259740260464, 0.003525264394829586],
+      "delta_CER": -0.0008347245409014992,
+      "delta_CER_CI95": [-0.0017869265634843172, -0.00011958790026295741]
+    }
+  },
+  "preregistered_gate": {
+    "digit_CER_CI_upper_below_zero": true,
+    "digit_WER_CI_upper_below_plus_0_2pp": true,
+    "raw_WER_CI_upper_below_plus_0_2pp": false,
+    "overall_pass": false,
+    "decision": "Fail the preregistered retention gate because the raw WER confidence interval upper bound is +0.353 pp, above the +0.2 pp limit. Candidate remains unpromoted."
+  },
+  "interpretation": "Candidate shows repeatable CER reductions on this cohort, while normalized WER changes remain uncertain. The preregistered raw-WER guardrail fails due to uncertainty in its upper confidence bound, so the candidate is not retained under the stated rule. This does not prove an actual raw-WER regression, but the permitted tradeoff could not be bounded tightly enough. The evidence remains limited to read FLEURS speech; no overall improvement claim.",
+  "artifacts": {
+    "baseline_run": "reports/fleurs-confirm0008-fresh-baseline.json",
+    "candidate_run": "reports/fleurs-confirm0008-fresh-candidate.json",
+    "baseline_spoken_proxy": "reports/fleurs-confirm0008-fresh-baseline-spoken.json",
+    "candidate_spoken_proxy": "reports/fleurs-confirm0008-fresh-candidate-spoken.json",
+    "paired_change_decomposition": "reports/fleurs-confirm0008-fresh-change-analysis.json",
+    "digit_bootstrap": "reports/fleurs-confirm0008-fresh-digit-bootstrap.json",
+    "spoken_bootstrap": "reports/fleurs-confirm0008-fresh-spoken-bootstrap.json",
+    "raw_bootstrap": "reports/fleurs-confirm0008-fresh-raw-bootstrap.json"
+  }
+}

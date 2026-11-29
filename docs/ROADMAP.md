@@ -1,0 +1,51 @@
+# Implementation plan
+
+## Phase A — establish reproducible baseline
+
+1. Freeze source/model hashes and generate a full checkpoint inventory.
+2. Reconstruct the exact inference stack from upstream source and pinned dependencies; verify strict state-dict loading (zero unexplained missing/unexpected keys).
+3. Run a smoke decode on a licensed/public sample and record audio preprocessing, decoder settings, latency, memory and output.
+4. Acquire a small licensed discovery/validation/regression corpus with split and speaker provenance; implement raw and normalized WER/CER plus S/D/I and domain slices.
+5. Benchmark unchanged decoding variants before parameter edits.
+
+## Phase B — research toolkit
+
+Implement small read-only inspection first: architecture/config inventory, per-tensor statistics, activation/logit hooks, transcription error alignment, and profiler. Add experiment manifests and candidate snapshots before exposing mutation APIs. Weight edits should be patch-based and reversible; architecture edits must specify shape migration and strict load expectations.
+
+Initial toolkit now includes checkpoint inventory, FP32/INT8/PyTorch baseline runners, transcript metrics, and reversible joiner-bias patch application. First direct-weight experiment was not promoted; see `docs/FINDINGS.md`.
+
+## Phase C — controlled experiments
+
+Use one hypothesis per experiment, fixed data/sample IDs, reproducible seeds, time/resource caps, and a predeclared metric panel. Keep discovery separate from validation. Record failed experiments. Use paired bootstrap over utterances for uncertainty. Maintain a Pareto set for accuracy, latency, memory and size instead of an arbitrary scalar score.
+
+## Phase D — freeze and final evaluation
+
+Freeze candidate and code before held-out evaluation. Run the evaluator outside the research agent's writable/readable workspace where practical. Export only after checking numerical/output equivalence and deployment runtime behavior.
+
+## Immediate blockers
+
+- PyTorch inference dependencies are installed in `.venv-pytorch` using the existing Torch 2.11/CUDA 13, a matching k2 wheel, CPU kaldifeat, and a sparse Icefall checkout. Model inference and strict filtered state loading were verified on a Tesla T4.
+- FLEURS dev and two additional speaker-disjoint validation subsets exist; the official held-out test has not been downloaded. FLEURS overlap with Gipformer pretraining is unknown.
+- The local setup differs from the author's pinned Torch 2.8/CUDA 12.8 stack. The selected inference configuration works, but training-stack equivalence is not yet established.
+- The original checkpoint is present and must remain unchanged.
+
+## Current evidence and next research actions
+
+- Candidate `models/candidates/0008-gradient-joiner-bias-lr002` remains a provisional Pareto candidate, not a general replacement. Its case-insensitive CER benefit replicates on FLEURS cohorts and a preregistered fresh-speaker VIVOS train subset; VIVOS WER/CER confidence intervals also fall below zero. The effect is modest and read-speech-only, pretraining overlap is unknown, and FLEURS WER intervals remain uncertain. The earlier raw-WER gate was case-sensitive and mismatched uppercase hypotheses to mixed-case references; preserve its historical decision but use case-insensitive metrics for future lexical-quality gates. Next priority: obtain independently licensed conversational/noisy/regional Vietnamese audio, or continue broader fresh-speaker checks before any deployment claim.
+- The full joiner projection update (experiment 0009) did not improve discovery WER and was rejected. The blank-preserving ablation (0010) removed the CER gain; the learned blank and token biases interact at decoder decisions.
+- A read-only joiner-logit trace and 19 different-speaker, duration/reference-length-matched unchanged-transcript controls are recorded in experiment 0012. Local counterfactual argmax flips occurred in both groups, so the first flip is not a specific marker of final transcript changes. Do not tune on these confirmation samples. Next, instrument predictor state and per-block encoder behavior on a fresh discovery cohort; use a pre-registered hypothesis and new speaker groups for any candidate evaluation.
+- Broaden validation beyond read speech, ideally with licensed telephone/noisy/regional Vietnamese data or user-provided audio kept local. VIVOS has now been evaluated on both a fresh train-speaker subset and its official test split. The train subset favored 0008, but the official 19-speaker test had slightly worse WER/CER point estimates. Possible pretraining overlap is unknown; the test is spent and must not be used for tuning. The official FLEURS test remains untouched.
+
+
+- Decoder-sensitivity analysis 0032 repeated the same 200-sample VIVOS fresh-speaker evaluation with modified beam search (beam size 4). Point estimates again favored patch 0008, but speaker-cluster CIs crossed zero. This reused sample adds no independent evidence; keep the candidate provisional. Shard 00000 contains no fresh speakers after exclusions, so the next evidence should come from a different accessible source or a truly unused cohort. The attempted public conversation dataset is still not usable for the preregistered sample: a follow-up single-row API check confirmed three Vietnamese rows at indices 0–2, then returned HTTP 429 before the eligible set could be verified. No audio was downloaded and no inference was run; retain the original selection rule rather than switching to a smaller sample. See experiment 0030.
+
+
+- Frozen patch 0008 completed its preregistered one-time evaluation on the full DNU-ViSpeech v1.1 test split using the dataset's official normalizer/scorer. Point estimates improved by 0.029 pp WER and 0.040 pp CER, but paired four-speaker cluster CIs include zero. The test also confounds unseen speaker and recording configuration, so it does not establish broad robustness. Do not tune 0008 against this split; retain its provisional Pareto status and use a newly sourced corpus or new untouched speakers for any future candidate.
+
+
+- Frozen candidate 0008 was also evaluated on the current VietMed medical-speech test split. It had a small favorable CER point estimate but a small unfavorable WER point estimate; both 27-speaker paired bootstrap CIs include zero. This reinforces the existing CER/accuracy tradeoff rather than a general gain. Keep 0008 provisional and do not tune against either the DNU or VietMed final test split.
+
+
+- Experiment 0036 completed the one-time official VIVOS test for frozen 0008. WER and CER point estimates were slightly worse, with speaker-cluster CIs touching/crossing zero. This weakens the case for generalizing the positive VIVOS train-subset result. Keep 0008 as a limited provisional CER tradeoff; future candidates need a new untouched cohort. A post-hoc summary found fewer deletions but more substitutions and insertions across all three final tests; treat this only as a descriptive pattern, not a tuning target. Do not use the spent VIVOS, DNU, or VietMed test splits for further candidate work.
+
+- Experiment 0037 adds a preregistered 240-clip VietSuperSpeech validation check. Against its Zipformer pseudo-labels, 0008 has nearly unchanged WER and lower CER; this is an agreement signal only, not a human-reference accuracy claim. Keep 0008 provisional and do not tune on this split.

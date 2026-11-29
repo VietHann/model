@@ -1,0 +1,26 @@
+{
+  "method": "joiner.output_linear.bias only; Adam on token-normalized (simple RNNT + 0.1 * pruned RNNT) loss",
+  "manifest": "datasets/manifests/fleurs-vi-train.jsonl",
+  "manifest_sha256": "3d25e66195ff146e9630b12a1cb335eedc08e3f73923ce266b9d54f1e9a15bbb",
+  "parent_checkpoint": "gipformer1.5-68M-rnnt/model.pt",
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "steps": 1,
+  "lr": 0.001,
+  "l2": 0.001,
+  "seed": 20261129,
+  "training_examples": 59,
+  "trainable_parameters": 2000,
+  "patch_l2": 0.035712119191884995,
+  "patch_max_abs": 0.001000046730041504,
+  "elapsed_seconds": 2.1834586380000474,
+  "device": "Tesla T4",
+  "losses": [
+    {
+      "step": 1,
+      "loss": 25.702960968017578,
+      "simple_loss": 1433.4083251953125,
+      "pruned_loss": 1601.753173828125
+    }
+  ],
+  "patch_file": "patches/joiner-bias-gradient-smoke.pt"
+}

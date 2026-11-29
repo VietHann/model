@@ -1,0 +1,8 @@
+{
+  "source_patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+  "blank_id": 0,
+  "factor": 1.0,
+  "blank_delta": -1.090036392211914,
+  "non_blank_nonzero": 0,
+  "patch": "patches/blank-only-sweep/blank-only-factor-1.pt"
+}

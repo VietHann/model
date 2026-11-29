@@ -1,0 +1,33 @@
+{
+  "id": "0003-strict-pytorch-parity",
+  "status": "completed",
+  "source_revision": "0cac5b183d2e1a9e3429ff69080e09cc62ebdf9b",
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "gpu": "Tesla T4",
+    "k2": "1.24.4.dev20261124+cuda13.0.torch2.11.0",
+    "kaldifeat": "1.25.5.dev20260626+cpu.torch2.11.0"
+  },
+  "checkpoint": "gipformer1.5-68M-rnnt/model.pt",
+  "checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "model_parameter_count": 68625511,
+  "checkpoint_parameter_count": 69651511,
+  "load_audit": {
+    "missing_keys": [],
+    "unexpected_keys_before_filter": ["ctc_output.1.weight", "ctc_output.1.bias"],
+    "excluded_parameters": 1026000,
+    "reason": "Auxiliary CTC output projection is absent from and not used by the RNN-T inference graph.",
+    "strict_load_after_explicit_filter": "passed"
+  },
+  "dataset": "google/fleurs vi_vn dev, 361 utterances; test untouched",
+  "comparison": {
+    "pytorch_fp32_greedy_cuda": {"WER": 0.08024691358024691, "CER": 0.053972328576400976, "RTF": 0.015738031067951547},
+    "onnx_fp32_greedy_cuda": {"WER": 0.08024691358024691, "CER": 0.053972328576400976, "RTF": 0.009712810238537189},
+    "transcript_exact_match_count": 361,
+    "transcript_mismatch_count": 0,
+    "timing_comparable": false,
+    "timing_note": "PyTorch timer includes file loading/resampling; ONNX timer starts after file read."
+  },
+  "next_step": "Use PyTorch path for activation/weight research. Establish separate discovery data before selecting edits; keep FLEURS dev as validation/regression only."
+}

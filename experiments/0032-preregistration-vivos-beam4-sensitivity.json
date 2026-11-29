@@ -1,0 +1,57 @@
+{
+  "id": "0032-preregistration-vivos-beam4-sensitivity",
+  "date": "2026-11-29",
+  "status": "completed",
+  "question": "Does the paired 0008 effect on the already evaluated fresh 200-utterance VIVOS cohort persist with modified beam search (beam size 4), or is the prior greedy result decoder-sensitive?",
+  "dataset": "Existing manifest datasets/manifests/vivos-fresh-train-speakers-20261129.jsonl; same 200 train utterances and 20 speakers previously evaluated under greedy decoding.",
+  "comparison": {
+    "baseline": "immutable Gipformer 1.5 68M RNN-T base checkpoint",
+    "candidate": "frozen patch patches/joiner-bias-gradient-fit59-lr02.pt (SHA-256 b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194)",
+    "decoder": "modified_beam_search, beam size 4, FP32 PyTorch CUDA; same manifest order",
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "metrics": [
+      "paired WER",
+      "paired CER",
+      "changed transcript count",
+      "exact-match transcript parity with greedy outputs"
+    ],
+    "uncertainty": "20,000 paired speaker-cluster bootstrap resamples, seed 20261130, percentile 95% CI"
+  },
+  "interpretation": "Point estimates favor the patch under beam 4, but both speaker-cluster confidence intervals include zero. Under the preregistered sensitivity-analysis interpretation this is not an independently confirming gain and does not justify general promotion. Beam 4 changed only 5 baseline hypotheses and 5 candidate hypotheses relative to greedy; 199/200 candidate hypotheses were identical across decoders.",
+  "results": {
+    "baseline": {
+      "report": "reports/vivos-fresh-200-beam4-baseline.json",
+      "WER": 0.029747492217225873,
+      "CER": 0.015865345896754448
+    },
+    "candidate": {
+      "report": "reports/vivos-fresh-200-beam4-candidate-0008.json",
+      "WER": 0.028363887928052577,
+      "CER": 0.015221067890794878
+    },
+    "paired_delta_candidate_minus_baseline": {
+      "WER": -0.0013836042891732965,
+      "WER_95pct_CI": [
+        -0.0035813768404297647,
+        0.0003325601319254877
+      ],
+      "CER": -0.0006442780059595695,
+      "CER_95pct_CI": [
+        -0.00184574726165298,
+        0.00019399679153096804
+      ],
+      "probability_candidate_lower_WER": 0.91475,
+      "bootstrap_report": "reports/vivos-fresh-200-beam4-digit-bootstrap.json"
+    },
+    "hypothesis_changes": {
+      "baseline_vs_candidate_beam4": 5,
+      "greedy_baseline_vs_beam4_baseline": 5,
+      "greedy_candidate_vs_beam4_candidate": 1
+    },
+    "exact_hypothesis_parity_across_decoders": {
+      "baseline_greedy_vs_beam4": 195,
+      "candidate_greedy_vs_beam4": 199,
+      "total": 200
+    }
+  }
+}

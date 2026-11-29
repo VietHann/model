@@ -1,0 +1,99 @@
+{
+  "id": "0036-preregistration-vivos-official-test-0008",
+  "date": "2026-11-29",
+  "status": "completed_one_time_final_test",
+  "question": "Does frozen candidate 0008 retain a CER/WER effect on VIVOS v1.0's speaker-disjoint official test split, beyond the already evaluated VIVOS train subsets?",
+  "candidate": {
+    "id": "0008-gradient-joiner-bias-lr002",
+    "patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+    "sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "frozen": true,
+    "no_post_test_tuning_or_selection": true
+  },
+  "dataset": {
+    "source": "VIVOS v1.0, AILAB/HCMUS via duymanh1606/vietnamese_asr Hugging Face mirror",
+    "source_file": "data/test-00000-of-00001.parquet only",
+    "expected_size_from_original_record": "760 utterances from 19 held-out speakers",
+    "license": "CC BY-NC-SA 4.0; non-commercial research only",
+    "boundary": "Do not read or download any train shards beyond previously used data; do not access other test datasets."
+  },
+  "selection": "Use all rows from the official VIVOS test parquet. No output-based selection.",
+  "comparison": {
+    "baseline": "immutable Gipformer 1.5 68M RNN-T checkpoint",
+    "candidate": "same checkpoint with frozen 0008 output-bias patch",
+    "inference": "PyTorch FP32, CUDA, greedy; same preprocessing and row order",
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "metrics": [
+      "micro WER",
+      "CER",
+      "speaker-macro WER",
+      "per-speaker WER/CER",
+      "paired S/D/I changes"
+    ],
+    "uncertainty": "20,000 paired speaker-cluster bootstrap replicates, seed 20261129"
+  },
+  "interpretation": "On the official speaker-disjoint VIVOS test, candidate 0008 has a small unfavorable WER and CER point estimate. WER paired-cluster CI has lower bound zero and the bootstrap probability of lower candidate WER is only 2.29%; CER CI includes zero. This does not support a gain on the official test, despite the earlier positive fresh-train-speaker subset. Keep the candidate provisional for its FLEURS CER tradeoff only; do not make a general replacement claim or tune on this test. Pretraining overlap is unknown because the model card reports VIVOS results.",
+  "artifacts": {
+    "source_parquet": "datasets/vivos_vi/source-test/test-00000-of-00001.parquet",
+    "manifest": "datasets/manifests/vivos-official-test-0008.jsonl",
+    "baseline": "reports/vivos-official-test-baseline-0008.json",
+    "candidate": "reports/vivos-official-test-candidate-0008.json",
+    "paired_bootstrap": "reports/vivos-official-test-0008-bootstrap.json"
+  },
+  "integrity": {
+    "source_parquet_sha256": "d778fda816c07162f8a5bffaf49232925de4a6f84b460612e583f4cc7b537df4",
+    "manifest_sha256": "76633db848d85ec797e380579423f321e2c78e5a0602d6683ba59222f49d5ecf",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2"
+  },
+  "data_access": {
+    "rows": 760,
+    "speakers": 19,
+    "utterances_per_speaker": 40,
+    "train_manifest_speaker_overlap": 0,
+    "audio_duration_seconds": 2685.5445625,
+    "source_audio_sha256_verified": true
+  },
+  "results": {
+    "baseline": {
+      "WER": 0.042735042735042736,
+      "CER": 0.02114674559824235,
+      "S": 272,
+      "D": 33,
+      "I": 25
+    },
+    "candidate": {
+      "WER": 0.04364154364154364,
+      "CER": 0.021512923011198927,
+      "S": 279,
+      "D": 30,
+      "I": 28
+    },
+    "candidate_minus_baseline": {
+      "WER": 0.0009065009065009066,
+      "WER_95pct_CI": [
+        0.0,
+        0.002084208991563792
+      ],
+      "CER": 0.00036617741295657744,
+      "CER_95pct_CI": [
+        -8.616115515155255e-05,
+        0.0008641571545289054
+      ],
+      "probability_candidate_lower_WER": 0.0229,
+      "replicates": 20000,
+      "seed": 20261129
+    },
+    "changed_hypotheses": 26,
+    "speakers_WER_better_worse_same": [
+      2,
+      6,
+      11
+    ],
+    "speakers_CER_better_worse_same": [
+      4,
+      8,
+      7
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+# Dataset inventory and boundaries
+
+## FLEURS Vietnamese (`vi_vn`)
+
+- Source: [Google FLEURS dataset card](https://huggingface.co/datasets/google/fleurs); it lists CC-BY-4.0 and the dataset paper. Local `train.tsv` has 2,994 rows; official dev evaluation has 361 utterances from 149 speaker IDs. Every dev row is labeled male in the metadata.
+- The workspace uses 59 train utterances for fitting, 20 for discovery, and two speaker-disjoint confirmation groups (79 and 77 utterances). The manifests were built to avoid speaker overlap across these subsets.
+- Official FLEURS test data were not downloaded or accessed. FLEURS is read speech and does not cover telephone audio, noise, spontaneous conversation, or a balanced regional-accent panel. The Gipformer model card reports FLEURS results, so pretraining overlap is possible and unknown.
+
+## VIVOS (`vietnamese_asr` HF mirror of AILAB/HCMUS VIVOS)
+
+- The [original VIVOS record on Zenodo](https://zenodo.org/records/7068130) says CC BY-NC-SA 4.0 and academic-purpose use; it describes 11,660 train utterances from 46 speakers and a separate 760-utterance test set from 19 speakers. It is quiet, prepared read speech. The sample source is the [Hugging Face mirror](https://huggingface.co/datasets/duymanh1606/vietnamese_asr), which keeps train and test in separate Parquet files.
+- The initial subset used `data/train-00000-of-00003.parquet`: 447,437,250 bytes, 3,887 train rows and 15 train speaker IDs. A later fresh-speaker check downloaded `data/train-00001-of-00003.parquet` and `data/train-00002-of-00003.parquet` (616,772,234 and 656,491,530 bytes) to sample 200 utterances from 20 speakers not present in earlier manifests. The downloaded train parquet shards were deleted after extraction. The official VIVOS test shard was accessed later once for frozen-candidate experiment 0036; it contained 760 rows from 19 speakers and is recorded in a separate test manifest. No VIVOS test data were used to tune the patch.
+- A deterministic subset of 10 utterances per speaker was extracted: 150 utterances, 15 speakers, 528.44 seconds of audio. Source path, speaker, transcript, audio SHA-256, license and seed are recorded in `datasets/manifests/vivos-vi-external-regression.jsonl`.
+- This subset is an external regression check, not a final held-out test. The original Gipformer training mixture is undocumented; because the model card reports VIVOS results, overlap with the released model's pretraining is possible.
+
+## Privacy and evaluation rules
+
+All audio is processed locally. No audio or transcripts from these corpora are sent to an external LLM. The official FLEURS test split remains absent. The VIVOS official test split was used once in experiment 0036; it must not be reused for tuning. The DNU-ViSpeech and VietMed test splits were each used once for preregistered frozen-candidate evaluation. The VIVOS license is non-commercial/share-alike; use this dataset only for academic research under its stated terms.
+
+
+- Experiment 0031 preregistered checking shard 00000 for additional fresh speakers. It contained 3,887 rows across 15 speakers, all represented in prior manifests; no new speaker cohort was selected. The temporary shard download was deleted without extracting audio.
+
+
+## DNU-ViSpeech (`TrangLe2108/DNU-ViSpeech`)
+
+- The [dataset card](https://huggingface.co/datasets/TrangLe2108/DNU-ViSpeech) describes release DNU-ASR-v1.1, 31,070 read-speech utterances from 26 anonymized speakers, CC BY-NC 4.0, and distinct train/validation/test speakers. Test is documented as verified/reviewed, with speaker identity and recording configuration confounded. Its v1.1 normalizer and scorer scripts are included in the dataset release.
+- For the one-time final evaluation 0034, only `data/test/metadata.csv` and the 3,345 test audio items were downloaded. Every file SHA-256 matched its metadata entry. All four test speakers and 25,518.145 seconds (7.09 hours) were evaluated; 3,315 labels are prompt-confirmed and 30 human-corrected, with all rows marked `verified` and accepted/corrected/reviewed by the dataset's metadata fields.
+- Audio remains local under `datasets/dnu_vispeech_test_audio/` and must not be redistributed. The split is spent for this frozen candidate and must not be used for further tuning or selection. No DNU train or validation audio was downloaded; validation metadata inspection found `verification_level=none`, so experiment 0033 was cancelled before audio download/inference.
+
+
+## VietMed (`leduckhai/VietMed`)
+
+- The [current Hugging Face dataset card](https://huggingface.co/datasets/leduckhai/VietMed) declares MIT and exposes train/dev/test splits. It notes that an October 2026 revision fixed audio/transcript mismatches; prior paper scores may not exactly reproduce with the updated data. The paper describes 16 hours of labeled medical speech split by speaker across train/dev/test and manual transcript quality checks. Source-media and consent provenance remain caveats; this is for non-clinical research only.
+- Experiment 0035 used only `data/test-00000-of-00001.parquet` (3,437 rows; 21,680 seconds) and the frozen candidate. Audio was Ogg/Opus, decoded locally and resampled by the inference pipeline. The manifest uses generated filenames and opaque speaker cluster IDs; original `speaker_name`, `utterance_id`, and ICD-10 metadata were not retained. No audio or transcript was sent to external services or redistributed. Treat this test split as spent for this candidate.
+
+
+- Experiment 0036 evaluated the complete official VIVOS test shard: 760 utterances, 19 speakers, 40 utterances per speaker, with zero speaker overlap against existing train manifests. Audio hashes are recorded in the manifest. The split is now spent for candidate 0008; it is not a future tuning set.
+
+
+## VietSuperSpeech (`thanhnew2001/VietSuperSpeech`)
+
+- The [Hugging Face dataset card](https://huggingface.co/datasets/thanhnew2001/VietSuperSpeech) declares MIT and exposes train/validation splits. Its card describes an older 32,267-row inventory while the current viewer lists 67,405 rows; experiment 0037 pinned revision `cbf624ae9b30e1c2793a27e95b262115c69601f3` and used only the 6,749-row validation split metadata. The [accompanying paper](https://arxiv.org/abs/2603.01894) describes YouTube-derived casual speech, Zipformer-generated pseudo-transcripts, and non-commercial research use. The license/provenance statements are not fully aligned; treat the result as non-commercial research and do not redistribute audio or transcripts.
+- Experiment 0037 selected 240 clips from 60 source-video clusters by a preregistered hash-based rule. Audio was processed locally, hashed, and removed after inference. Only aggregate metrics and the selection code are retained for reporting; pseudo-transcripts and per-clip hypotheses are not part of the public release. This is not a human-verified benchmark, and speaker identities are unavailable.

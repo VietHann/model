@@ -1,0 +1,28 @@
+{
+  "id": "0002-fleurs-validation-baseline",
+  "status": "completed_validation_baseline",
+  "hypothesis": "The released FP32 ONNX model may preserve more recognition quality than its INT8 export, and modified beam decoding may offer a quality gain over greedy decoding.",
+  "parent_model": "g-group-ai-lab/gipformer1.5-68M-rnnt",
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "dataset": "google/fleurs vi_vn dev, CC-BY-4.0, 361 utterances, 149 speaker IDs; test split untouched",
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed, digits kept; raw WER/CER also recorded",
+  "variants": {
+    "fp32_greedy_cuda": {"WER": 0.08024691358024691, "CER": 0.053972328576400976, "raw_WER": 1.0230405861370866, "raw_CER": 0.7836638942205161, "RTF_end_to_end": 0.009712810238537189},
+    "int8_greedy_cuda": {"WER": 0.08323688271604938, "CER": 0.055299338670379394, "raw_WER": 1.0247758604068253, "raw_CER": 0.7861164427383237, "RTF_end_to_end": 0.027335379997859795},
+    "int8_modified_beam_cpu": {"WER": 0.08294753086419752, "CER": 0.05547337278106509, "raw_WER": 1.0249686686590187, "raw_CER": 0.7863723608445298, "latency_note": "initial per-item timer began after stream acceptance; timing is invalid for matched end-to-end comparison"}
+  },
+  "paired_bootstrap": {
+    "reference": "FP32 greedy CUDA",
+    "candidate": "INT8 greedy CUDA",
+    "unit": "speaker cluster",
+    "speakers": 149,
+    "replicates": 10000,
+    "seed": 20261129,
+    "delta_WER": 0.0029899691358024755,
+    "delta_WER_95pct_CI": [0.0006722048911067189, 0.005427560687677865],
+    "delta_CER": 0.0013270100939784188,
+    "delta_CER_95pct_CI": [-0.0010433557868982934, 0.004380085565900331]
+  },
+  "interpretation": "FP32 greedy is better on this dev split; not a learned-weight change and not a held-out generalization claim. INT8 modified beam did not improve WER over greedy; timing needs rerun.",
+  "next_step": "Acquire a separate discovery corpus and resolve exact PyTorch load compatibility before proposing any weight intervention."
+}

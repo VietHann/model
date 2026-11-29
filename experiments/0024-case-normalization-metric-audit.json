@@ -1,0 +1,48 @@
+{
+  "id": "0024-case-normalization-metric-audit",
+  "date": "2026-11-29",
+  "question": "Do previously reported raw-WER regressions reflect case-sensitive formatting differences rather than lexical ASR errors?",
+  "method": "Recompute paired word/character edit metrics after lowercasing while preserving punctuation (lower-only), and bootstrap by speaker. Compare with fully raw case-sensitive scoring and the established lowercase/punctuation-stripped metric. No new inference or tuning was performed.",
+  "finding": "Raw WER is not an appropriate lexical-quality guardrail for these outputs: Gipformer hypotheses are uppercase while FLEURS references use mixed case. Lowercasing alone reverses or removes apparent raw-WER regressions, while retaining punctuation. This metric audit does not alter past preregistered decisions; it informs future preregistrations.",
+  "paired_results": {
+    "fleurs_fresh30_full_0008": {
+      "raw_case_sensitive_delta_WER": 0.001833740831295838,
+      "lower_only_delta_WER": 0.0,
+      "lower_only_delta_WER_CI95": [-0.0018181818181818299, 0.001884422110552758],
+      "lower_only_delta_CER": -0.0006877579092159497,
+      "lower_only_delta_CER_CI95": [-0.0014438452516017757, -0.0001316465037000038],
+      "normalized_delta_WER": -0.0006112469437652701,
+      "normalized_delta_CER": -0.0006998880179171357
+    },
+    "fleurs_fresh_confirmation_full_0008": {
+      "raw_case_sensitive_delta_WER": 0.0010964912280702066,
+      "lower_only_delta_WER": -0.0021929824561403577,
+      "lower_only_delta_WER_CI95": [-0.006030330025539325, 0.0011655351649517492],
+      "lower_only_delta_CER": -0.002384927259718575,
+      "lower_only_delta_CER_CI95": [-0.004622509846640086, -0.000611714391282091],
+      "normalized_delta_WER": -0.002192982456140344,
+      "normalized_delta_CER": -0.0025479252608590214
+    },
+    "fleurs_fresh30_seed20261130": {
+      "raw_case_sensitive_delta_WER": 0.0024449877750611915,
+      "lower_only_delta_WER": -0.0006112469437652701,
+      "lower_only_delta_WER_CI95": [-0.002584079637921898, 0.00136425648021829],
+      "lower_only_delta_CER": -0.0009628610729023324,
+      "lower_only_delta_CER_CI95": [-0.001974124028767481, -0.00014060347442524334]
+    },
+    "fleurs_fresh30_seed20261131": {
+      "raw_case_sensitive_delta_WER": 0.003056234718826545,
+      "lower_only_delta_WER": 0.0,
+      "lower_only_delta_WER_CI95": [-0.0023121387283236983, 0.0025740025740025596],
+      "lower_only_delta_CER": -0.001237964236588715,
+      "lower_only_delta_CER_CI95": [-0.0023822984185711184, -0.00028128802271223653]
+    }
+  },
+  "interpretation": "The previous raw-WER increases for these outputs were driven by case-sensitive scoring interacting with uppercase hypotheses, not evidence of a corresponding increase in case-insensitive word errors. Normalized CER reductions remain visible after lowercasing. Past preregistered gates and conclusions are preserved as originally specified; candidate 0008 remains unpromoted because generalization and the preregistered gate are unresolved. Future gates should use case-insensitive metrics for ASR lexical quality and retain raw string scores only as formatting diagnostics.",
+  "reports": [
+    "reports/fleurs-confirm0008-fresh-lower-only-bootstrap.json",
+    "reports/fleurs-fresh30-candidate-0008-lower-only-bootstrap.json",
+    "reports/fleurs-fresh30-seed20261130-lower-only-bootstrap.json",
+    "reports/fleurs-fresh30-seed20261131-lower-only-bootstrap.json"
+  ]
+}

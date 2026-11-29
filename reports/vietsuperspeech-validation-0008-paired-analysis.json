@@ -1,0 +1,70 @@
+{
+  "dataset": "VietSuperSpeech validation; pseudo-reference agreement only",
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "bootstrap_unit": "source video cluster (opaque SHA-256-derived ID)",
+  "n": 240,
+  "source_clusters": 60,
+  "cluster_size_min": 4,
+  "cluster_size_max": 4,
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 20261129,
+  "baseline": {
+    "WER": 0.20554793177808273,
+    "CER": 0.17775669693273705,
+    "S": 688,
+    "D": 1215,
+    "I": 194,
+    "reference_words": 10202,
+    "character_errors": 7870,
+    "reference_characters": 44274
+  },
+  "candidate": {
+    "WER": 0.20574397177024112,
+    "CER": 0.16646338708948819,
+    "S": 933,
+    "D": 902,
+    "I": 264,
+    "reference_words": 10202,
+    "character_errors": 7370,
+    "reference_characters": 44274
+  },
+  "delta_candidate_minus_baseline": {
+    "WER": 0.00019603999215839218,
+    "WER_95pct_CI": [
+      -0.003859838560678944,
+      0.003826915482488604
+    ],
+    "CER": -0.011293309843248861,
+    "CER_95pct_CI": [
+      -0.01918841685491982,
+      -0.00478662248717681
+    ],
+    "probability_candidate_lower_WER": 0.4444,
+    "probability_candidate_lower_CER": 0.99995
+  },
+  "speaker_macro_WER": {
+    "baseline": 0.32871342722051133,
+    "candidate": 0.32628062906872884,
+    "delta": -0.0024327981517824893
+  },
+  "source_cluster_direction_counts": {
+    "WER_better_worse_same": [
+      19,
+      24,
+      17
+    ],
+    "CER_better_worse_same": [
+      28,
+      20,
+      12
+    ]
+  },
+  "changed_hypotheses": 133,
+  "limitations": [
+    "Transcripts are pseudo-labels from Zipformer-30M-RNNT-6000h, not human-verified references.",
+    "Results estimate agreement with pseudo-labels and are not human-reference accuracy or broad generalization evidence.",
+    "Source-video clusters approximate dependence; speaker identities are unavailable.",
+    "Paper states non-commercial research use; no audio or transcript should be redistributed.",
+    "No tuning or candidate selection may use this validation result."
+  ]
+}

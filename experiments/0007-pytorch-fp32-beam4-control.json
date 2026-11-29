@@ -1,0 +1,24 @@
+{
+  "id": "0007-pytorch-fp32-beam4-control",
+  "date": "2026-11-29",
+  "hypothesis": "RNN-T modified beam search may improve sequence selection over greedy decoding for the unchanged Gipformer checkpoint.",
+  "control": "Same FP32 checkpoint, PyTorch inference path, CUDA, FLEURS vi_vn dev utterances and audio preprocessing; only decoder changes from greedy to modified beam search with beam size 4.",
+  "command": ".venv-pytorch/bin/python evaluate_pytorch_fleurs.py --decoding-method modified_beam_search --beam-size 4 --output reports/fleurs-dev-pytorch-fp32-beam4-cuda.json",
+  "hardware": "Tesla T4, CUDA; runtime process was observed using GPU 0",
+  "results": {
+    "examples": 361,
+    "greedy_digit_preserving_WER": 0.08024691358024691,
+    "beam_digit_preserving_WER": 0.07976466049382716,
+    "delta_digit_preserving_WER": -0.0004822530864197483,
+    "digit_preserving_WER_95pct_CI": [-0.0018717379271641136, 0.0009626933092268439],
+    "greedy_spoken_proxy_WER": 0.05941714609072904,
+    "beam_spoken_proxy_WER": 0.05913420729982081,
+    "delta_spoken_proxy_WER": -0.0002829387909082312,
+    "spoken_proxy_WER_95pct_CI": [-0.0016379321555935274, 0.0011101962308904222],
+    "greedy_RTF": 0.015738031067951547,
+    "beam_RTF": 0.061046299851231216
+  },
+  "bootstrap": "Paired speaker-cluster bootstrap, 10,000 replicates, seed 20261129.",
+  "interpretation": "Neither WER interval excludes zero; beam is roughly 3.9x slower on this timer. Not promoted and no confirmation run justified.",
+  "status": "completed; decoder control rejected for default deployment"
+}

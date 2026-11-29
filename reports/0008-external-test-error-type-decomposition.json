@@ -1,0 +1,95 @@
+{
+  "analysis": "posthoc descriptive error-type decomposition; the three test sets were each used once for frozen 0008 evaluation and this summary does not guide tuning",
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "datasets": [
+    {
+      "dataset": "VIVOS official test",
+      "n": 760,
+      "baseline": {
+        "WER": 0.042735042735042736,
+        "CER": 0.02114674559824235,
+        "S": 272,
+        "D": 33,
+        "I": 25,
+        "char_errors": 693
+      },
+      "candidate": {
+        "WER": 0.04364154364154364,
+        "CER": 0.021512923011198927,
+        "S": 279,
+        "D": 30,
+        "I": 28,
+        "char_errors": 705
+      },
+      "delta_S": 7,
+      "delta_D": -3,
+      "delta_I": 3,
+      "delta_word_errors": 7,
+      "delta_char_errors": 12
+    },
+    {
+      "dataset": "DNU-ViSpeech test",
+      "n": 3345,
+      "baseline": {
+        "WER": 0.025653607106011424,
+        "CER": 0.01589055088964704,
+        "S": 1493,
+        "D": 334,
+        "I": 212,
+        "char_errors": 5538
+      },
+      "candidate": {
+        "WER": 0.025364233411338415,
+        "CER": 0.01548883959955123,
+        "S": 1515,
+        "D": 276,
+        "I": 225,
+        "char_errors": 5398
+      },
+      "delta_S": 22,
+      "delta_D": -58,
+      "delta_I": 13,
+      "delta_word_errors": -23,
+      "delta_char_errors": -140
+    },
+    {
+      "dataset": "VietMed test",
+      "n": 3437,
+      "baseline": {
+        "WER": 0.1221835075493612,
+        "CER": 0.09786375722013387,
+        "S": 3248,
+        "D": 3056,
+        "I": 3164,
+        "char_errors": 32022
+      },
+      "candidate": {
+        "WER": 0.12251903471415666,
+        "CER": 0.09728003422878274,
+        "S": 3315,
+        "D": 2794,
+        "I": 3385,
+        "char_errors": 31831
+      },
+      "delta_S": 67,
+      "delta_D": -262,
+      "delta_I": 221,
+      "delta_word_errors": 26,
+      "delta_char_errors": -191
+    }
+  ],
+  "pooled_equal_sample_union": {
+    "n": 7542,
+    "baseline_WER": 0.0718726851008537,
+    "candidate_WER": 0.07193340376698605,
+    "delta_WER": 6.0718666132345e-05,
+    "baseline_CER": 0.05399229346920916,
+    "candidate_CER": 0.053542040113480786,
+    "delta_CER": -0.000450253355728375,
+    "delta_S": 96,
+    "delta_D": -323,
+    "delta_I": 237,
+    "delta_char_errors": -319
+  },
+  "interpretation": "Across these three external test domains, the patch consistently reduces deletion count and increases substitutions/insertions. The net WER effect differs by domain and is not significance-tested here; this is a descriptive decoder-error shift, not evidence that correcting one category caused the others."
+}

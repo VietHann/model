@@ -1,0 +1,61 @@
+{
+  "id": "0029-vivos-fresh-0008-results",
+  "date": "2026-11-29",
+  "preregistration": "experiments/0028-preregistration-vivos-fresh-0008.json",
+  "data": {
+    "manifest": "datasets/manifests/vivos-fresh-train-speakers-20261129.jsonl",
+    "source_shards": ["train-00001-of-00003.parquet", "train-00002-of-00003.parquet"],
+    "examples": 200,
+    "speakers": 20,
+    "utterances_per_speaker": 10,
+    "speaker_overlap_with_prior_manifests": 0,
+    "filename_overlap_with_prior_manifests": 0,
+    "license": "CC-BY-NC-SA-4.0; academic/non-commercial use only",
+    "test_shard_accessed": false,
+    "pretraining_overlap": "unknown; model card reports VIVOS results"
+  },
+  "candidate": {
+    "id": "0008-gradient-joiner-bias-lr002",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "frozen": true,
+    "changed_hypotheses": 7,
+    "speaker_groups_with_any_hypothesis_changes": 5
+  },
+  "scores": {
+    "baseline_WER": 0.030439294361812523,
+    "candidate_WER": 0.028363887928052577,
+    "delta_WER": -0.0020754064337599465,
+    "delta_WER_CI95": [-0.004464324054080586, -0.0003383951845246286],
+    "baseline_CER": 0.01675122815494886,
+    "candidate_CER": 0.015301602641539824,
+    "delta_CER": -0.0014496255134090353,
+    "delta_CER_CI95": [-0.0034129977033720733, -0.00018782253439861946],
+    "lower_only_WER_delta": -0.0020754064337599465,
+    "lower_only_WER_CI95": [-0.004464324054080586, -0.0003383951845246286],
+    "lower_only_CER_delta": -0.0014496255134090353,
+    "lower_only_CER_CI95": [-0.0034129977033720733, -0.00018782253439861946],
+    "spoken_proxy_WER_delta": -0.0020754064337599465,
+    "spoken_proxy_WER_CI95": [-0.004464324054080586, -0.0003383951845246286],
+    "spoken_proxy_CER_delta": -0.0014491586828757758,
+    "spoken_proxy_CER_CI95": [-0.0034129692832764492, -0.00018778726371733817]
+  },
+  "bootstrap": {"unit": "speaker cluster", "replicates": 20000, "seed": 20261129, "interval": "95% percentile"},
+  "preregistered_gate": {
+    "digit_CER_CI_upper_below_zero": true,
+    "digit_WER_CI_upper_below_plus_0_2pp": true,
+    "lower_only_WER_CI_upper_below_plus_0_2pp": true,
+    "overall_pass": true,
+    "decision": "Pass the preregistered VIVOS external read-speech retention gate. Retain as a provisional Pareto candidate for further independent evaluation only; do not promote as a general replacement."
+  },
+  "speaker_pattern": "The 7 changed hypotheses were spread across 5 speakers and all aggregate per-speaker WER/CER deltas were non-positive; 15 speakers had no edit-distance change. The sample is sparse in candidate changes, so this pattern is descriptive.",
+  "interpretation": "On this fresh VIVOS train subset, the frozen FLEURS-trained patch reduced both case-insensitive WER and CER, with speaker-cluster confidence intervals below zero. This provides external read-speech evidence not seen on the previous 15-speaker VIVOS subset. The candidate passes this preregistered retention gate and can remain a provisional Pareto candidate. Generalization remains unproven because only 20 speakers were sampled, original-model pretraining overlap with VIVOS is unknown, and VIVOS covers prepared read speech only.",
+  "artifacts": {
+    "preparation_script": "prepare_vivos_fresh_speakers.py",
+    "baseline": "reports/vivos-fresh-200-baseline.json",
+    "candidate": "reports/vivos-fresh-200-candidate-0008.json",
+    "digit_bootstrap": "reports/vivos-fresh-200-digit-bootstrap.json",
+    "loweronly_bootstrap": "reports/vivos-fresh-200-loweronly-bootstrap.json",
+    "spoken_bootstrap": "reports/vivos-fresh-200-spoken-bootstrap.json",
+    "change_analysis": "reports/vivos-fresh-200-change-analysis.json"
+  }
+}

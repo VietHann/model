@@ -1,0 +1,31 @@
+{
+  "id": "0011-vivos-external-regression",
+  "date": "2026-11-29",
+  "purpose": "Check whether the provisional FLEURS CER candidate regresses on a different Vietnamese read-speech source.",
+  "dataset": {
+    "source": "VIVOS v1.0, AILAB/HCMUS; Hugging Face mirror duymanh1606/vietnamese_asr",
+    "license": "CC BY-NC-SA 4.0; academic/non-commercial use only",
+    "source_file": "data/train-00000-of-00003.parquet",
+    "source_file_bytes": 447437250,
+    "source_train_rows": 3887,
+    "selected_examples": 150,
+    "speakers": 15,
+    "sampling": "10 deterministic utterances per speaker, seed 20261129",
+    "audio_seconds": 528.4375,
+    "test_data_accessed": false,
+    "limitations": "Model pretraining overlap is unknown; the model card reports VIVOS results. This is an external regression subset, not a final held-out test."
+  },
+  "comparison": {
+    "baseline": "reports/vivos-train-shard0-baseline.json",
+    "candidate": "reports/vivos-train-shard0-candidate-0008.json",
+    "device": "Tesla T4 CUDA",
+    "baseline_WER": 0.03818615751789976,
+    "candidate_WER": 0.03818615751789976,
+    "baseline_CER": 0.012352610892756879,
+    "candidate_CER": 0.012352610892756879,
+    "changed_hypotheses": 0,
+    "exact_transcript_parity": true
+  },
+  "interpretation": "Candidate 0008 produced identical transcripts on all 150 sampled VIVOS training utterances. No regression was observed; no positive improvement was established on this source.",
+  "status": "completed; external regression only"
+}

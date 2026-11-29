@@ -1,0 +1,45 @@
+{
+  "id": "0010-blank-bias-interaction-ablation",
+  "date": "2026-11-29",
+  "question": "Is the CER effect of the gradient-trained joiner bias caused by the blank shift alone, the lexical-token shifts alone, or their interaction?",
+  "evidence_before_intervention": {
+    "blank_token_id": 0,
+    "blank_delta_in_0008": -1.090036392211914,
+    "pooled_confirmation_insertions_baseline": 137,
+    "pooled_confirmation_insertions_0008": 140,
+    "patch_delta_report": "reports/0008-bias-delta-analysis.json"
+  },
+  "ablations": {
+    "blank_preserved_patch": "patches/joiner-bias-gradient-fit59-lr02-blank-preserved.pt",
+    "blank_only_factors_tested_on_discovery": [0.5, 0.75, 1.0],
+    "blank_preserved_discovery": {
+      "WER": 0.0891089108910891,
+      "CER": 0.059593023255813955,
+      "interpretation": "exact baseline metrics; nonblank changes alone did not alter greedy hypotheses on this small discovery set"
+    },
+    "blank_only_factor_0_5_discovery": {"WER": 0.0891089108910891, "CER": 0.05995639534883721},
+    "blank_only_factor_0_75_discovery": {"WER": 0.0891089108910891, "CER": 0.06031976744186047},
+    "blank_only_factor_1_discovery": {"WER": 0.0891089108910891, "CER": 0.059593023255813955}
+  },
+  "pooled_speaker_disjoint_validation": {
+    "utterances": 156,
+    "speakers": 151,
+    "blank_preserved_minus_baseline_WER": 0.0002145002145002156,
+    "blank_preserved_WER_95pct_CI": [-0.0006700915791824913, 0.0011334083893267983],
+    "blank_preserved_minus_baseline_CER": 0.001109610189116171,
+    "blank_preserved_CER_95pct_CI": [0.00014157689327101881, 0.0023099461029108584],
+    "full_patch_minus_blank_preserved_WER": 0.0,
+    "full_patch_minus_blank_preserved_WER_95pct_CI": [-0.0016563232746257457, 0.0017200694497425582],
+    "full_patch_minus_blank_preserved_CER": -0.0023157082207641844,
+    "full_patch_minus_blank_preserved_CER_95pct_CI": [-0.004026797385260072, -0.0007365460727434405]
+  },
+  "interpretation": "Neither blank-only nor nonblank-only reproduces the discovery CER gain. On the pooled confirmations, preserving blank worsens CER; the full learned vector improves CER relative to that ablation at unchanged WER. This supports an interaction among output-token bias changes and blank bias at the joiner decision boundary, but does not localize a causal acoustic mechanism. Keep the full patch as a provisional CER-focused Pareto candidate; report the insertion increase and raw WER regression.",
+  "artifacts": [
+    "reports/fleurs-confirm-blank-preserved-bootstrap.json",
+    "reports/fleurs-confirm-full-vs-blank-preserved-bootstrap.json",
+    "reports/fleurs-confirm-full-vs-blank-preserved-spoken-bootstrap.json",
+    "reports/fleurs-confirm-pooled-gradient-fit59-lr02-change-analysis.json",
+    "reports/0008-bias-delta-analysis.json"
+  ],
+  "status": "ablation completed; blank-preserved variant rejected"
+}

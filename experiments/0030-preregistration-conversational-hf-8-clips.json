@@ -1,0 +1,56 @@
+{
+  "experiment_id": "0030-preregistration-conversational-hf-8-clips",
+  "registered_utc_date": "2026-11-29",
+  "status": "not_executed_access_rate_limited_before_sample_selection",
+  "hypothesis": "The full-strength 0008 joiner output bias patch reduces lowercased, punctuation-stripped CER on a small external Vietnamese conversational sample, with WER non-inferiority assessed descriptively and by speaker-cluster bootstrap.",
+  "dataset": "humyn-labs/Asian-High-Fidelity-ASR-Dataset, public Hugging Face train split, Vietnamese rows only; dataset card declares CC BY 4.0",
+  "dataset_caveats": [
+    "Dataset card and hub metadata are the source of its license and collection claims; provenance is not independently audited here.",
+    "Only the public train split is listed; this is an exploratory external-domain check, not a held-out benchmark or generalization claim.",
+    "The dataset has 242 rows across four languages and 1.9 GB total; only selected Vietnamese clips will be fetched.",
+    "Exclude row index 0 because its transcript appeared in an initial metadata inspection before registration."
+  ],
+  "selection": {
+    "eligible_rows": "Vietnamese rows with row_idx > 0",
+    "deterministic_order": "sort by SHA-256 of UTF-8 file_name, then row_idx",
+    "sample": "first 8 eligible rows",
+    "audio_window": "Use only transcript segments whose start is before 90 seconds; clip audio at 90 seconds. Keep complete segments ending at or before 90 seconds, with duration from 1 to 20 seconds; discard other segments.",
+    "minimum_sample": "If fewer than 20 eligible complete transcript segments across the 8 selected recordings, report underpowered exploratory result; do not add recordings after inspecting transcripts."
+  },
+  "comparison": {
+    "baseline": "immutable Gipformer 1.5 68M RNN-T base checkpoint",
+    "candidate": "full-strength patch patches/joiner-bias-gradient-fit59-lr02.pt; no further tuning",
+    "decoder": "greedy_search, CUDA, same FP32 inference path and normalization for both",
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "metrics": [
+      "WER",
+      "CER",
+      "raw WER/CER as formatting diagnostics"
+    ],
+    "uncertainty": "paired bootstrap over recording IDs (speaker IDs unavailable), 20,000 replicates, seed 20261129",
+    "gate": "Exploratory only: favorable signal requires CER delta < 0 and 95% CI upper < 0; WER non-inferiority requires 95% CI upper < +0.002. No promotion based on this experiment alone."
+  },
+  "provenance_note": "Keep only selected audio and manifests; do not redistribute audio. Attribute dataset source and CC BY 4.0 in reports.",
+  "access_attempt_result": {
+    "metadata_rows_retrieved": 41,
+    "failure": "Hugging Face dataset viewer returned HTTP 422 for batches because parquet scan size exceeded the 300 MB cap, then HTTP 429 rate limiting for single-row pagination.",
+    "audio_downloaded": false,
+    "model_inference_run": false,
+    "analysis": "No candidate rows were selected for evaluation and no hypothesis transcripts were inspected beyond row 0, which was excluded in the registration."
+  },
+  "followup_access_check_2026_11_29": {
+    "status": "still_not_executed",
+    "method": "single-row Hugging Face datasets-server requests",
+    "metadata_rows_read": 4,
+    "metadata_only_summary": {
+      "row_0": "Vietnamese; excluded under initial registration",
+      "row_1": "Vietnamese",
+      "row_2": "Vietnamese",
+      "row_3": "Filipino"
+    },
+    "limitation": "Subsequent row requests returned HTTP 429; the complete eligible set and deterministic first-eight sample could not be verified.",
+    "audio_downloaded": false,
+    "candidate_inference_run": false,
+    "decision": "Do not select a reduced sample or infer on this corpus until the full eligible list can be verified against the registered selection rule."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "0005-gpu-provider-default-smoke",
+  "date": "2026-11-29",
+  "hypothesis": "The ONNX evaluation CLI should use CUDA by default on a CUDA-equipped host, avoiding accidental CPU inference.",
+  "change": "Changed evaluate_fleurs.py default provider from cpu to cuda; explicit --provider cpu remains available.",
+  "command": "upstream/gipformer/.venv/bin/python evaluate_fleurs.py --precision fp32 --decoder greedy_search --limit 50 --output reports/fleurs-gpu-default-smoke.json",
+  "result_artifact": "reports/fleurs-gpu-default-smoke.json",
+  "hardware": "2 x NVIDIA Tesla T4 16 GiB; CUDA 13.0; ONNX Runtime via sherpa-onnx CUDA provider",
+  "device_evidence": "During inference, nvidia-smi observed the evaluator process on GPU 0 using about 402 MiB process memory (385 MiB reported total GPU memory) and 4% utilization.",
+  "metrics": {
+    "examples": 50,
+    "requested_provider": "cuda",
+    "WER": 0.07013574660633484,
+    "CER": 0.05090478606460341,
+    "inference_seconds_end_to_end": 5.902014998998311,
+    "RTF": 0.011391652188763387
+  },
+  "interpretation": "Device-selection smoke only; subset selected in source order and not a quality comparison. Main full-dev baseline was already run with provider=cuda. The CPU beam run was an explicit CPU run.",
+  "status": "completed"
+}

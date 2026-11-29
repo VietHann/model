@@ -1,0 +1,29 @@
+{
+  "id": "0020-preregistration-frozen-0008-alpha050-confirmation",
+  "date": "2026-11-29",
+  "status": "preregistered before extraction and evaluation of the new cohort",
+  "selection_source": "reports/fleurs-fresh30-dose-selection.json",
+  "candidate": {
+    "parent": "0008-gradient-joiner-bias-lr002",
+    "source_patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+    "scale": 0.5,
+    "frozen_patch": "patches/0020-alpha050/bias-alpha050.pt"
+  },
+  "question": "Does half-strength frozen candidate 0008 retain a CER gain on new FLEURS speakers while bounding normalized and raw WER/CER tradeoffs?",
+  "design": {
+    "cohort": "60 FLEURS vi_vn official train utterances, two per 30 speakers, excluding all speakers and filenames in all existing manifests; deterministic seed 20261129.",
+    "inference": "Unchanged FP32 PyTorch checkpoint; greedy decoding; same ordered manifest for baseline and candidate; no tuning on the confirmation cohort.",
+    "primary_metrics": "Paired candidate-minus-baseline digit-preserving WER/CER and raw orthographic WER/CER; speaker-cluster bootstrap, 10,000 replicates, seed 20261129.",
+    "secondary_metrics": "Spoken-number proxy WER/CER with paired speaker-cluster intervals.",
+    "retention_gate": "Retain alpha 0.5 only as a CER-focused Pareto candidate if digit-preserving CER 95% CI upper bound < 0; digit-preserving WER, raw WER, and raw CER 95% CI upper bounds are each < +0.002 absolute. Otherwise fail the gate. This cannot establish general ASR improvement or promotion.",
+    "data_boundary": "Read FLEURS train only. Do not access official dev/test. Retire this cohort after the comparison."
+  },
+  "outputs_expected": [
+    "datasets/manifests/fleurs-vi-confirm-0008-alpha050-20261129.jsonl",
+    "reports/fleurs-confirm0008-alpha050-baseline.json",
+    "reports/fleurs-confirm0008-alpha050-candidate.json",
+    "reports/fleurs-confirm0008-alpha050-digit-bootstrap.json",
+    "reports/fleurs-confirm0008-alpha050-raw-bootstrap.json",
+    "reports/fleurs-confirm0008-alpha050-spoken-bootstrap.json"
+  ]
+}

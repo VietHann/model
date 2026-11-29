@@ -1,0 +1,30 @@
+{
+  "id": "0028-preregistration-vivos-fresh-0008",
+  "date": "2026-11-29",
+  "status": "preregistered before downloading or selecting rows from the remaining VIVOS train shards",
+  "candidate": {
+    "id": "0008-gradient-joiner-bias-lr002",
+    "patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "frozen": true
+  },
+  "question": "Does the frozen FLEURS-trained bias patch reduce case-insensitive CER on previously unused VIVOS speakers without materially worsening case-insensitive WER?",
+  "design": {
+    "source": "VIVOS v1.0, AILAB/HCMUS via Hugging Face mirror duymanh1606/vietnamese_asr.",
+    "license": "CC-BY-NC-SA-4.0; academic/non-commercial use only.",
+    "data_boundary": "Only train-00001-of-00003.parquet and train-00002-of-00003.parquet may be downloaded/read. Never access test-00000-of-00001.parquet.",
+    "sampling": "20 speakers absent from all existing VIVOS manifests, 10 utterances per speaker, chosen deterministically with seed 20261129. No output-based selection.",
+    "inference": "Unchanged baseline and frozen candidate, FP32 PyTorch greedy, identical ordered manifest.",
+    "primary_metrics": "Case-insensitive digit-preserving WER/CER and lowercased punctuation-retaining WER/CER. Case-sensitive raw metrics are formatting diagnostics only.",
+    "bootstrap": "20,000 paired speaker-cluster resamples, 95% percentile intervals, seed 20261129.",
+    "retention_gate": "Retain only as a CER-focused Pareto candidate for further study if digit-preserving CER CI upper bound <0 and both digit-preserving WER and lowercased punctuation-retaining WER CI upper bounds <+0.002 absolute. No general replacement or deployment claim can follow from this experiment.",
+    "known_limitations": "Model pretraining overlap with VIVOS is unknown; VIVOS is prepared read speech and has a non-commercial/share-alike license."
+  },
+  "outputs_expected": [
+    "datasets/manifests/vivos-fresh-train-speakers-20261129.jsonl",
+    "reports/vivos-fresh-200-baseline.json",
+    "reports/vivos-fresh-200-candidate-0008.json",
+    "reports/vivos-fresh-200-digit-bootstrap.json",
+    "reports/vivos-fresh-200-loweronly-bootstrap.json"
+  ]
+}

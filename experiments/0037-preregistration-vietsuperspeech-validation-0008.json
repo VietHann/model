@@ -1,0 +1,100 @@
+{
+  "experiment_id": "0037-vietsuperspeech-validation-0008",
+  "registered_utc_date": "2026-11-29",
+  "status": "completed_exploratory_pseudolabel_evaluation",
+  "question": "On an unused conversational-domain validation split, does frozen candidate 0008 change WER/CER agreement with the dataset's pseudo-transcripts relative to the parent checkpoint?",
+  "hypothesis": "Candidate 0008 may lower CER agreement error, while WER non-inferiority is descriptive only.",
+  "candidate": {
+    "id": "0008-gradient-joiner-bias-lr002",
+    "patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "frozen": true,
+    "no_post_result_tuning_or_selection": true
+  },
+  "dataset": {
+    "source": "thanhnew2001/VietSuperSpeech on Hugging Face",
+    "split": "validation only",
+    "format": "public Hugging Face Audio rows",
+    "transcript_status": "pseudo-labels generated with Zipformer-30M-RNNT-6000h; not human ground truth",
+    "license_and_provenance": "HF card says MIT; accompanying paper describes YouTube-derived audio intended for non-commercial research and asserts fair use. Retain locally only, do not redistribute; describe results as agreement with pseudo-labels.",
+    "pinned_revision": "cbf624ae9b30e1c2793a27e95b262115c69601f3"
+  },
+  "selection": {
+    "metadata_only_selection": true,
+    "eligible_rows": "validation rows with duration from 3 through 20 seconds and a source video identifier",
+    "source_cluster": "source video identifier; store only SHA-256-derived opaque cluster IDs",
+    "cluster_order": "ascending SHA-256 of UTF-8 source video identifier",
+    "recordings": "first 60 source clusters with at least 4 eligible rows; if fewer than 40 clusters qualify, stop before audio download and inference",
+    "items_per_cluster": "4 rows, selected by ascending SHA-256 of UTF-8 audio path within cluster",
+    "target_sample": "up to 240 clips across up to 60 source-video clusters",
+    "no_label_or_output_based_selection": true,
+    "metadata_rows": 6749,
+    "eligible_source_clusters": 469,
+    "selected_source_clusters": 60,
+    "selected_items": 240,
+    "selected_duration_seconds": 3172.5,
+    "audio_bytes": 101530564,
+    "manifest_sha256": "4477504f3e51104de8f73009b554e8c133cee300ff3ef8aa0e96f9d2f9512308",
+    "metadata_parquet_sha256": "76b9a236b308f7743b1e875eacbf81ad93aa83c635962387ec3b1956233de87d",
+    "audio_integrity": "all 240 audio SHA-256 values recorded and WAV durations match metadata; 16 kHz mono"
+  },
+  "comparison": {
+    "baseline": "immutable Gipformer 1.5 68M RNN-T parent checkpoint",
+    "candidate": "parent checkpoint plus frozen 0008 output-bias patch",
+    "inference": "PyTorch FP32, CUDA, greedy; same local preprocessing and row order",
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "metrics": [
+      "micro WER",
+      "micro CER",
+      "speaker/source-cluster macro WER",
+      "per-cluster WER/CER",
+      "paired S/D/I",
+      "raw WER/CER as formatting diagnostics"
+    ],
+    "uncertainty": "20,000 paired source-video-cluster bootstrap replicates, seed 20261129",
+    "interpretation_gate": "Exploratory only. Bootstrap intervals describe cluster variation against pseudo-labels and are not human-reference accuracy estimates. No promotion or post-result tuning."
+  },
+  "privacy_and_storage": {
+    "processing": "local only",
+    "manifest": "retain transcript, audio hash, generated filename and opaque cluster ID only; omit original video titles/source paths",
+    "audio": "download only selected clips; delete after inference and hash verification"
+  },
+  "artifacts": {
+    "manifest": "datasets/manifests/vietsuperspeech-validation-0008.jsonl",
+    "baseline": "reports/vietsuperspeech-validation-baseline-0008.json",
+    "candidate": "reports/vietsuperspeech-validation-candidate-0008.json",
+    "paired_analysis": "reports/vietsuperspeech-validation-0008-paired-analysis.json"
+  },
+  "results": {
+    "baseline_WER": 0.20554793177808273,
+    "candidate_WER": 0.20574397177024112,
+    "WER_delta": 0.00019603999215839218,
+    "WER_95pct_CI": [
+      -0.003859838560678944,
+      0.003826915482488604
+    ],
+    "baseline_CER": 0.17775669693273705,
+    "candidate_CER": 0.16646338708948819,
+    "CER_delta": -0.011293309843248861,
+    "CER_95pct_CI": [
+      -0.01918841685491982,
+      -0.00478662248717681
+    ],
+    "probability_candidate_lower_WER": 0.4444,
+    "probability_candidate_lower_CER": 0.99995,
+    "baseline_SDI": [
+      688,
+      1215,
+      194
+    ],
+    "candidate_SDI": [
+      933,
+      902,
+      264
+    ],
+    "changed_hypotheses": 133,
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20261129,
+    "interpretation": "Exploratory agreement with pseudo-labels only: CER point estimate and source-cluster CI favor 0008; WER is nearly unchanged and its CI includes zero. Not human-reference accuracy; no tuning or promotion."
+  }
+}

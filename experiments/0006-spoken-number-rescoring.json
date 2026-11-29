@@ -1,0 +1,27 @@
+{
+  "id": "0006-spoken-number-rescoring",
+  "date": "2026-11-29",
+  "hypothesis": "Some measured ASR errors are orthographic number-format mismatches because FLEURS references use digits while the model speaks number words; spoken-number scoring should better reflect recognition content.",
+  "method": "Rescore previously saved transcripts without rerunning or changing the model. Preserve digit-preserving and raw scores. Apply VietnameseTextProcessor.process_vietnamese_text from vietnormalizer 0.2.3 to reference and hypothesis, then lowercase, strip punctuation, and collapse whitespace.",
+  "source": "Upstream Gipformer README says its benchmark converts numbers to spoken form; exact scoring implementation is not provided.",
+  "command": ".venv-pytorch/bin/python rescore_spoken_numbers.py reports/fleurs-dev-fp32-greedy-cuda.json --output reports/fleurs-dev-fp32-spoken-numbers.json",
+  "dependency_manifest": "requirements-evaluation.txt",
+  "results": {
+    "dev_examples": 361,
+    "dev_number_bearing_utterances": 44,
+    "digit_preserving_WER": 0.08024691358024691,
+    "digit_preserving_CER": 0.053972328576400976,
+    "spoken_number_proxy_WER": 0.05941714609072904,
+    "spoken_number_proxy_CER": 0.0322601211348422,
+    "spoken_proxy_WER_on_number_bearing_utterances": 0.11124401913875598,
+    "spoken_proxy_WER_on_other_utterances": 0.049714477662075915
+  },
+  "limitations": [
+    "This is a public rule-based proxy, not verified parity with the model authors' scorer.",
+    "Processor expands dates, units, percentages, and other forms as well as plain numbers.",
+    "Utterance-level number-bearing slice is not numeric entity accuracy.",
+    "Some spoken Vietnamese variants can differ from the normalizer's canonical output."
+  ],
+  "interpretation": "Numbers materially affect the metric and form a harder slice. Do not compare scores computed under different normalization protocols; retain both views.",
+  "status": "completed; metric improvement only, no model change"
+}

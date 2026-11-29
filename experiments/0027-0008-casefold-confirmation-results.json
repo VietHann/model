@@ -1,0 +1,54 @@
+{
+  "id": "0027-0008-casefold-confirmation-results",
+  "date": "2026-11-29",
+  "preregistration": "experiments/0026-preregistration-0008-casefold-confirmation.json",
+  "cohort": {
+    "manifest": "datasets/manifests/fleurs-vi-confirm-0008-casefold-20261130.jsonl",
+    "examples": 60,
+    "speakers": 30,
+    "speaker_overlap_with_prior_manifests": 0,
+    "filename_overlap_with_prior_manifests": 0,
+    "test_split_accessed": false
+  },
+  "candidate": {
+    "id": "0008-gradient-joiner-bias-lr002",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "frozen": true,
+    "changed_hypotheses": 12
+  },
+  "results": {
+    "baseline_WER": 0.09443099273607748,
+    "candidate_WER": 0.09443099273607748,
+    "delta_WER": 0.0,
+    "digit_WER_CI95": [-0.002472187886279356, 0.002400960384153661],
+    "baseline_CER": 0.06373745592622729,
+    "candidate_CER": 0.06075400054244643,
+    "delta_CER": -0.0029834553837808572,
+    "digit_CER_CI95": [-0.006940845245573695, -0.00014044353034590727],
+    "lower_only_WER_delta": 0.0006045949214026625,
+    "lower_only_WER_CI95": [-0.0012755102040816208, 0.002691174465196012],
+    "lower_only_CER_delta": -0.002788844621513936,
+    "lower_only_CER_CI95": [-0.00661571515994685, -0.00013426333090635996],
+    "spoken_proxy_WER_delta": 0.0,
+    "spoken_proxy_WER_CI95": [-0.0024125452352231624, 0.0023419890124673592],
+    "spoken_proxy_CER_delta": -0.0029008438818565394,
+    "spoken_proxy_CER_CI95": [-0.006772366726989532, -0.00013612665322050522],
+    "raw_case_sensitive_WER_delta": 0.0012091898428052694
+  },
+  "bootstrap": {"unit": "speaker cluster", "replicates": 20000, "seed": 20261130, "interval": "95% percentile"},
+  "preregistered_gate": {
+    "digit_CER_CI_upper_below_zero": true,
+    "digit_WER_CI_upper_below_plus_0_2pp": false,
+    "lower_only_WER_CI_upper_below_plus_0_2pp": false,
+    "overall_pass": false,
+    "decision": "Candidate fails the preregistered retention gate: case-insensitive CER improves, but the upper WER intervals are slightly above the +0.2 pp non-inferiority bound. No gate is changed after seeing the result."
+  },
+  "interpretation": "This new speaker-disjoint cohort reproduces a CER reduction of about 0.30 pp, while WER is unchanged at the point estimate and its confidence interval is narrowly too wide to meet the preregistered bound. The patch remains unpromoted. This is still FLEURS read speech; independent-domain robustness is unproven.",
+  "artifacts": {
+    "baseline": "reports/fleurs-confirm0008-casefold-baseline.json",
+    "candidate": "reports/fleurs-confirm0008-casefold-candidate.json",
+    "digit_bootstrap": "reports/fleurs-confirm0008-casefold-digit-bootstrap.json",
+    "lower_only_bootstrap": "reports/fleurs-confirm0008-casefold-loweronly-bootstrap.json",
+    "spoken_bootstrap": "reports/fleurs-confirm0008-casefold-spoken-bootstrap.json"
+  }
+}

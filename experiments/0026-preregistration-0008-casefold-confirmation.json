@@ -1,0 +1,29 @@
+{
+  "id": "0026-preregistration-0008-casefold-confirmation",
+  "date": "2026-11-29",
+  "status": "preregistered before cohort selection and evaluation",
+  "candidate": {
+    "id": "0008-gradient-joiner-bias-lr002",
+    "patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "frozen": true
+  },
+  "question": "Does the frozen full-strength 0008 patch reduce case-insensitive CER on a new FLEURS speaker cohort while keeping case-insensitive WER degradation bounded?",
+  "design": {
+    "cohort": "60 official FLEURS vi_vn train utterances, two each from 30 speakers and filenames absent from every existing manifest; deterministic seed 20261130.",
+    "data_boundary": "Train split only; no official dev/test access. Retire the cohort after this comparison.",
+    "inference": "Unchanged parent checkpoint; PyTorch FP32 greedy; identical manifest order for baseline and candidate; no tuning.",
+    "primary_metrics": "Paired candidate-minus-baseline digit-preserving WER/CER, lowercased WER/CER with punctuation retained, and spoken-number proxy WER/CER.",
+    "bootstrap": "20,000 paired speaker-cluster resamples; 95% percentile intervals; seed 20261130.",
+    "retention_gate": "Retain only as a CER-focused Pareto candidate if digit-preserving CER 95% CI upper bound < 0 and both digit-preserving WER and lowercased punctuation-retaining WER CI upper bounds < +0.002 absolute. Otherwise fail. No general replacement or deployment claim can follow from this train-split study.",
+    "formatting_diagnostic": "Case-sensitive raw WER/CER will be reported separately and will not gate lexical quality because experiment 0024 showed casing mismatch with references."
+  },
+  "outputs_expected": [
+    "datasets/manifests/fleurs-vi-confirm-0008-casefold-20261130.jsonl",
+    "reports/fleurs-confirm0008-casefold-baseline.json",
+    "reports/fleurs-confirm0008-casefold-candidate.json",
+    "reports/fleurs-confirm0008-casefold-digit-bootstrap.json",
+    "reports/fleurs-confirm0008-casefold-loweronly-bootstrap.json",
+    "reports/fleurs-confirm0008-casefold-spoken-bootstrap.json"
+  ]
+}

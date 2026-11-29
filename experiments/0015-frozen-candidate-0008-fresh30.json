@@ -1,0 +1,52 @@
+{
+  "id": "0015-frozen-candidate-0008-fresh30",
+  "date": "2026-11-29",
+  "question": "Does frozen CER-focused candidate 0008 preserve its character-error tradeoff on a new 30-speaker FLEURS train cohort?",
+  "design": {
+    "candidate": "models/candidates/0008-gradient-joiner-bias-lr002; no retraining or tuning on this cohort.",
+    "patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "cohort": "60 utterances from 30 speakers in datasets/manifests/fleurs-vi-discovery-fresh-20261130.jsonl; speakers absent from all earlier manifests.",
+    "method": "Same PyTorch FP32 greedy setup and item order for baseline and candidate. Paired speaker-cluster bootstrap: 10,000 resamples, seed 20261130. Both digit-preserving and public spoken-number proxy normalizations reported."
+  },
+  "results": {
+    "hypothesis_strings_changed": 8,
+    "digit_preserving": {
+      "baseline_WER": 0.08007334963325183,
+      "candidate_WER": 0.07946210268948656,
+      "delta_WER": -0.0006112469437652701,
+      "delta_WER_CI95": [-0.0027323338790338886, 0.0013532258123663844],
+      "baseline_CER": 0.05767077267637178,
+      "candidate_CER": 0.056970884658454644,
+      "delta_CER": -0.0006998880179171357,
+      "delta_CER_CI95": [-0.0014723312187430036, -0.00013368716077498264],
+      "raw_WER_delta": 0.001833740831295838,
+      "raw_CER_delta": 0.0008253094910590786
+    },
+    "spoken_number_proxy": {
+      "baseline_WER": 0.051601423487544484,
+      "candidate_WER": 0.051008303677342826,
+      "delta_WER": -0.0005931198102016588,
+      "delta_WER_CI95": [-0.0026178868204181577, 0.0013176100793124473],
+      "baseline_CER": 0.02687296416938111,
+      "candidate_CER": 0.026194353963083606,
+      "delta_CER": -0.000678610206297503,
+      "delta_CER_CI95": [-0.0014204728975804614, -0.0001297673280341783]
+    }
+  },
+  "interpretation": "On this additional read-speech cohort, candidate 0008 retains a small CER decrease while WER changes are uncertain and raw orthographic metrics worsen. This is consistent with its prior CER-focused tradeoff, not evidence of broad ASR improvement. Do not promote the candidate.",
+  "artifacts": {
+    "baseline_run": "reports/fleurs-fresh30-baseline.json",
+    "candidate_run": "reports/fleurs-fresh30-candidate-0008.json",
+    "spoken_number_baseline": "reports/fleurs-fresh30-spoken-numbers.json",
+    "spoken_number_candidate": "reports/fleurs-fresh30-candidate-0008-spoken-numbers.json",
+    "digit_paired_bootstrap": "reports/fleurs-fresh30-candidate-0008-digit-bootstrap.json",
+    "spoken_paired_bootstrap": "reports/fleurs-fresh30-candidate-0008-spoken-bootstrap.json"
+  },
+  "limitations": [
+    "Same FLEURS domain as previous evaluation; possible overlap with original model pretraining remains unknown.",
+    "Only 30 speakers; bootstrap intervals are wide.",
+    "Spoken-number normalization is a proxy and raw format metrics worsen.",
+    "The cohort served as discovery/regression data and must not be reused as final held-out evaluation."
+  ]
+}

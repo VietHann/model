@@ -1,0 +1,35 @@
+{
+  "id": "0013-fresh-speaker-predictor-trace",
+  "date": "2026-11-29",
+  "question": "Can predictor context and activation summaries be recorded alongside joiner decisions on a previously unmanifested FLEURS train speaker, without changing greedy output?",
+  "design": {
+    "cohort": "One locally available FLEURS vi_vn train utterance from speaker 1313, absent from prior manifests. The local extraction contained only one utterance from a previously unmanifested speaker; this is a trace smoke sample, not a cohort-level study.",
+    "method": "Strict-loaded unchanged Gipformer PyTorch FP32 checkpoint; greedy CUDA inference. Forward hooks recorded encoder input/output summaries, decoder context token IDs and SentencePiece pieces with predictor-output summaries, and associated current predictor context with every joiner output call. No weights were edited.",
+    "instrumentation": "upstream/gipformer/infer_pytorch.py; Icefall recipe files restored from the checked-out revision to resolve sparse-checkout omissions.",
+    "parity_control": "Instrumented and pre-instrumentation hypotheses were compared on the same utterance. Hypothesis text, WER, and CER were identical."
+  },
+  "results": {
+    "examples": 1,
+    "speaker_id": "1313",
+    "joiner_calls": 303,
+    "predictor_calls": 49,
+    "WER": 0.14705882352941177,
+    "CER": 0.08666666666666667,
+    "substitutions": [["4", "bốn"], ["charles", "lê"], ["batchelor", "bachelo"], ["thomas", "thomat"]],
+    "insertion": ["trạc"],
+    "interpretation": "The trace makes the active predictor context inspectable at joiner calls and shows emitted subword sequences through proper-name regions. It cannot establish whether errors arise from acoustics, tokenizer segmentation, or predictor context; one utterance supports no population or causal claim."
+  },
+  "artifacts": {
+    "manifest": "datasets/manifests/fleurs-vi-discovery-fresh-20261129.jsonl",
+    "baseline": "reports/fleurs-fresh-discovery-aligned-baseline.json",
+    "trace": "reports/fleurs-fresh-discovery-aligned-trace.json",
+    "error_analysis": "reports/fleurs-fresh-discovery-errors.json",
+    "predictor_analysis": "reports/fleurs-fresh-discovery-predictor-analysis.json"
+  },
+  "limitations": [
+    "One sample is insufficient for a research conclusion.",
+    "The encoder hook still records only aggregate final-encoder statistics; it does not provide per-block activations.",
+    "Predictor summaries are descriptive and were not used to tune or modify the model."
+  ],
+  "test_split_accessed": false
+}

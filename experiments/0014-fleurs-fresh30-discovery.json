@@ -1,0 +1,44 @@
+{
+  "id": "0014-fleurs-fresh30-discovery",
+  "date": "2026-11-29",
+  "question": "What error patterns appear on a new speaker-disjoint sample of FLEURS vi_vn train, and does predictor-state tracing run across this cohort?",
+  "design": {
+    "source": "Official google/fleurs vi_vn train archive and train.tsv; CC-BY-4.0.",
+    "selection": "30 previously unmanifested speakers, two utterances per speaker, selected deterministically with seed 20261130; filenames and speakers checked against every existing manifest before selection.",
+    "inference": "Unchanged Gipformer 1.5 checkpoint; strict-loaded PyTorch FP32; greedy CUDA decoding; digits-preserving primary normalization. Predictor and joiner trace hooks are read-only.",
+    "uncertainty": "10,000 speaker-cluster bootstrap resamples, sampling 30 speakers with replacement and retaining both utterances per selected speaker.",
+    "boundaries": "Only the official train split was read; official dev/test were not used for this experiment. Downloaded archive removed after extracting the selected 60 audio files."
+  },
+  "results": {
+    "examples": 60,
+    "speakers": 30,
+    "gender_counts_metadata": {"FEMALE": 45, "MALE": 15},
+    "WER_digits_preserved": 0.08007334963325183,
+    "WER_speaker_cluster_CI95": [0.03900709219858156, 0.13464140730717186],
+    "CER_digits_preserved": 0.05767077267637178,
+    "CER_speaker_cluster_CI95": [0.024620669911251072, 0.10115350488021295],
+    "spoken_number_proxy_WER": 0.051601423487544484,
+    "spoken_number_proxy_CER": 0.02687296416938111,
+    "spoken_number_proxy_WER_number_bearing": 0.10638297872340426,
+    "spoken_number_proxy_WER_no_digit_strings": 0.03587786259541985,
+    "trace_predictor_updates": 1937,
+    "trace_joiner_calls": 14841,
+    "error_examples_with_errors": 28,
+    "interpretation": "Exploratory read-speech results only. The 10 number-bearing utterances have a higher spoken-number-proxy WER than the 50 without digit strings, but this small slice is descriptive. Bootstrap intervals are wide. No candidate was tuned or evaluated."
+  },
+  "artifacts": {
+    "selection_script": "prepare_fleurs_fresh_discovery.py",
+    "manifest": "datasets/manifests/fleurs-vi-discovery-fresh-20261130.jsonl",
+    "baseline": "reports/fleurs-fresh30-baseline.json",
+    "error_analysis": "reports/fleurs-fresh30-errors.json",
+    "spoken_number_proxy": "reports/fleurs-fresh30-spoken-numbers.json",
+    "speaker_cluster_bootstrap": "reports/fleurs-fresh30-bootstrap.json",
+    "predictor_joiner_trace": "reports/fleurs-fresh30-predictor-trace.json"
+  },
+  "limitations": [
+    "Only 30 speakers and one read-speech dataset; no noisy or conversational domain evidence.",
+    "Metadata sample is imbalanced: 45 female-labeled and 15 male-labeled utterances.",
+    "FLEURS overlap with the checkpoint's original training data is unknown.",
+    "Spoken-number normalization is a public rule-based proxy, not verified parity with the publisher's scorer."
+  ]
+}

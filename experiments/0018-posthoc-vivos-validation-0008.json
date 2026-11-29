@@ -1,0 +1,42 @@
+{
+  "id": "0018-posthoc-vivos-validation-0008",
+  "date": "2026-11-29",
+  "purpose": "Post-hoc external read-speech regression check of frozen FLEURS candidate 0008 on the available VIVOS speaker validation subset.",
+  "data": {
+    "manifest": "datasets/manifests/vivos-validation-speakers-13-15.jsonl",
+    "examples": 887,
+    "speakers": ["VIVOSSPK13", "VIVOSSPK14", "VIVOSSPK15"],
+    "source_split": "VIVOS train split, speaker-held-out validation subset",
+    "license": "CC-BY-NC-SA-4.0; academic/non-commercial use only",
+    "official_test_accessed": false,
+    "independence_note": "This subset was already used as validation for candidate 0013. Candidate 0008 was not trained on it, but this is a reused project validation set and the comparison is post-hoc, not a fresh independent confirmation."
+  },
+  "method": {
+    "baseline": "reports/vivos-val-speakers-13-15-baseline.json",
+    "candidate": "Frozen patch patches/joiner-bias-gradient-fit59-lr02.pt",
+    "paired_order_verified": true,
+    "bootstrap": "10,000 paired speaker-cluster resamples, seed 20261201; only three speaker clusters, so uncertainty estimation is highly limited."
+  },
+  "results": {
+    "baseline_WER": 0.03288387451843698,
+    "candidate_WER": 0.032471106219042374,
+    "delta_WER": -0.0004127682993946072,
+    "delta_WER_CI95": [-0.0008186655751125649, 0.0],
+    "baseline_CER": 0.012438379419542294,
+    "candidate_CER": 0.012307792758969672,
+    "delta_CER": -0.0001305866605726229,
+    "delta_CER_CI95": [-0.0005835440575763448, 0.00018589088205223613],
+    "changed_hypothesis_count": 16,
+    "speaker_deltas": {
+      "VIVOSSPK13": {"utterances": 300, "changed": 5, "delta_WER": -0.0008186655751125665, "delta_CER": -0.000583544057576347},
+      "VIVOSSPK14": {"utterances": 300, "changed": 5, "delta_WER": -0.0003937007874015748, "delta_CER": 0.00018589088205223534},
+      "VIVOSSPK15": {"utterances": 287, "changed": 6, "delta_WER": 0.0, "delta_CER": 0.0}
+    }
+  },
+  "interpretation": "No large aggregate regression appears on this sample; point estimates are slightly lower. WER bootstrap has only three clusters and CER interval crosses zero, so results do not establish a VIVOS improvement or broad generalization. This diagnostic does not change candidate 0008's failure of the preregistered FLEURS retention gate; candidate remains unpromoted.",
+  "artifacts": {
+    "run": "reports/vivos-val-speakers-13-15-candidate-0008.json",
+    "bootstrap": "reports/vivos-val-speakers-13-15-candidate-0008-bootstrap.json",
+    "paired_change_analysis": "reports/vivos-val-speakers-13-15-candidate-0008-change-analysis.json"
+  }
+}

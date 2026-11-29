@@ -1,0 +1,15 @@
+{
+  "id": "0022-preregistration-0008-seed-stability",
+  "date": "2026-11-29",
+  "status": "recorded before alternate-seed training and evaluation",
+  "question": "How sensitive is the one-pass joiner-bias update to random seed/order when the training examples and optimizer are fixed?",
+  "design": {
+    "fit_data": "Same 59-example speaker-disjoint FLEURS train manifest used by experiment 0008; no new data or labels.",
+    "fixed_settings": "joiner.output_linear.bias only; Adam; lr=0.02; l2=0.001; 59 one-pass steps; same immutable base checkpoint.",
+    "seeds": [20261130, 20261131],
+    "development_evaluation": "Experiment 0014 fresh30 discovery cohort, previously seen for candidate 0008 and dose selection. This is exploratory and not independent confirmation.",
+    "measurements": "Patch L2 norms and cosine similarities against seed 20261129; exact hypothesis changes; paired speaker-cluster WER/CER intervals versus baseline.",
+    "interpretation_rule": "Treat seed dependence as material if patches have cosine similarity <0.9 or if alternate seeds produce substantially different output changes/metrics. No seed is selected or promoted in this experiment.",
+    "next_step": "Any newly chosen training recipe requires a separately preregistered fresh-speaker confirmation cohort."
+  }
+}

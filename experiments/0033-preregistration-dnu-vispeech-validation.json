@@ -1,0 +1,41 @@
+{
+  "id": "0033-preregistration-dnu-vispeech-validation",
+  "date": "2026-11-29",
+  "status": "cancelled_before_audio_or_inference_due_to_validation_reference_quality",
+  "question": "Does the frozen FLEURS-fit joiner-bias patch improve or regress Gipformer 1.5 on an independent speaker-disjoint Vietnamese speech corpus with a compound speaker/recording shift?",
+  "dataset": {
+    "source": "TrangLe2108/DNU-ViSpeech, release DNU-ASR-v1.1",
+    "split": "validation only; never access the test split",
+    "expected_size_from_dataset_card": "5,109 items, 4 speakers, 12.545 hours",
+    "license": "CC BY-NC 4.0; non-commercial research only",
+    "sensitivity": "Treat audio as biometric data; process locally and do not redistribute audio."
+  },
+  "selection": "From validation metadata, for each of its four speaker IDs, sort file rows by SHA-256 of UTF-8 file_name and select the first 100 valid audio rows. This yields 400 utterances, subject to 100 available rows per speaker. No transcript or model output is used in selection.",
+  "comparison": {
+    "baseline": "immutable Gipformer 1.5 68M RNN-T checkpoint",
+    "candidate": "frozen patch patches/joiner-bias-gradient-fit59-lr02.pt, SHA-256 b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "inference": "PyTorch FP32, CUDA, greedy decoder, same order and audio preprocessing",
+    "primary_normalization": "dataset-provided DNU-ASR-v1.1 normalization implementation and protocol",
+    "secondary_normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "metrics": [
+      "WER",
+      "CER",
+      "speaker-macro WER",
+      "duration-bucket errors if supported by the official scorer"
+    ],
+    "uncertainty": "paired bootstrap by speaker, 20,000 replicates, seed 20261129; report the four-cluster limitation explicitly"
+  },
+  "interpretation": "This is an external validation-split check, not a final benchmark result. The dataset documents a compound shift where speaker and recording configuration are confounded. Do not claim pure channel robustness. Candidate can remain provisional only; no general replacement decision follows from this experiment. Dataset card reports validation is speaker-disjoint, but its label verification depth is not fully specified; report this limitation.",
+  "resource_amendment": {
+    "reason": "Only about 1.5 GB free in workspace; full validation audio is large.",
+    "selection": "From validation metadata, for each of its four speaker IDs, sort file rows by SHA-256 of UTF-8 file_name and select the first 100 valid audio rows. This yields 400 utterances, subject to 100 available rows per speaker. No transcript or model output is used in selection.",
+    "audio_handling": "Download only the selected validation audio files and scorer/normalizer code. Keep selected audio in local workspace for the paired inference; do not redistribute."
+  },
+  "cancel_reason": "After reading only validation metadata, all rows showed verification_level=none (and references originate from prompts); to avoid treating unreviewed validation labels as strong evidence, no validation audio was downloaded and no inference was run. DNU-ASR-v1.1 reserves its reviewed test split for final evaluation, and candidate 0008 is frozen, so a separate final test protocol was registered before accessing test metadata.",
+  "accessed": {
+    "validation_metadata_csv": true,
+    "validation_audio": false,
+    "test_metadata_or_audio": false,
+    "model_inference": false
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "model_type": "Gipformer 1.5 68M RNN-T",
+  "parent_checkpoint": "gipformer1.5-68M-rnnt/model.pt",
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "weight_patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+  "weight_patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+  "edited_tensor": "joiner.output_linear.bias",
+  "patch_l2": 14.029855728149414,
+  "patch_max_abs": 1.1802306175231934,
+  "checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+  "selection_status": "provisional CER-focused Pareto candidate only; no general improvement established. Fresh VIVOS train subset favored the patch, but the official speaker-disjoint VIVOS test had slightly worse WER/CER point estimates; DNU/VietMed tests are also uncertain tradeoffs.",
+  "provisional_results": {
+    "pooled_confirmation_utterances": 156,
+    "pooled_confirmation_speakers": 151,
+    "digit_preserving_WER_delta": 0.0002145002145002156,
+    "digit_preserving_WER_95pct_CI": [
+      -0.0010957763314186051,
+      0.0017014127061121974
+    ],
+    "digit_preserving_CER_delta": -0.0012060980316480133,
+    "digit_preserving_CER_95pct_CI": [
+      -0.002231293249097513,
+      -0.00014443892100126973
+    ],
+    "spoken_proxy_WER_delta": 0.00020885547201336674,
+    "spoken_proxy_WER_95pct_CI": [
+      -0.0010654222546539979,
+      0.0016590712329259735
+    ],
+    "spoken_proxy_CER_delta": -0.0013119670134008055,
+    "spoken_proxy_CER_95pct_CI": [
+      -0.0023720294664478932,
+      -0.00023609213725869676
+    ],
+    "selection_status": "FLEURS pooled evidence shows CER reduction with uncertain WER. Raw case-sensitive WER is a formatting diagnostic for uppercase hypotheses against mixed-case references (metric audit 0024)."
+  },
+  "external_regression": {
+    "dataset": "VIVOS v1.0 train subset",
+    "examples": 150,
+    "speakers": 15,
+    "candidate_hypotheses_identical_to_baseline": true,
+    "WER": 0.03818615751789976,
+    "CER": 0.012352610892756879,
+    "test_split_accessed": false,
+    "pretraining_overlap": "unknown; model card reports VIVOS results"
+  },
+  "fresh_external_vivos_confirmation": {
+    "experiment": "experiments/0029-vivos-fresh-0008-results.json",
+    "examples": 200,
+    "speakers": 20,
+    "digit_preserving_WER_delta": -0.0020754064337599465,
+    "digit_preserving_WER_95pct_CI": [
+      -0.004464324054080586,
+      -0.0003383951845246286
+    ],
+    "digit_preserving_CER_delta": -0.0014496255134090353,
+    "digit_preserving_CER_95pct_CI": [
+      -0.0034129977033720733,
+      -0.00018782253439861946
+    ],
+    "test_split_accessed": false,
+    "pretraining_overlap": "unknown; further external evaluation required"
+  },
+  "external_final_test_dnu_v11": {
+    "experiment": "experiments/0034-preregistration-dnu-vispeech-final-test-0008.json",
+    "examples": 3345,
+    "speakers": 4,
+    "baseline_WER": 0.025653607106011424,
+    "candidate_WER": 0.025364233411338415,
+    "WER_delta": -0.0002893736946730091,
+    "WER_speaker_cluster_95pct_CI": [
+      -0.0005179200331468792,
+      0.0
+    ],
+    "baseline_CER": 0.015890459698546102,
+    "candidate_CER": 0.015488750713750785,
+    "CER_delta": -0.0004017089847953171,
+    "CER_speaker_cluster_95pct_CI": [
+      -0.0008476994611652938,
+      4.702152242254745e-05
+    ],
+    "changed_hypotheses": 147,
+    "interpretation": "Small favorable point estimates; paired speaker-cluster CIs include zero. Four-speaker test combines speaker and recording-configuration shift. Not proof of general improvement."
+  },
+  "external_vietmed_test": {
+    "experiment": "experiments/0035-preregistration-vietmed-test-0008.json",
+    "examples": 3437,
+    "speakers": 27,
+    "baseline_WER": 0.1221835075493612,
+    "candidate_WER": 0.12251903471415666,
+    "WER_delta": 0.0003355271647954572,
+    "WER_speaker_cluster_95pct_CI": [
+      -0.0003791837041818038,
+      0.0011170151073525356
+    ],
+    "baseline_CER": 0.09786375722013387,
+    "candidate_CER": 0.09728003422878274,
+    "CER_delta": -0.000583722991351121,
+    "CER_speaker_cluster_95pct_CI": [
+      -0.0012507131906692906,
+      0.00014249212132319582
+    ],
+    "changed_hypotheses": 566,
+    "interpretation": "Small uncertain CER/WER tradeoff; both cluster-bootstrap CIs include zero. Not a confirmed improvement or clinical suitability finding."
+  },
+  "official_vivos_test": {
+    "experiment": "experiments/0036-preregistration-vivos-official-test-0008.json",
+    "examples": 760,
+    "speakers": 19,
+    "baseline_WER": 0.042735042735042736,
+    "candidate_WER": 0.04364154364154364,
+    "WER_delta": 0.0009065009065009066,
+    "WER_speaker_cluster_95pct_CI": [
+      0.0,
+      0.002084208991563792
+    ],
+    "baseline_CER": 0.02114674559824235,
+    "candidate_CER": 0.021512923011198927,
+    "CER_delta": 0.00036617741295657744,
+    "CER_speaker_cluster_95pct_CI": [
+      -8.616115515155255e-05,
+      0.0008641571545289054
+    ],
+    "changed_hypotheses": 26,
+    "interpretation": "Small unfavorable point estimates on official VIVOS test; paired speaker-cluster intervals include zero, and only 2.29% of bootstrap draws favor lower candidate WER. The positive fresh-train-speaker subset did not replicate on this official test. Do not promote as a general improvement."
+  },
+  "external_vietsuperspeech_pseudo_validation": {
+    "experiment": "experiments/0037-preregistration-vietsuperspeech-validation-0008.json",
+    "examples": 240,
+    "source_video_clusters": 60,
+    "baseline_WER": 0.20554793177808273,
+    "candidate_WER": 0.20574397177024112,
+    "WER_delta": 0.00019603999215839218,
+    "WER_source_cluster_95pct_CI": [
+      -0.003859838560678944,
+      0.003826915482488604
+    ],
+    "baseline_CER": 0.17775669693273705,
+    "candidate_CER": 0.16646338708948819,
+    "CER_delta": -0.011293309843248861,
+    "CER_source_cluster_95pct_CI": [
+      -0.01918841685491982,
+      -0.00478662248717681
+    ],
+    "changed_hypotheses": 133,
+    "interpretation": "CER agreement with pseudo-labels favored 0008; WER was effectively flat. This is not human-reference accuracy or evidence of broad generalization; no promotion."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "0021-frozen-0008-alpha050-confirmation-results",
+  "date": "2026-11-29",
+  "preregistration": "experiments/0020-preregistration-frozen-0008-alpha050-confirmation.json",
+  "cohort": {
+    "manifest": "datasets/manifests/fleurs-vi-confirm-0008-alpha050-20261129.jsonl",
+    "examples": 60,
+    "speakers": 30,
+    "metadata_gender_counts": {"FEMALE": 47, "MALE": 13},
+    "overlap_with_prior_manifests": {"speakers": 0, "filenames": 0},
+    "test_split_accessed": false
+  },
+  "candidate": {
+    "source": "0008-gradient-joiner-bias-lr002 scaled by 0.5",
+    "patch": "patches/0020-alpha050/bias-alpha050.pt",
+    "patch_sha256": "575bf686478e01aab52a3908aab6458d1d3afa812aa0d571751f75b94606fa4b",
+    "frozen_before_cohort_evaluation": true,
+    "hypothesis_strings_changed": 0
+  },
+  "scores": {
+    "baseline_WER": 0.05767012687427912,
+    "candidate_WER": 0.05767012687427912,
+    "baseline_CER": 0.04376657824933687,
+    "candidate_CER": 0.04376657824933687
+  },
+  "paired_cluster_bootstrap": {
+    "speakers": 30,
+    "replicates": 10000,
+    "seed": 20261129,
+    "digit_preserving_delta_CI95": [0.0, 0.0],
+    "digit_preserving_delta_WER_CI95": [0.0, 0.0],
+    "raw_delta_WER_CI95": [0.0, 0.0],
+    "raw_delta_CER_CI95": [0.0, 0.0],
+    "spoken_proxy_delta_WER_CI95": [0.0, 0.0],
+    "spoken_proxy_delta_CER_CI95": [0.0, 0.0]
+  },
+  "preregistered_gate": {
+    "digit_CER_CI_upper_below_zero": false,
+    "digit_WER_CI_upper_below_plus_0_2pp": true,
+    "raw_WER_CI_upper_below_plus_0_2pp": true,
+    "raw_CER_CI_upper_below_plus_0_2pp": true,
+    "overall_pass": false,
+    "decision": "Fail the retention gate: candidate has no transcript or metric effect on this new cohort, so CER reduction was not reproduced. Do not promote or further tune against this confirmation cohort."
+  },
+  "interpretation": "The 0.5-scale patch produced exactly the same transcript strings as baseline for all 60 utterances. This does not prove equivalence outside this sample, but it fails the preregistered CER-effect gate and provides no evidence of benefit here. Together with experiment 0015 and the full-scale confirmation in 0017, the bias intervention is sensitive to cohort and scale; neither full nor half-strength patch is promoted.",
+  "artifacts": {
+    "baseline": "reports/fleurs-confirm0008-alpha050-baseline.json",
+    "candidate": "reports/fleurs-confirm0008-alpha050-candidate.json",
+    "digit_bootstrap": "reports/fleurs-confirm0008-alpha050-digit-bootstrap.json",
+    "raw_bootstrap": "reports/fleurs-confirm0008-alpha050-raw-bootstrap.json",
+    "spoken_bootstrap": "reports/fleurs-confirm0008-alpha050-spoken-bootstrap.json"
+  }
+}

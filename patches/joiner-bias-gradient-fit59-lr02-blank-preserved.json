@@ -1,0 +1,9 @@
+{
+  "method": "post-hoc ablation: restore original joiner output bias for <blk> only",
+  "parent_patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+  "blank_id": 0,
+  "removed_blank_delta": -1.090036392211914,
+  "new_blank_delta": 0.0,
+  "patch_l2": 13.987447738647461,
+  "output": "patches/joiner-bias-gradient-fit59-lr02-blank-preserved.pt"
+}

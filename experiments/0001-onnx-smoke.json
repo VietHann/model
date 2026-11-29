@@ -1,0 +1,25 @@
+{
+  "id": "0001-onnx-smoke",
+  "status": "pipeline_smoke_only",
+  "hypothesis": "The released INT8 ONNX encoder, decoder, joiner, vocabulary, and local audio preprocessing can execute end-to-end in this environment.",
+  "parent_model": "g-group-ai-lab/gipformer1.5-68M-rnnt",
+  "source_revision": "0cac5b183d2e1a9e3429ff69080e09cc62ebdf9b",
+  "candidate_change": null,
+  "dataset": "synthetic 1-second 220 Hz tone; not an ASR quality dataset",
+  "settings": {
+    "quantization": "int8",
+    "decoder": "greedy_search",
+    "num_threads": 2,
+    "sample_rate_hz": 16000
+  },
+  "result": {
+    "completed": true,
+    "transcript": "Ừ",
+    "elapsed_seconds": 0.07,
+    "audio_seconds": 1.0,
+    "rtf": 0.065
+  },
+  "interpretation": "Confirms only that ONNX inference runs end-to-end. Transcript and timing on synthetic tone do not measure recognition quality or representative performance.",
+  "resources": "CPU inference; no GPU benchmark",
+  "next_step": "Run paired FP32/INT8 and greedy/beam decoding on an authorized, licensed speech discovery set, then implement reproducible WER/CER scoring."
+}

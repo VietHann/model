@@ -1,0 +1,30 @@
+{
+  "id": "0016-preregistration-frozen-0008-confirmation",
+  "date": "2026-11-29",
+  "status": "preregistered before cohort extraction and evaluation",
+  "question": "Does frozen candidate 0008 reproduce a CER reduction on a new speaker-disjoint FLEURS train cohort while keeping normalized and raw WER tradeoffs bounded?",
+  "candidate": {
+    "id": "0008-gradient-joiner-bias-lr002",
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "frozen": true
+  },
+  "design": {
+    "data": "Official FLEURS vi_vn train split only; 30 speakers not present in any existing manifest, two utterances per speaker; deterministic seed 20261201.",
+    "sampling": "Speaker eligibility and filenames are determined from train.tsv, excluding all speakers and filenames in existing manifests. No outcome-based selection.",
+    "inference": "Same PyTorch FP32 greedy configuration for baseline and candidate; same ordered manifest; no tuning or patch modification.",
+    "primary_estimand": "Paired candidate-minus-baseline change in digit-preserving CER and WER, with speaker-cluster bootstrap 95% percentile confidence intervals (10,000 resamples, seed 20261201).",
+    "secondary_metrics": "Spoken-number proxy WER/CER and raw orthographic WER/CER, with paired speaker-cluster bootstrap where available.",
+    "promotion_rule": "Do not promote as a general replacement. Retain only as a CER-focused Pareto candidate if digit-preserving CER CI upper bound < 0, normalized WER CI upper bound < +0.002 absolute, and raw WER CI upper bound < +0.002 absolute; otherwise record failure to meet this preregistered gate.",
+    "integrity": "No official dev/test split access. The confirmation cohort is used once and then retired from held-out status."
+  },
+  "outputs_expected": [
+    "datasets/manifests/fleurs-vi-confirm-0008-fresh-20261201.jsonl",
+    "reports/fleurs-confirm0008-fresh-baseline.json",
+    "reports/fleurs-confirm0008-fresh-candidate.json",
+    "reports/fleurs-confirm0008-fresh-digit-bootstrap.json",
+    "reports/fleurs-confirm0008-fresh-spoken-bootstrap.json",
+    "reports/fleurs-confirm0008-fresh-raw-bootstrap.json"
+  ]
+}

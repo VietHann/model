@@ -1,0 +1,16 @@
+{
+  "id": "0019-exploratory-0008-patch-dose-sweep",
+  "date": "2026-11-29",
+  "status": "analysis plan recorded before evaluating intermediate dose levels; exploratory, not blinded",
+  "question": "Can scaling down the frozen 0008 additive joiner-bias patch preserve CER gains while reducing raw orthographic WER tradeoff?",
+  "hypothesis": "A lower global scale on the same learned bias vector may reduce transcript perturbations and raw-WER cost while retaining some CER benefit.",
+  "design": {
+    "development_cohort": "60-utterance, 30-speaker FLEURS fresh discovery cohort (experiment 0014). It has already been evaluated at scale 1.0 in experiment 0015; this is known and makes the dose sweep exploratory.",
+    "fixed_patch": "patches/joiner-bias-gradient-fit59-lr02.pt; SHA-256 b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194.",
+    "scales_to_evaluate": [0.25, 0.5, 0.75],
+    "metrics": "Digit-preserving WER/CER and raw orthographic WER/CER; paired speaker-cluster bootstrap 10,000 replicates for each scale versus baseline.",
+    "selection_rule": "Among scales with a point digit-preserving CER improvement and raw WER point delta no greater than +0.002 absolute, select the scale with the largest CER reduction; break ties by lower raw WER delta, then lower scale. If none qualify, select no candidate.",
+    "next_stage": "Any selected scale must be frozen before evaluation on a newly sampled speaker-disjoint confirmation cohort. This discovery sweep alone cannot promote a candidate."
+  },
+  "known_result_caveat": "Scale 1.0 was already evaluated on this cohort; its results are reused from experiment 0015 and were visible before this exploratory plan. No claim of preregistered inference is made."
+}

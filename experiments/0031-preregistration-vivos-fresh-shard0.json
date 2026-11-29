@@ -1,0 +1,35 @@
+{
+  "id": "0031-preregistration-vivos-fresh-shard0",
+  "date": "2026-11-29",
+  "status": "stopped_feasibility_no_fresh_speakers",
+  "candidate": {
+    "id": "0008-gradient-joiner-bias-lr002",
+    "patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "frozen": true
+  },
+  "question": "Does the frozen 0008 patch retain its CER-focused benefit on fresh VIVOS train speakers available in the previously unused train-00000-of-00003 shard?",
+  "data_boundary": "Download/read only train-00000-of-00003.parquet. Do not access any test shard.",
+  "sampling": "Exclude every VIVOS speaker appearing in existing manifests. Among fresh speakers in shard 00000 with at least 10 utterances, sample up to 10 speakers uniformly without replacement using seed 20261130; sample 10 utterances per chosen speaker uniformly without replacement. If fewer than 5 eligible speakers exist, stop without inference and report feasibility only.",
+  "inference": "Same ordered manifest for immutable base and frozen patch, PyTorch FP32 greedy on CUDA.",
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved.",
+  "metrics": [
+    "paired WER",
+    "paired CER",
+    "per-speaker deltas"
+  ],
+  "uncertainty": "20,000 paired bootstrap resamples by speaker, seed 20261130, percentile 95% CI.",
+  "interpretation": "Exploratory corroboration only; do not promote to general replacement. Favorable signal requires CER delta <0 with 95% CI upper <0 and WER CI upper <+0.002 absolute.",
+  "feasibility_result": {
+    "train_shard": "data/train-00000-of-00003.parquet",
+    "bytes": 447437250,
+    "rows": 3887,
+    "speakers": 15,
+    "speakers_in_prior_manifests": 15,
+    "eligible_fresh_speakers_with_at_least_10_utterances": 0,
+    "audio_extracted": false,
+    "model_inference_run": false,
+    "downloaded_source_file_removed": true,
+    "decision": "Stop as preregistered because fewer than 5 eligible fresh speakers; no performance claim."
+  }
+}

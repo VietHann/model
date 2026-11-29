@@ -1,0 +1,54 @@
+{
+  "id": "0012-counterfactual-logit-control",
+  "date": "2026-11-29",
+  "question": "Are the first read-only joiner argmax divergences induced by candidate 0008 specific to confirmation utterances whose final transcript changes?",
+  "design": {
+    "changed_group": "19 pooled-confirmation utterances selected because the paired baseline/candidate error metrics changed; see datasets/manifests/fleurs-confirm-changed-0008.jsonl.",
+    "control_group": "19 utterances whose baseline and candidate hypothesis strings are exactly identical, drawn from different speakers and selected from the same pooled confirmation cohort by approximate audio-duration and reference-length matching.",
+    "selection_note": "Post-hoc descriptive controls; neither random nor a preregistered inferential sample. These observations do not support a significance test.",
+    "method": "Greedy PyTorch FP32 CUDA trace of the unchanged baseline; candidate joiner.output_linear.bias patch added read-only to each recorded output-logit vector. The checkpoint was not mutated. Tracing observes local counterfactual argmax on baseline inference states, not a full paired hidden-state causal replay."
+  },
+  "results": {
+    "changed_group": {
+      "n": 19,
+      "first_argmax_divergence": 19,
+      "first_blank_to_nonblank": 18,
+      "first_nonblank_token_change": 1,
+      "mean_baseline_blank_minus_best_nonblank_logit": 0.215673145494963,
+      "mean_counterfactual_margin": -0.7185798444245991,
+      "mean_joiner_call_index": 63.578947368421055
+    },
+    "unchanged_control_group": {
+      "n": 19,
+      "candidate_transcripts_exactly_equal_to_baseline": 19,
+      "first_argmax_divergence": 19,
+      "first_blank_to_nonblank": 19,
+      "mean_baseline_blank_minus_best_nonblank_logit": 0.4040931776950234,
+      "mean_counterfactual_margin": -0.5099054010290849,
+      "mean_joiner_call_index": 66.84210526315789
+    },
+    "reports": {
+      "changed_trace": "reports/fleurs-confirm-changed-0008-trace.json",
+      "changed_summary": "reports/fleurs-confirm-changed-0008-logit-summary.json",
+      "control_trace": "reports/fleurs-confirm-control-unchanged-0008-trace.json",
+      "control_summary": "reports/fleurs-confirm-control-unchanged-0008-logit-summary.json",
+      "control_baseline_run": "reports/fleurs-confirm-control-unchanged-0008-baseline.json",
+      "control_manifest": "datasets/manifests/fleurs-confirm-control-unchanged-0008.jsonl"
+    }
+  },
+  "interpretation": "Candidate bias induces a local top-1 counterfactual logit change on baseline greedy states in both the error-changed group and the matched unchanged-transcript controls. Therefore first local argmax divergence alone is not a specific marker of final transcript changes. The changed group had a smaller mean baseline blank margin and a more negative counterfactual margin in this small post-hoc sample, but no inferential claim is warranted. The full-model paired outputs remain the measure of transcript change.",
+  "limitations": [
+    "Control selection is post-hoc and based on approximate duration/reference length matching.",
+    "The patch is evaluated on recorded baseline states; after a committed token change, predictor states would change and this trace no longer represents a true counterfactual trajectory.",
+    "Instrumentation covers encoder embedding summaries, aggregate final-encoder summaries, and joiner output logits; it does not trace predictor activations or individual encoder blocks.",
+    "This is mechanism diagnosis on confirmation data, not a new optimization opportunity; these examples must not be used to tune a follow-up patch."
+  ],
+  "status": "completed descriptive mechanism control; no candidate-selection or tuning decision",
+  "execution": {
+    "framework": "PyTorch FP32",
+    "device": "Tesla T4 CUDA",
+    "baseline_checkpoint_mutated": false,
+    "original_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2"
+  },
+  "trace_semantics": "joiner_call_index is the order of calls to joiner.output_linear during the baseline greedy decode. It is not necessarily an acoustic frame index."
+}

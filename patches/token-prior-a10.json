@@ -1,0 +1,294 @@
+{
+  "method": "smoothed reference-vs-hypothesis BPE token prior log-ratio",
+  "train_run": "reports/fleurs-train-subset-pytorch-baseline.json",
+  "examples": 59,
+  "alpha": 1.0,
+  "smoothing": 10,
+  "clip": 1.0,
+  "vocab_size": 2000,
+  "nonblank_tokens_changed": 1997,
+  "l2": 2.9583656787872314,
+  "max_abs": 0.914609432220459,
+  "changed_tokens_top_by_abs": [
+    {
+      "id": 5,
+      "piece": "▁MƯƠI",
+      "ref_count": 0,
+      "hyp_count": 15,
+      "delta": -0.914609432220459
+    },
+    {
+      "id": 47,
+      "piece": "▁TRĂM",
+      "ref_count": 0,
+      "hyp_count": 14,
+      "delta": -0.873787522315979
+    },
+    {
+      "id": 205,
+      "piece": "▁",
+      "ref_count": 32,
+      "hyp_count": 8,
+      "delta": 0.848979115486145
+    },
+    {
+      "id": 28,
+      "piece": "▁BA",
+      "ref_count": 1,
+      "hyp_count": 12,
+      "delta": -0.6914659142494202
+    },
+    {
+      "id": 58,
+      "piece": "▁CHÍN",
+      "ref_count": 0,
+      "hyp_count": 10,
+      "delta": -0.6914659142494202
+    },
+    {
+      "id": 99,
+      "piece": "▁BẢY",
+      "ref_count": 0,
+      "hyp_count": 8,
+      "delta": -0.5861053466796875
+    },
+    {
+      "id": 349,
+      "piece": "P",
+      "ref_count": 18,
+      "hyp_count": 6,
+      "delta": 0.5612970590591431
+    },
+    {
+      "id": 744,
+      "piece": "K",
+      "ref_count": 9,
+      "hyp_count": 1,
+      "delta": 0.5482249855995178
+    },
+    {
+      "id": 8,
+      "piece": "▁HAI",
+      "ref_count": 1,
+      "hyp_count": 9,
+      "delta": -0.5448624491691589
+    },
+    {
+      "id": 490,
+      "piece": "▁M",
+      "ref_count": 2,
+      "hyp_count": 10,
+      "delta": -0.5091443061828613
+    },
+    {
+      "id": 64,
+      "piece": "▁BỐN",
+      "ref_count": 1,
+      "hyp_count": 8,
+      "delta": -0.49079522490501404
+    },
+    {
+      "id": 55,
+      "piece": "▁NGHÌN",
+      "ref_count": 0,
+      "hyp_count": 6,
+      "delta": -0.46832236647605896
+    },
+    {
+      "id": 88,
+      "piece": "▁SÁU",
+      "ref_count": 0,
+      "hyp_count": 6,
+      "delta": -0.46832236647605896
+    },
+    {
+      "id": 100,
+      "piece": "▁TÁM",
+      "ref_count": 0,
+      "hyp_count": 6,
+      "delta": -0.46832236647605896
+    },
+    {
+      "id": 1248,
+      "piece": "Ờ",
+      "ref_count": 2,
+      "hyp_count": 9,
+      "delta": -0.4578511118888855
+    },
+    {
+      "id": 594,
+      "piece": "▁L",
+      "ref_count": 0,
+      "hyp_count": 5,
+      "delta": -0.40378379821777344
+    },
+    {
+      "id": 1058,
+      "piece": "Ư",
+      "ref_count": 2,
+      "hyp_count": 8,
+      "delta": -0.40378379821777344
+    },
+    {
+      "id": 449,
+      "piece": "S",
+      "ref_count": 25,
+      "hyp_count": 14,
+      "delta": 0.3789755403995514
+    },
+    {
+      "id": 1539,
+      "piece": "▁NGÀN",
+      "ref_count": 1,
+      "hyp_count": 6,
+      "delta": -0.3730121850967407
+    },
+    {
+      "id": 1998,
+      "piece": "Ă",
+      "ref_count": 0,
+      "hyp_count": 4,
+      "delta": -0.3347909450531006
+    },
+    {
+      "id": 114,
+      "piece": "I",
+      "ref_count": 18,
+      "hyp_count": 28,
+      "delta": -0.30370038747787476
+    },
+    {
+      "id": 664,
+      "piece": "H",
+      "ref_count": 6,
+      "hyp_count": 2,
+      "delta": 0.28936338424682617
+    },
+    {
+      "id": 650,
+      "piece": "▁G",
+      "ref_count": 7,
+      "hyp_count": 3,
+      "delta": 0.2699452340602875
+    },
+    {
+      "id": 888,
+      "piece": "R",
+      "ref_count": 7,
+      "hyp_count": 3,
+      "delta": 0.2699452340602875
+    },
+    {
+      "id": 892,
+      "piece": "▁KM",
+      "ref_count": 3,
+      "hyp_count": 0,
+      "delta": 0.26404550671577454
+    },
+    {
+      "id": 1288,
+      "piece": "LA",
+      "ref_count": 3,
+      "hyp_count": 0,
+      "delta": 0.26404550671577454
+    },
+    {
+      "id": 999,
+      "piece": "▁MÉT",
+      "ref_count": 0,
+      "hyp_count": 3,
+      "delta": -0.26068297028541565
+    },
+    {
+      "id": 1243,
+      "piece": "▁LÔ",
+      "ref_count": 0,
+      "hyp_count": 3,
+      "delta": -0.26068297028541565
+    },
+    {
+      "id": 83,
+      "piece": "N",
+      "ref_count": 31,
+      "hyp_count": 22,
+      "delta": 0.24951742589473724
+    },
+    {
+      "id": 1370,
+      "piece": "ES",
+      "ref_count": 4,
+      "hyp_count": 1,
+      "delta": 0.24284331500530243
+    },
+    {
+      "id": 1434,
+      "piece": "HA",
+      "ref_count": 4,
+      "hyp_count": 1,
+      "delta": 0.24284331500530243
+    },
+    {
+      "id": 1533,
+      "piece": "AL",
+      "ref_count": 4,
+      "hyp_count": 1,
+      "delta": 0.24284331500530243
+    },
+    {
+      "id": 1139,
+      "piece": "Z",
+      "ref_count": 2,
+      "hyp_count": 0,
+      "delta": 0.1840028613805771
+    },
+    {
+      "id": 1265,
+      "piece": "RE",
+      "ref_count": 2,
+      "hyp_count": 0,
+      "delta": 0.1840028613805771
+    },
+    {
+      "id": 1338,
+      "piece": "X",
+      "ref_count": 2,
+      "hyp_count": 0,
+      "delta": 0.1840028613805771
+    },
+    {
+      "id": 1369,
+      "piece": "▁SU",
+      "ref_count": 2,
+      "hyp_count": 0,
+      "delta": 0.1840028613805771
+    },
+    {
+      "id": 1322,
+      "piece": "IA",
+      "ref_count": 0,
+      "hyp_count": 2,
+      "delta": -0.180640310049057
+    },
+    {
+      "id": 324,
+      "piece": "A",
+      "ref_count": 9,
+      "hyp_count": 6,
+      "delta": 0.17353153228759766
+    },
+    {
+      "id": 12,
+      "piece": "▁NĂM",
+      "ref_count": 6,
+      "hyp_count": 9,
+      "delta": -0.17016898095607758
+    },
+    {
+      "id": 1047,
+      "piece": "Ô",
+      "ref_count": 6,
+      "hyp_count": 9,
+      "delta": -0.17016898095607758
+    }
+  ]
+}

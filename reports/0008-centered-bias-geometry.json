@@ -1,0 +1,147 @@
+{
+  "analysis": "read-only parameter geometry; no inference or test outputs used",
+  "patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+  "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+  "vocabulary_size": 2000,
+  "blank_id": 0,
+  "blank_token": "<blk>",
+  "raw_patch_mean": -0.2463798224925995,
+  "raw_patch_l2": 14.029855728149414,
+  "softmax_invariant_common_mode_l2": 11.018440246582031,
+  "centered_patch_l2": 8.68509292602539,
+  "centered_patch_std": 0.19420459866523743,
+  "blank_delta_raw": -1.090036392211914,
+  "blank_delta_relative_to_nonblank_mean": -0.8440786004066467,
+  "blank_component_share_of_centered_l2_squared": 0.00943587813526392,
+  "nonblank_residual_l2": 8.644000053405762,
+  "nonblank_residual_std": 0.19333405792713165,
+  "nonblank_residual_min": -0.688897430896759,
+  "nonblank_residual_max": 1.4261884689331055,
+  "nonblank_residual_positive_count": 1084,
+  "nonblank_residual_negative_count": 915,
+  "top_centered_positive": [
+    {
+      "id": 2,
+      "piece": "<unk>",
+      "delta_centered": 1.4266104698181152
+    },
+    {
+      "id": 205,
+      "piece": "▁",
+      "delta_centered": 1.4221699237823486
+    },
+    {
+      "id": 514,
+      "piece": "▁C",
+      "delta_centered": 0.772854208946228
+    },
+    {
+      "id": 776,
+      "piece": "▁Đ",
+      "delta_centered": 0.7231357097625732
+    },
+    {
+      "id": 450,
+      "piece": "▁B",
+      "delta_centered": 0.7135052680969238
+    },
+    {
+      "id": 574,
+      "piece": "▁T",
+      "delta_centered": 0.709404468536377
+    },
+    {
+      "id": 498,
+      "piece": "▁N",
+      "delta_centered": 0.6662274599075317
+    },
+    {
+      "id": 546,
+      "piece": "▁S",
+      "delta_centered": 0.6437466144561768
+    },
+    {
+      "id": 562,
+      "piece": "▁A",
+      "delta_centered": 0.6316739320755005
+    },
+    {
+      "id": 378,
+      "piece": "▁H",
+      "delta_centered": 0.616070032119751
+    },
+    {
+      "id": 715,
+      "piece": "▁K",
+      "delta_centered": 0.6096198558807373
+    },
+    {
+      "id": 490,
+      "piece": "▁M",
+      "delta_centered": 0.5428733229637146
+    }
+  ],
+  "top_centered_negative": [
+    {
+      "id": 0,
+      "piece": "<blk>",
+      "delta_centered": -0.8436565399169922
+    },
+    {
+      "id": 1248,
+      "piece": "Ờ",
+      "delta_centered": -0.6884753704071045
+    },
+    {
+      "id": 1145,
+      "piece": "À",
+      "delta_centered": -0.6805112361907959
+    },
+    {
+      "id": 1893,
+      "piece": "▁GẠCH",
+      "delta_centered": -0.621119499206543
+    },
+    {
+      "id": 993,
+      "piece": "Ơ",
+      "delta_centered": -0.5756683349609375
+    },
+    {
+      "id": 4,
+      "piece": "▁VÀ",
+      "delta_centered": -0.5420752763748169
+    },
+    {
+      "id": 1416,
+      "piece": "▁TRỪ",
+      "delta_centered": -0.5388267040252686
+    },
+    {
+      "id": 995,
+      "piece": "▁NÃ",
+      "delta_centered": -0.5379025936126709
+    },
+    {
+      "id": 953,
+      "piece": "▁NỢ",
+      "delta_centered": -0.5298492908477783
+    },
+    {
+      "id": 651,
+      "piece": "▁TRÒ",
+      "delta_centered": -0.5226707458496094
+    },
+    {
+      "id": 1791,
+      "piece": "▁ĐẠP",
+      "delta_centered": -0.5128076076507568
+    },
+    {
+      "id": 1461,
+      "piece": "▁MÂY",
+      "delta_centered": -0.5040946006774902
+    }
+  ],
+  "interpretation": "A uniform shift of all output biases is softmax-invariant. After removing it, the patch contains both a blank-vs-nonblank offset and broad token-specific residuals. This parameter summary does not establish which component causes transcript changes."
+}

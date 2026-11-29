@@ -1,0 +1,115 @@
+{
+  "id": "0034-preregistration-dnu-vispeech-final-test-0008",
+  "date": "2026-11-29",
+  "status": "completed_one_time_final_test",
+  "question": "How does the frozen Gipformer 1.5 68M baseline and frozen 0008 joiner-bias patch compare on the DNU-ViSpeech v1.1 final test split under its documented scorer?",
+  "candidate": {
+    "id": "0008-gradient-joiner-bias-lr002",
+    "patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+    "sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "frozen": true,
+    "no_post_test_tuning_or_selection": true
+  },
+  "dataset": {
+    "source": "TrangLe2108/DNU-ViSpeech",
+    "release": "DNU-ASR-v1.1",
+    "split": "test only",
+    "expected_size": "3,345 utterances, 4 speakers; dataset card marks test rows verified or reviewed",
+    "license": "CC BY-NC 4.0; non-commercial research only",
+    "data_handling": "download test metadata and test audio only; process locally; do not redistribute audio"
+  },
+  "selection": "All rows in test metadata.csv with valid audio and protocol status; no output-based selection. If dataset integrity checks fail, stop and report without substituting rows.",
+  "comparison": {
+    "baseline": "immutable original Gipformer 1.5 68M RNN-T checkpoint",
+    "candidate": "same original checkpoint with frozen 0008 joiner.output_linear.bias patch",
+    "inference": "PyTorch FP32, CUDA, greedy; same preprocessing, file order, and manifest",
+    "primary_normalization": "DNU-ASR-v1.1 official normalize_text_v11 applied to both reference and hypothesis",
+    "secondary_normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "metrics": [
+      "micro WER",
+      "CER",
+      "speaker-macro WER",
+      "per-speaker WER/CER",
+      "paired S/D/I changes"
+    ],
+    "uncertainty": "paired speaker-cluster bootstrap, 20,000 replicates, seed 20261129; only four speakers, so intervals are low-resolution and must be interpreted cautiously"
+  },
+  "stopping_rule": "This is the one final use of the DNU test split for this candidate. Do not tune, choose another patch, or make a post-hoc variant based on its outputs.",
+  "interpretation": "Small point-estimate improvements on the official DNU v1.1 final test. Speaker-cluster intervals include zero (WER upper bound exactly 0 after percentile bootstrap; CER upper bound +0.0047 pp), so the result does not establish a clear gain. Per-speaker CER improved on two speakers and worsened slightly on two; 119/147 changed hypotheses came from speaker026, which has the highest baseline error and participates in the dataset’s confounded speaker/recording-configuration shift. Retain only as a provisional Pareto candidate; no post-test tuning or alternative selection.",
+  "accessed": {
+    "test_metadata_csv_rows": 3345,
+    "test_audio_files": 3345,
+    "verified_audio_sha256": true,
+    "test_audio_seconds": 25518.145,
+    "speakers": [
+      "speaker023",
+      "speaker024",
+      "speaker025",
+      "speaker026"
+    ],
+    "test_rows_verification_level": "verified",
+    "test_rows_review_status_counts": {
+      "accepted": 3296,
+      "corrected": 49
+    },
+    "test_rows_qc_status_counts": {
+      "passed": 3334,
+      "reviewed": 11
+    }
+  },
+  "artifacts": {
+    "manifest": "datasets/manifests/dnu-vispeech-test-final-0008.jsonl",
+    "metadata": "datasets/manifests/dnu-vispeech-test-metadata.csv",
+    "normalizer": "datasets/manifests/dnu_text_normalize_v11.py",
+    "official_scorer": "datasets/manifests/dnu_score_asr_v11.py",
+    "baseline_inference": "reports/dnu-vispeech-test-baseline-0008.json",
+    "candidate_inference": "reports/dnu-vispeech-test-candidate-0008.json",
+    "baseline_official_predictions": "reports/dnu-vispeech-test-v11-baseline.csv",
+    "candidate_official_predictions": "reports/dnu-vispeech-test-v11-candidate.csv",
+    "official_comparison": "reports/dnu-vispeech-test-0008-official-v11-comparison.json",
+    "official_scorer_summary": "datasets/results/asr_v1.1/main_results.csv"
+  },
+  "integrity": {
+    "manifest_sha256": "ed02a8bfa8225c2f2d275b657a88ea935677f68b5182cfbd4f9db1e81e0a3efd",
+    "metadata_sha256": "624982d0a5f479a6cb3dd23efeb0e1f0baacbc6d8bb5b6d80d3c52e125ca798a",
+    "normalizer_sha256": "fdb9c8ad354a8456553d575b676899df5e1054e9eef18143f300b5389d9c36bd",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2"
+  },
+  "results": {
+    "baseline_official_dnu_v11": {
+      "WER": 0.025653607106011424,
+      "CER": 0.015890459698546102,
+      "speaker_macro_WER": 0.021279548346190766,
+      "D": 334,
+      "S": 1493,
+      "I": 212
+    },
+    "candidate_official_dnu_v11": {
+      "WER": 0.025364233411338415,
+      "CER": 0.015488750713750785,
+      "speaker_macro_WER": 0.021074677291216745,
+      "D": 276,
+      "S": 1515,
+      "I": 225
+    },
+    "candidate_minus_baseline": {
+      "WER": -0.0002893736946730091,
+      "CER": -0.0004017089847953171,
+      "speaker_cluster_bootstrap_WER_95pct_CI": [
+        -0.0005179200331468792,
+        0.0
+      ],
+      "speaker_cluster_bootstrap_CER_95pct_CI": [
+        -0.0008476994611652938,
+        4.702152242254745e-05
+      ],
+      "probability_candidate_lower_WER": 0.96505,
+      "probability_candidate_lower_CER": 0.875,
+      "changed_hypotheses": 147,
+      "total": 3345,
+      "paired_bootstrap_replicates": 20000,
+      "bootstrap_seed": 20261129
+    }
+  }
+}

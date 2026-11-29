@@ -1,0 +1,109 @@
+{
+  "id": "0035-preregistration-vietmed-test-0008",
+  "date": "2026-11-29",
+  "status": "completed_one_time_external_test",
+  "question": "Does the frozen FLEURS-fit joiner-bias patch retain a non-regressive effect on an independently sourced Vietnamese medical-speech test split?",
+  "candidate": {
+    "id": "0008-gradient-joiner-bias-lr002",
+    "patch": "patches/joiner-bias-gradient-fit59-lr02.pt",
+    "sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "frozen": true,
+    "no_post_test_tuning_or_selection": true
+  },
+  "dataset": {
+    "source": "leduckhai/VietMed, latest public HF dataset version as of 2026-11-29",
+    "split": "test only",
+    "expected_items_from_current_card": 3437,
+    "license": "MIT as declared on dataset card; dataset-level rights/provenance caveats remain",
+    "domain": "Vietnamese medical speech; do not make clinical-use claims",
+    "privacy": "Process audio locally. Do not retain raw speaker_name or source identifiers; use salted opaque speaker-cluster IDs in manifests and outputs. Do not redistribute audio or transcripts.",
+    "source_revision": "Hugging Face dataset commit f302146de79c5cbd6a7d14400fefa2c8cfda7738"
+  },
+  "selection": "Use every row from the current test split after validating required audio and text fields. No output-based selection. Stop if integrity fields or split boundaries are unclear.",
+  "comparison": {
+    "baseline": "immutable Gipformer 1.5 68M RNN-T checkpoint",
+    "candidate": "same checkpoint plus frozen 0008 output-bias patch",
+    "inference": "PyTorch FP32, CUDA, greedy, same preprocessing and row order",
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "metrics": [
+      "micro WER",
+      "CER",
+      "speaker-macro WER",
+      "per-speaker WER/CER",
+      "paired S/D/I changes"
+    ],
+    "uncertainty": "20,000 paired speaker-cluster bootstrap replicates, seed 20261129; report the number of independent speaker clusters"
+  },
+  "interpretation": "Patch 0008 slightly lowers CER but slightly raises WER by point estimate; both paired speaker-cluster CIs include zero. It removes 262 deletions while adding 67 substitutions and 221 insertions. This is an uncertain CER/WER tradeoff on an external medical-speech dataset, not a confirmed improvement and not a clinical suitability result. Do not tune on this test.",
+  "artifacts": {
+    "source_parquet": "downloaded and SHA-256 recorded; deleted after extracting Ogg audio and pseudonymized speaker clusters",
+    "manifest": "datasets/manifests/vietmed-test-0008.jsonl",
+    "baseline": "reports/vietmed-test-baseline-0008.json",
+    "candidate": "reports/vietmed-test-candidate-0008.json",
+    "paired_analysis": "reports/vietmed-test-0008-paired-analysis.json",
+    "analysis_script": "analyze_vietmed_pair.py"
+  },
+  "integrity": {
+    "source_parquet_sha256": "275b205059e1e4e0ef88eb7bae3cf14287de456752e74a57e0c10476725b4a22",
+    "manifest_sha256": "8b5dfc9770def2ae59fa8385dddaa1b11ec26a5fb1b0ee3e8e838170386b2130",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2"
+  },
+  "data_access": {
+    "rows": 3437,
+    "duration_seconds": 21680.0,
+    "speaker_clusters": 27,
+    "audio_storage": "Ogg/Opus extracted to local anonymous filenames; original speaker_name, utterance_id, and icd10_code not retained",
+    "test_shard_only": true,
+    "source_parquet_bytes": 68997494,
+    "source_parquet_sha256": "275b205059e1e4e0ef88eb7bae3cf14287de456752e74a57e0c10476725b4a22",
+    "source_parquet_removed_after_extraction": true,
+    "original_speaker_names_retained_locally": false,
+    "medical_metadata_retained_locally": false
+  },
+  "results": {
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "baseline": {
+      "WER": 0.1221835075493612,
+      "CER": 0.09786375722013387,
+      "S": 3248,
+      "D": 3056,
+      "I": 3164
+    },
+    "candidate": {
+      "WER": 0.12251903471415666,
+      "CER": 0.09728003422878274,
+      "S": 3315,
+      "D": 2794,
+      "I": 3385
+    },
+    "candidate_minus_baseline": {
+      "WER": 0.0003355271647954572,
+      "WER_95pct_CI": [
+        -0.0003791837041818038,
+        0.0011170151073525356
+      ],
+      "CER": -0.000583722991351121,
+      "CER_95pct_CI": [
+        -0.0012507131906692906,
+        0.00014249212132319582
+      ],
+      "probability_candidate_lower_WER": 0.17055,
+      "probability_candidate_lower_CER": 0.9416,
+      "changed_hypotheses": 566,
+      "total_hypotheses": 3437,
+      "paired_speaker_bootstrap_replicates": 20000,
+      "bootstrap_seed": 20261129,
+      "speaker_WER_better_worse_unchanged": [
+        7,
+        17,
+        3
+      ],
+      "speaker_CER_better_worse_unchanged": [
+        14,
+        10,
+        3
+      ]
+    }
+  }
+}

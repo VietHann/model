@@ -1,0 +1,67 @@
+{
+  "id": "0025-posthoc-pooled-0008-two-fresh-cohorts",
+  "date": "2026-11-29",
+  "purpose": "Post-hoc pooled estimate of frozen full-strength candidate 0008 across two speaker-disjoint FLEURS train cohorts, using the corrected case-insensitive metric audit.",
+  "source_cohorts": [
+    {
+      "baseline": "reports/fleurs-fresh30-baseline.json",
+      "candidate": "reports/fleurs-fresh30-candidate-0008.json",
+      "role_note": "Discovery cohort; later reused in exploratory dose selection, so not independent of all project analyses."
+    },
+    {
+      "baseline": "reports/fleurs-confirm0008-fresh-baseline.json",
+      "candidate": "reports/fleurs-confirm0008-fresh-candidate.json",
+      "role_note": "Fresh cohort that was preregistered for the full-strength candidate but originally assessed under a case-sensitive raw-WER guardrail."
+    }
+  ],
+  "data_integrity": {
+    "utterances": 120,
+    "speaker_clusters": 60,
+    "speaker_overlap_between_cohorts": 0,
+    "official_test_accessed": false,
+    "candidate_frozen": true,
+    "candidate_patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194"
+  },
+  "bootstrap": {
+    "unit": "speaker cluster",
+    "replicates": 20000,
+    "seed": 20261129,
+    "interval": "95% percentile",
+    "post_hoc": true
+  },
+  "results": {
+    "digit_preserving": {
+      "baseline_WER": 0.08179190751445087,
+      "candidate_WER": 0.08034682080924856,
+      "delta_WER": -0.0014450867052023114,
+      "delta_WER_CI95": [-0.0037115739952870417, 0.0005896313380085636],
+      "baseline_CER": 0.06187443130118289,
+      "candidate_CER": 0.060184583387495126,
+      "delta_CER": -0.0016898479136877656,
+      "delta_CER_CI95": [-0.00298530485047617, -0.0006378251862716697]
+    },
+    "lowercase_punctuation_retained": {
+      "delta_WER": -0.0011560693641618491,
+      "delta_WER_CI95": [-0.003380281690140846, 0.0008542262912991958],
+      "delta_CER": -0.0015968318855390934,
+      "delta_CER_CI95": [-0.0028538919035621946, -0.0005806451612903326]
+    },
+    "spoken_number_proxy": {
+      "delta_WER": -0.0014021312394840169,
+      "delta_WER_CI95": [-0.003598975280911668, 0.0005737234652897288],
+      "delta_CER": -0.001638930912758449,
+      "delta_CER_CI95": [-0.0029033656233937435, -0.0006213476888682407]
+    },
+    "raw_case_sensitive_WER_delta": 0.0014450867052023114,
+    "changed_hypotheses": 20
+  },
+  "interpretation": "Across these two cohorts, candidate 0008 gives a small but statistically distinguishable case-insensitive CER decrease, while WER decreases are uncertain. The raw case-sensitive WER delta is distorted by uppercase hypotheses against mixed-case references. This post-hoc pool includes a discovery cohort reused for dose selection, both are read speech from FLEURS train, and overlap with model pretraining is unknown. It strengthens evidence for a CER-focused effect but does not establish broad improvement or justify promotion.",
+  "artifacts": {
+    "pooled_baseline": "reports/fleurs-0008-pooled-baseline.json",
+    "pooled_candidate": "reports/fleurs-0008-pooled-candidate.json",
+    "digit_bootstrap": "reports/fleurs-0008-pooled-digit-bootstrap.json",
+    "lower_only_bootstrap": "reports/fleurs-0008-pooled-loweronly-bootstrap.json",
+    "spoken_proxy_bootstrap": "reports/fleurs-0008-pooled-spoken-bootstrap.json",
+    "metric_audit": "experiments/0024-case-normalization-metric-audit.json"
+  }
+}
