@@ -1,0 +1,66 @@
+{
+  "experiment_id": "0072-frozen-0064-openbible-vietnamese-test",
+  "status": "completed_once_on_complete_pinned_test_split",
+  "dataset": "OpenBibleTTS / Open Bible resources - Vietnamese",
+  "repository": "davidguzmanr/open-bible-resources",
+  "revision": "7fbf0a1fea60bea76dc93a9f82156fdda2ddcac7",
+  "license": "CC BY-SA 4.0; attribute Open Bible and OpenBibleTTS authors",
+  "scope": "Complete 1,523-verse test split; held-out verses, speakers overlap train",
+  "source_integrity": {
+    "test_rows": 1523,
+    "test_shards_sha256": {
+      "Vietnamese/test-00000-of-00002.parquet": "85a489b7e433a5fac9e8bafe8ffbfc163c40e4d2f8b61bd3454d2ff508a3904a",
+      "Vietnamese/test-00001-of-00002.parquet": "76a6f18e11d426036dd6ee11cfa9fada9b8ce30ff5d942ec7efde4eef0ab92af"
+    },
+    "source_metadata_sha256": "75b5294609b623ff424a4049ef64e7c5fbfa2dfcd441dc3a78cf677f379d1ff6",
+    "audio_inventory_sha256_test_order_filename_plus_audio_sha256": "755c23879b8665358e509bcc9d68768d308e7e4f108debb1bb3a24197f76f801",
+    "manifest_sha256": "b98ea2c764ea92b259e377c1526fd2875e268bb3f459bcd4a9a314fdd9c06ea9",
+    "audio_seconds": 12725.016
+  },
+  "speaker_metadata": {
+    "diarization_label_count": 2,
+    "cluster_sizes_sorted": [
+      64,
+      1459
+    ],
+    "speaker_disjoint_from_train": false
+  },
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "candidate_patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+  "candidate_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+  "parent_run_sha256": "01f83ff5fb68aed165f057d5f228dd5978bd889f9f95d0f6f2dc719193285b15",
+  "candidate_run_sha256": "e972238174e7a1dab8085d6cc98283dd200b45c8c20e12875bc39c1022ae4569",
+  "inference": "PyTorch FP32 greedy search on CUDA; unchanged preprocessing and decoding settings",
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "parent": {
+    "WER": 0.1045035240464345,
+    "CER": 0.05507682326226076,
+    "substitutions": 2895,
+    "deletions": 477,
+    "insertions": 661
+  },
+  "candidate_0064": {
+    "WER": 0.1052808872305141,
+    "CER": 0.05452239818337314,
+    "substitutions": 2883,
+    "deletions": 438,
+    "insertions": 742
+  },
+  "delta_candidate_minus_parent": {
+    "WER": 0.0007773631840796019,
+    "CER": -0.0005544250788876159
+  },
+  "changed_hypotheses": 320,
+  "limitations": [
+    "Verse-held-out only; both diarization-generated speaker labels also occur in train, with severe cluster imbalance.",
+    "Read scripture with narrow vocabulary; this does not establish conversational, dialect, or speaker-held-out generalization.",
+    "Automatic speaker labels may be wrong and model pretraining overlap is unknown.",
+    "This split was previously evaluated for candidate 0008; the comparison is new only for frozen candidate 0064.",
+    "Complete-split point estimates only; no speaker-cluster interval is meaningful with two train-overlapping labels.",
+    "Do not tune, select, threshold, or promote candidate 0064 based on this result; the parent remains default."
+  ],
+  "retention": "Aggregate metrics and hashes only; audio, transcripts, speaker IDs, filenames, and item-level outputs remain local.",
+  "analysis_script_sha256": "0a18a85e1a48c7453fe47ddb4840534afaec2b18c616151ea550798e229db9c4",
+  "inference_script_sha256": "327c39c7e315b7eff02ea22f1ed25f9d167581076b0647dde382f9dd2f2c40f8",
+  "inference_entrypoint_sha256": "6287bccce31232a1d7d72a347bfd60b945facf6acb4dd9cc3c1a34741a7ca5dc"
+}
