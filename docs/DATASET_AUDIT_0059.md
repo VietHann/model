@@ -17,7 +17,19 @@ VietPrism remains a promising research lead, but is not cleared for evaluation o
 
 This updates audit 0043: a small public preview is now visible, but it does not resolve the earlier rights, release-version, or split-provenance gaps.
 
+## Follow-up: September 2026 preprint and current preview
+
+The September 2026 arXiv preprint (v1, submitted 2026-09-24; listed as a preprint for ICASSP 2027) adds detail to the curation pipeline but does not resolve these gaps:
+
+- The paper says Gemini 2.5 Pro generates initial transcripts, segmentation, diarization, and metadata. It says timing disagreements greater than two seconds (about 2.4% of segments) were manually corrected, then Qwen3-Omni filters unusable or multi-speaker segments. It does not state that every transcript was independently checked against audio by a human or report an inter-annotator transcript review rate.
+- The paper says nine adult native Vietnamese annotators performed screening tasks, but does not connect that statement to full transcript verification.
+- The paper describes collection from public YouTube videos, yet provides no explicit dataset license or source-media permission statement and no working full-corpus download location/data availability section. It calls the corpus “open,” which is not itself a grant of rights to redistribute or evaluate the underlying recordings.
+- The current Hugging Face preview remains one `train` split of 94 rows over two video IDs and two speaker labels; it does not provide an independent held-out test protocol.
+
+**Updated decision:** VietPrism is still not cleared for training or evaluation. The new paper strengthens the corpus description but does not establish per-utterance human references, source-media rights, or an accessible speaker/source-held-out split. No audio was downloaded or played, and no access request or contact was made.
+
 ## Sources
 
 - [VietPrism paper (arXiv:2609.30005)](https://arxiv.org/abs/2609.30005)
+- [VietPrism paper HTML, curation and annotation pipeline](https://arxiv.org/html/2609.30005)
 - [VietPrism 94-row Hugging Face preview](https://huggingface.co/datasets/hdnminh/vietprism-test)
