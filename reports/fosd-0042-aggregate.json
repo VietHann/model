@@ -1,0 +1,46 @@
+{
+  "experiment_id": "0042-frozen-0008-fosd-full-release",
+  "dataset": "FPT Open Speech Dataset (FOSD), official Mendeley version 4",
+  "record_doi": "10.17632/k9sxg2twv4.4",
+  "license": "CC-BY-4.0 as declared by the official Mendeley record; cite FPT Corporation and DOI",
+  "scope": "Complete official release; all 25,921 audio/transcript pairs; no held-out split",
+  "source_integrity": {
+    "archive_sha256": "38daac2f6032c94841a75d40b99cd0071df6a3e2dcd2832f004cb73982f12706",
+    "manifest_sha256": "1211821f965bf9b17df84957a40236ef663faef754ee33bdc0dcf6f13cf957ec",
+    "utterances": 25921,
+    "audio_seconds": 108668.556
+  },
+  "inference": "PyTorch FP32 greedy search on CUDA; unchanged tokenizer and channel policy",
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "parent": {
+    "WER": 0.09492368293067853,
+    "CER": 0.0609290443303964,
+    "substitutions": 18228,
+    "deletions": 9063,
+    "insertions": 2181
+  },
+  "candidate_0008": {
+    "WER": 0.09456939394036994,
+    "CER": 0.05987269079294104,
+    "substitutions": 18576,
+    "deletions": 8362,
+    "insertions": 2424
+  },
+  "delta_candidate_minus_parent": {
+    "WER": -0.0003542889903085933,
+    "CER": -0.001056353537455361
+  },
+  "changed_hypotheses": 1966,
+  "limitations": [
+    "Full release is not a held-out test set; no speaker IDs are available.",
+    "Report complete-corpus point estimates only; no utterance bootstrap or speaker-cluster interval.",
+    "Mixed-source data quality and pretraining overlap are unknown.",
+    "One-time diagnostic only; do not tune, select, threshold, or promote candidate 0008 from this result."
+  ],
+  "retention": "Only aggregate metrics and integrity hashes are retained in this report; audio, transcript, and per-item outputs remain local.",
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194"
+  }
+}

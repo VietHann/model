@@ -61,3 +61,5 @@ Freeze candidate and code before held-out evaluation. Run the evaluator outside 
 
 
 - Dataset source audit 0041 screened Common Voice, a public leaderboard mirror, a commercial conversational source, Bud500, and VietSpeech. It downloaded no data. No new corpus is currently cleared for an independent speaker-clustered evaluation. DAI-ASR-I18N is a strong candidate contingent on authorized DUA access; the full agreement is not publicly readable without access. See `docs/DATASET_AUDIT_0041.md`.
+
+- Experiment 0042 completed the frozen 0008 comparison on all 25,921 items in the FOSD v4 release. Full-release CER and WER point estimates improved by 0.106 pp and 0.035 pp, respectively; this source has no speaker IDs or held-out test split, so it adds no speaker-independent test evidence and no confidence interval is claimed. Keep 0008 provisional and do not tune on this release. The next evidence should come from a direct, authorized source with speaker IDs and an untouched evaluation split.

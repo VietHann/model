@@ -1,0 +1,9 @@
+{
+  "experiment_id": "0042-frozen-0008-fosd-full-release",
+  "registered_utc_date": "2026-11-29",
+  "status": "completed_once_on_complete_official_release",
+  "preregistration": "experiments/0042-preregistration-fosd-full-release-0008.json",
+  "aggregate_report": "reports/fosd-0042-aggregate.json",
+  "preparation_script": "scripts/prepare_fosd_0042.py",
+  "analysis_script": "scripts/analyze_fosd_0042.py"
+}

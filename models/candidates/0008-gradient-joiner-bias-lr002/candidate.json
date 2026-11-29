@@ -209,5 +209,18 @@
     ],
     "changed_hypotheses": 143,
     "interpretation": "Full official FLEURS test used once; candidate reduced CER but slightly increased WER. Same-source read-speech tradeoff; split spent, no tuning or promotion; candidate remains provisional."
+  },
+  "external_fosd_full_release_0042": {
+    "experiment": "experiments/0042-frozen-0008-fosd-full-release-results.json",
+    "examples": 25921,
+    "parent_WER": 0.09492368293067853,
+    "candidate_WER": 0.09456939394036994,
+    "WER_delta_percentage_points": -0.03542889903085933,
+    "parent_CER": 0.0609290443303964,
+    "candidate_CER": 0.05987269079294104,
+    "CER_delta_percentage_points": -0.1056353537455361,
+    "changed_hypotheses": 1966,
+    "speaker_clusters": null,
+    "interpretation": "Full FOSD v4 release is not a held-out test and has no speaker IDs; descriptive point estimates only, no confidence interval. Candidate remains provisional; no tuning or promotion from this result."
   }
 }

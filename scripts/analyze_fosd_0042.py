@@ -36,6 +36,8 @@ def main():
         raise RuntimeError("expected exactly 25,921 parent and candidate outputs")
     if [x["filename"] for x in parent["items"]] != [x["filename"] for x in candidate["items"]]:
         raise RuntimeError("parent and candidate item order differs")
+    if [x["reference"] for x in parent["items"]] != [x["reference"] for x in candidate["items"]]:
+        raise RuntimeError("parent and candidate references differ")
     refs = [normalize(x["reference"]) for x in parent["items"]]
     ph = [normalize(x["hypothesis"]) for x in parent["items"]]
     ch = [normalize(x["hypothesis"]) for x in candidate["items"]]
@@ -50,7 +52,9 @@ def main():
             "archive_sha256": sha_file(a.archive),
             "manifest_sha256": sha_file(a.manifest),
             "utterances": len(refs),
+            "audio_seconds": parent["audio_seconds"],
         },
+        "inference": "PyTorch FP32 greedy search on CUDA; unchanged tokenizer and channel policy",
         "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
         "parent": {
             "WER": pw.wer, "CER": cer(refs, ph),
