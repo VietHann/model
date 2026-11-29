@@ -1,0 +1,156 @@
+{
+  "analysis_id": "0055-posthoc-pooled-fleurs-full-strength-0008-fresh-speaker-cohorts",
+  "status": "completed_posthoc_pooled_descriptive_analysis",
+  "plan": "experiments/0055-posthoc-pooled-fleurs-full-strength-0008-plan.json",
+  "source": "google/fleurs vi_vn train, pinned revision 70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "license": "CC-BY-4.0",
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "cohorts": {
+    "0017": {
+      "utterances": 60,
+      "speaker_clusters": 30,
+      "parent": {
+        "WER": 0.08333333333333333,
+        "CER": 0.06551807813637467,
+        "substitutions": 82,
+        "deletions": 13,
+        "insertions": 57
+      },
+      "candidate_0008": {
+        "WER": 0.08114035087719298,
+        "CER": 0.06297015287551565,
+        "substitutions": 81,
+        "deletions": 9,
+        "insertions": 58
+      },
+      "delta_candidate_minus_parent_pp": {
+        "WER": -0.21929824561403438,
+        "CER": -0.25479252608590214
+      }
+    },
+    "0027": {
+      "utterances": 60,
+      "speaker_clusters": 30,
+      "parent": {
+        "WER": 0.09443099273607748,
+        "CER": 0.06373745592622729,
+        "substitutions": 96,
+        "deletions": 12,
+        "insertions": 48
+      },
+      "candidate_0008": {
+        "WER": 0.09443099273607748,
+        "CER": 0.06075400054244643,
+        "substitutions": 99,
+        "deletions": 8,
+        "insertions": 49
+      },
+      "delta_candidate_minus_parent_pp": {
+        "WER": 0.0,
+        "CER": -0.29834553837808575
+      }
+    },
+    "0038": {
+      "utterances": 120,
+      "speaker_clusters": 60,
+      "parent": {
+        "WER": 0.05479876160990712,
+        "CER": 0.038196398424310635,
+        "substitutions": 93,
+        "deletions": 11,
+        "insertions": 73
+      },
+      "candidate_0008": {
+        "WER": 0.05417956656346749,
+        "CER": 0.03700056274620146,
+        "substitutions": 94,
+        "deletions": 8,
+        "insertions": 73
+      },
+      "delta_candidate_minus_parent_pp": {
+        "WER": -0.06191950464396259,
+        "CER": -0.11958356781091722
+      }
+    },
+    "0053": {
+      "utterances": 240,
+      "speaker_clusters": 120,
+      "parent": {
+        "WER": 0.08950529024878467,
+        "CER": 0.0627068059430351,
+        "substitutions": 337,
+        "deletions": 25,
+        "insertions": 264
+      },
+      "candidate_0008": {
+        "WER": 0.09022018873319988,
+        "CER": 0.06222020372412898,
+        "substitutions": 340,
+        "deletions": 21,
+        "insertions": 270
+      },
+      "delta_candidate_minus_parent_pp": {
+        "WER": 0.07148984844152079,
+        "CER": -0.04866022189061181
+      }
+    }
+  },
+  "pooled_sample": {
+    "utterances": 480,
+    "speaker_clusters": 240,
+    "utterances_per_speaker": 2
+  },
+  "parent": {
+    "WER": 0.08109489051094891,
+    "CER": 0.05746974842559926,
+    "substitutions": 608,
+    "deletions": 61,
+    "insertions": 442
+  },
+  "candidate_0008": {
+    "WER": 0.08102189781021898,
+    "CER": 0.05623330805499687,
+    "substitutions": 614,
+    "deletions": 46,
+    "insertions": 450
+  },
+  "delta_candidate_minus_parent": {
+    "WER": -7.299270072992636e-05,
+    "WER_percentage_points": -0.007299270072992636,
+    "WER_95pct_stratified_speaker_bootstrap_CI": [
+      -0.000980715563832079,
+      0.0008316951459246963
+    ],
+    "CER": -0.0012364403706023874,
+    "CER_percentage_points": -0.12364403706023874,
+    "CER_95pct_stratified_speaker_bootstrap_CI": [
+      -0.0020414170093829083,
+      -0.0004919915649446686
+    ],
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20261129
+  },
+  "changed_hypotheses": 64,
+  "speaker_direction_counts": {
+    "WER": {
+      "candidate_better": 13,
+      "equal": 214,
+      "candidate_worse": 13
+    },
+    "CER": {
+      "candidate_better": 33,
+      "equal": 197,
+      "candidate_worse": 10
+    }
+  },
+  "overlap_checks": {
+    "speaker_overlap": 0,
+    "filename_overlap": 0,
+    "normalized_reference_overlap_across_cohorts": 0,
+    "fit_reference_overlap": 0
+  },
+  "interpretation": "Post-hoc pooled estimate across already analyzed cohorts. It summarizes FLEURS read speech only, is not a fresh independent validation, and does not change candidate status or authorize tuning.",
+  "retention": "Aggregate statistics only; all source manifests and per-item outputs remain local.",
+  "analysis_script": "scripts/analyze_fleurs_fresh_pooled_0055.py",
+  "analysis_script_sha256": "196059318a2cf352fc5c981cf11f71e15811962b8aeef4c38d8d488782c0eefc"
+}
