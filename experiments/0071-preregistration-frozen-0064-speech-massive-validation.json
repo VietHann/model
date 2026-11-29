@@ -44,9 +44,16 @@
     "no_training_or_tuning_on_validation": true
   },
   "comparison": {
-    "arms": ["immutable parent checkpoint", "same parent plus frozen 0064 patch"],
+    "arms": [
+      "immutable parent checkpoint",
+      "same parent plus frozen 0064 patch"
+    ],
     "primary_metric": "Full validated-cohort CER delta, candidate minus parent.",
-    "secondary_metrics": ["WER", "word S/D/I counts", "changed hypotheses"],
+    "secondary_metrics": [
+      "WER",
+      "word S/D/I counts",
+      "changed hypotheses"
+    ],
     "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
     "decoder": "PyTorch FP32 CUDA greedy search; unchanged preprocessing and settings",
     "baseline_run_reuse": {
@@ -63,7 +70,8 @@
     "scripts/analyze_speech_massive_0071.py": "ade60d488cc5002a26fc31d9dd6ebbeb6f625f07d04b6d9b1f8735f205ce76c0"
   },
   "amendments": [
-    "experiments/0071-amendment-01-parent-run-list-format.json"
+    "experiments/0071-amendment-01-parent-run-list-format.json",
+    "experiments/0071-amendment-02-inference-log-directory-retry.json"
   ],
   "artifacts_to_publish": [
     "experiments/0071-preregistration-frozen-0064-speech-massive-validation.json",

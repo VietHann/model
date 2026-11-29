@@ -1,0 +1,63 @@
+{
+  "experiment_id": "0071-frozen-0064-speech-massive-validation",
+  "status": "completed_once_frozen_candidate_diagnostic",
+  "dataset": "FBK-MT/Speech-MASSIVE vi-VN validation",
+  "revision": "ff792febc16187a21e5bca38fb02a55daf91dc05",
+  "license": "CC BY-NC-SA 4.0",
+  "selection": "All rows marked is_validated=true in the previously frozen 0048 cohort",
+  "source_integrity": {
+    "validation_00000_sha256": "bcd5f497b49baf9dd5672e082c4e8d431dae410c19009615bbeeced616eeaf20",
+    "validation_00001_sha256": "0392e589f7de814ce71755743ac8413d3d7aea5a9f6b605f884c4d344702586b",
+    "manifest_sha256": "50a9ce7e86d469405f407b1610fff9bce1f370d1556a3b7647c416e90ef925e2"
+  },
+  "examples": 1978,
+  "speaker_clusters": 28,
+  "audio_seconds": 7266.397666666667,
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "candidate_patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+  "candidate_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+  "parent_run_sha256": "349df149a9ca3613f2cfe9913b09aa584e4f3eefbd8bcf0818b6b71439f90c06",
+  "candidate_run_sha256": "5f95104e244e53e0d5dc638fb1a58382e7a143382a3e5a62b69f96f1b0f98bb8",
+  "decoder": "PyTorch FP32 greedy, same frozen inference entrypoint",
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "parent": {
+    "WER": 0.19637219447792895,
+    "CER": 0.10064060904280012,
+    "S": 3034,
+    "D": 320,
+    "I": 67
+  },
+  "candidate_0064": {
+    "WER": 0.19642959646403765,
+    "CER": 0.0995397694868496,
+    "S": 3078,
+    "D": 261,
+    "I": 83
+  },
+  "delta_candidate_minus_parent": {
+    "WER": 5.740198610870717e-05,
+    "WER_95pct_speaker_cluster_CI": [
+      -0.0006691821833889111,
+      0.0008007469179751359
+    ],
+    "CER": -0.001100839555950514,
+    "CER_95pct_speaker_cluster_CI": [
+      -0.002408099507760126,
+      -4.4571497010701804e-05
+    ],
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20261129
+  },
+  "changed_hypotheses": 140,
+  "limitations": [
+    "This is a prompted spoken-language-understanding validation set, not spontaneous conversation or a final test.",
+    "Some source recordings may not perfectly align with their references.",
+    "Speaker overlap with the train_115 split and model pretraining is unknown.",
+    "This split was previously evaluated for candidate 0008; the comparison is new only for frozen candidate 0064.",
+    "Do not tune, select, or promote candidate 0064 based on this result; the parent remains the default."
+  ],
+  "retention": "Aggregate metrics and hashes only; audio, references, speaker IDs, manifests, and item outputs remain local.",
+  "analysis_script_sha256": "ade60d488cc5002a26fc31d9dd6ebbeb6f625f07d04b6d9b1f8735f205ce76c0",
+  "inference_script_sha256": "327c39c7e315b7eff02ea22f1ed25f9d167581076b0647dde382f9dd2f2c40f8",
+  "inference_entrypoint_sha256": "6287bccce31232a1d7d72a347bfd60b945facf6acb4dd9cc3c1a34741a7ca5dc"
+}

@@ -1,0 +1,8 @@
+{
+  "experiment_id": "0071-frozen-0064-speech-massive-validation",
+  "amendment_id": "0071-02",
+  "recorded_utc_date": "2026-11-29",
+  "issue": "The first candidate inference pass decoded all 1,978 rows but the wrapper could not save its log because the temporary reports directory did not exist. It therefore wrote no candidate run file and emitted no aggregate score.",
+  "recovery": "Created the missing temporary directory and reran the same frozen command, manifest, model, patch, and decoding settings. The second pass completed and produced the candidate run used in the registered paired analysis.",
+  "impact": "No data, model, normalization, metric, bootstrap, or decision rule changed. No score from the failed pass was available or used."
+}
