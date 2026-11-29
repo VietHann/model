@@ -15,16 +15,17 @@
 
 The point estimate for WER is lower on one of these five evaluations. CER is lower on three; only the FLEURS CER interval excludes zero. None of these evaluations establishes a general WER improvement. The positive FLEURS CER result is limited to the same read-speech corpus, and the other human-reference results have intervals that include zero. Do not pool these intervals: the datasets, split designs, scoring protocols, cluster counts, and domains differ.
 
-## Other evidence (not counted as independent human-reference tests)
+## Other evidence (not counted among the final human-reference evaluations)
 
 | Evidence | Result | Interpretation boundary |
 |---|---|---|
 | Fresh FLEURS train-speaker cohort, exp. 0038 | 120 items / 60 speakers; WER −0.062 pp (CI [−0.235, +0.064]); CER −0.120 pp (CI [−0.334, +0.029]). | New speakers, but same dataset/domain; both intervals include zero. |
+| Speech-MASSIVE Vietnamese validation, exp. 0048 | 1,978 provider-validated prompt recordings / 28 speaker clusters; WER +0.011 pp (CI [−0.065, +0.093]); CER −0.121 pp (CI [−0.253, −0.013]). | Public validation split, not a final test. Prompted SLU command reading, not spontaneous conversation; the paper notes some recordings may not fully match references. |
 | FOSD v4 full release, exp. 0042 | 25,921 pairs; WER −0.035 pp; CER −0.106 pp. | No held-out split or speaker IDs; descriptive full-release comparison only, no interval. |
 | OpenBibleTTS Vietnamese test, exp. 0044 | 1,523 verses; WER +0.106 pp; CER −0.031 pp. | Verse-held-out, but two diarization labels overlap train and are highly imbalanced; no interval. |
 | VietSuperSpeech validation, exp. 0037 | 240 clips / 60 source-video clusters; WER +0.020 pp (CI [−0.386, +0.383]); CER −1.129 pp (CI [−1.919, −0.479]). | Agreement with Zipformer pseudo-labels, not human-reference accuracy. |
 
-These results can motivate follow-up hypotheses, but they do not change the candidate decision.
+Speech-MASSIVE adds a second human-validated read-speech result with a CER interval below zero and no clear WER change. Its narrow prompt style and validation status limit the claim; it does not change the candidate decision.
 
 ## Decision
 

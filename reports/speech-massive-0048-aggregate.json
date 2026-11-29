@@ -1,0 +1,94 @@
+{
+  "experiment_id": "0048-frozen-0008-speech-massive-vi-validation",
+  "status": "completed_once_on_preregistered_validated_validation_rows",
+  "dataset": "FBK-MT/Speech-MASSIVE",
+  "revision": "ff792febc16187a21e5bca38fb02a55daf91dc05",
+  "license": "CC-BY-NC-SA-4.0",
+  "selection": "all rows where is_validated is true",
+  "source_files": [
+    {
+      "file": "validation-00000-of-00002.parquet",
+      "sha256": "bcd5f497b49baf9dd5672e082c4e8d431dae410c19009615bbeeced616eeaf20",
+      "bytes": 343773691,
+      "rows": 1017
+    },
+    {
+      "file": "validation-00001-of-00002.parquet",
+      "sha256": "0392e589f7de814ce71755743ac8413d3d7aea5a9f6b605f884c4d344702586b",
+      "bytes": 333895823,
+      "rows": 1016
+    }
+  ],
+  "manifest_sha256": "50a9ce7e86d469405f407b1610fff9bce1f370d1556a3b7647c416e90ef925e2",
+  "examples": 1978,
+  "speaker_clusters": 28,
+  "audio_seconds": 7266.397666666669,
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+  "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+  "inference_entrypoint_sha256": "9e8c92bfa6bcf024f01d143a3dc10221523949c5a62d54134b7375dd6dc9e457",
+  "icefall_revision": "380850824ac01049cedcc6cd667fdbc6fd372496",
+  "torch_version": "2.11.0+cu130",
+  "cuda_version": "13.0",
+  "gpu": "Tesla T4",
+  "decoder": "PyTorch FP32 greedy",
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "baseline": {
+    "WER": 0.19637219447792895,
+    "CER": 0.10064060904280012,
+    "S": 3034,
+    "D": 320,
+    "I": 67,
+    "word_reference_units": 17421,
+    "character_reference_units": 75397,
+    "character_substitutions": 3614,
+    "character_deletions": 3656,
+    "character_insertions": 318
+  },
+  "candidate_0008": {
+    "WER": 0.1964869984501464,
+    "CER": 0.0994336644694086,
+    "S": 3076,
+    "D": 263,
+    "I": 84,
+    "word_reference_units": 17421,
+    "character_reference_units": 75397,
+    "character_substitutions": 3674,
+    "character_deletions": 3430,
+    "character_insertions": 393
+  },
+  "delta_candidate_minus_parent": {
+    "WER": 0.0001148039722174421,
+    "WER_95pct_speaker_cluster_CI": [
+      -0.0006459578454325446,
+      0.0009345919236156703
+    ],
+    "CER": -0.0012069445733915163,
+    "CER_95pct_speaker_cluster_CI": [
+      -0.002525986989415887,
+      -0.000127200553170437
+    ],
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20261129,
+    "speakers_WER_better_worse_same": [
+      9,
+      9,
+      10
+    ],
+    "speakers_CER_better_worse_same": [
+      15,
+      10,
+      3
+    ]
+  },
+  "changed_hypotheses": 132,
+  "retention": "Per-item audio, references, speaker metadata, and hypotheses remain local; this report contains aggregate metrics only.",
+  "python_version": "3.13.16",
+  "packages": {
+    "k2": "1.24.4.dev20261124+cuda13.0.torch2.11.0",
+    "kaldifeat": "1.25.5.dev20260626+cpu.torch2.11.0",
+    "torchaudio": "2.11.0+cu130",
+    "jiwer": "4.0.0",
+    "numpy": "2.1.3"
+  }
+}
