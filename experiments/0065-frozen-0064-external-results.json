@@ -1,0 +1,257 @@
+{
+  "experiment_id": "0065-frozen-candidate-0064-cross-domain-confirmation",
+  "status": "completed_preregistered_one_time_evaluation",
+  "interpretation": "Mixed external results. 0064 shows small favorable CER on VietMed, a small WER improvement on DNU under the official normalizer (with only four clusters), and no statistically clear change on VIVOS or the fixed ViMD sample. ViMD point estimates are unfavorable, especially South-region WER. These tests do not establish general replacement superiority. Keep original parent default; candidate 0064 remains provisional and frozen. No tuning or further candidate selection on these splits.",
+  "candidate": {
+    "id": "0064-larger-data-joiner-output-bias",
+    "patch": "artifacts/candidates/0064-joiner-output-bias.pt",
+    "patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+    "candidate_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff"
+  },
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "protocol": "experiments/0065-preregistration-frozen-0064-external.json",
+  "inference": {
+    "precision": "PyTorch FP32",
+    "decoder": "greedy",
+    "device": "Tesla T4",
+    "bootstrap_replicates": 20000,
+    "seed": 20261129,
+    "bootstrap_unit": "speaker cluster (ViMD stratified within macro-region)",
+    "published_per_item_data": false
+  },
+  "datasets": {
+    "VIVOS": {
+      "n": 760,
+      "speaker_clusters": 19,
+      "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+      "parent": {
+        "examples": 760,
+        "WER": 0.042735042735042736,
+        "CER": 0.02114674559824235,
+        "substitutions": 272,
+        "deletions": 33,
+        "insertions": 25,
+        "audio_seconds": 2685.5445624999998,
+        "RTF": 0.03311740271808873
+      },
+      "candidate0064": {
+        "examples": 760,
+        "WER": 0.04312354312354312,
+        "CER": 0.021390863873546734,
+        "substitutions": 274,
+        "deletions": 31,
+        "insertions": 28,
+        "audio_seconds": 2685.5445624999998,
+        "RTF": 0.033086169470313384
+      },
+      "delta_candidate_minus_parent": {
+        "WER": 0.0003885003885003846,
+        "WER_95pct_CI": [
+          -0.000512163892445579,
+          0.0014400026332339
+        ],
+        "CER": 0.00024411827530438496,
+        "CER_95pct_CI": [
+          -0.00015306704445027859,
+          0.0006824047368044034
+        ],
+        "probability_candidate_lower_WER": 0.18045
+      },
+      "changed_hypotheses": 24,
+      "status": "both intervals include zero"
+    },
+    "VietMed": {
+      "n": 3437,
+      "speaker_clusters": 27,
+      "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+      "parent": {
+        "WER": 0.1221835075493612,
+        "CER": 0.09786375722013387,
+        "S": 3248,
+        "D": 3056,
+        "I": 3164
+      },
+      "candidate0064": {
+        "WER": 0.12244160536843464,
+        "CER": 0.09716084471745974,
+        "S": 3321,
+        "D": 2787,
+        "I": 3380
+      },
+      "delta_candidate_minus_parent": {
+        "WER": 0.0002580978190734329,
+        "WER_95pct_CI": [
+          -0.00035507368648820707,
+          0.0008794789088086569
+        ],
+        "CER": -0.0007029125026741245,
+        "CER_95pct_CI": [
+          -0.0012537628036642632,
+          -1.892125118968176e-05
+        ],
+        "probability_candidate_lower_WER": 0.19015,
+        "probability_candidate_lower_CER": 0.97785
+      },
+      "changed_hypotheses": 558,
+      "status": "CER CI below zero; WER CI includes zero"
+    },
+    "DNU-ViSpeech": {
+      "n": 3345,
+      "speaker_clusters": 4,
+      "normalization": "official DNU-ASR-v1.1 normalize_text_v11 on reference and hypothesis; jiwer word/character alignment",
+      "parent": {
+        "WER": 0.025653607106011424,
+        "CER": 0.015890459698546102,
+        "substitutions": 1493,
+        "deletions": 334,
+        "insertions": 212
+      },
+      "candidate0064": {
+        "WER": 0.025364233411338415,
+        "CER": 0.015531790962121712,
+        "substitutions": 1516,
+        "deletions": 275,
+        "insertions": 225
+      },
+      "delta_candidate_minus_parent": {
+        "WER": -0.0002893736946730091,
+        "WER_95pct_CI": [
+          -0.000577642485146336,
+          -1.830630102881564e-05
+        ],
+        "CER": -0.0003586687364243897,
+        "CER_95pct_CI": [
+          -0.0008309133332214252,
+          9.404304484509664e-05
+        ],
+        "probability_candidate_lower_WER": 0.99605,
+        "probability_candidate_lower_CER": 0.7193,
+        "speaker_cluster_WER_direction": {
+          "better": 3,
+          "worse": 0,
+          "tied": 1
+        },
+        "speaker_cluster_CER_direction": {
+          "better": 2,
+          "worse": 2,
+          "tied": 0
+        },
+        "changed_hypotheses": 137,
+        "changed_hypotheses_in_most_affected_cluster": 111
+      },
+      "status": "WER CI below zero; CER CI includes zero; low-resolution uncertainty with four clusters"
+    },
+    "ViMD": {
+      "n": 120,
+      "speaker_clusters": 60,
+      "region_sample": {
+        "North": 40,
+        "Central": 40,
+        "South": 40
+      },
+      "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+      "parent": {
+        "WER_by_region": {
+          "North": 0.05665399239543726,
+          "Central": 0.061971830985915494,
+          "South": 0.06096595407759303
+        },
+        "CER_by_region": {
+          "North": 0.0449418399718012,
+          "Central": 0.04714548802946593,
+          "South": 0.04452118723165951
+        }
+      },
+      "candidate0064": {
+        "WER_by_region": {
+          "North": 0.05779467680608365,
+          "Central": 0.06237424547283702,
+          "South": 0.06452889944576405
+        },
+        "CER_by_region": {
+          "North": 0.0449418399718012,
+          "Central": 0.04696132596685083,
+          "South": 0.04722792607802875
+        }
+      },
+      "delta_candidate_minus_parent_equal_region_macro": {
+        "delta_candidate_minus_parent_WER": 0.0017020147552463116,
+        "delta_candidate_minus_parent_WER_percentage_points": 0.17020147552463116,
+        "WER_95pct_stratified_speaker_bootstrap_CI_percentage_points": [
+          -0.018347415048685072,
+          0.3566389333604891
+        ],
+        "delta_candidate_minus_parent_CER": 0.0008408589279180456,
+        "delta_candidate_minus_parent_CER_percentage_points": 0.08408589279180456,
+        "CER_95pct_stratified_speaker_bootstrap_CI_percentage_points": [
+          -0.10480051670472162,
+          0.26872694525870877
+        ],
+        "replicates": 20000,
+        "seed": 20261129,
+        "bootstrap": "resample 20 speakers with replacement within each region; compute regional pooled rates, then equally average regional changes"
+      },
+      "regional_deltas_percentage_points": {
+        "North": {
+          "WER": 0.11406844106463879,
+          "WER_95pct_stratified_speaker_bootstrap_CI": [
+            -0.26333423604608797,
+            0.4836793122333382
+          ],
+          "CER": 0.0,
+          "CER_95pct_stratified_speaker_bootstrap_CI": [
+            -0.3732355641457764,
+            0.3602626489975232
+          ]
+        },
+        "Central": {
+          "WER": 0.040241448692152765,
+          "WER_95pct_stratified_speaker_bootstrap_CI": [
+            -0.2186270222999554,
+            0.3022476981581348
+          ],
+          "CER": -0.01841620626151022,
+          "CER_95pct_stratified_speaker_bootstrap_CI": [
+            -0.29836601060774887,
+            0.24234235445529032
+          ]
+        },
+        "South": {
+          "WER": 0.35629453681710194,
+          "WER_95pct_stratified_speaker_bootstrap_CI": [
+            0.040883074407195574,
+            0.6990498464008398
+          ],
+          "CER": 0.2706738846369239,
+          "CER_95pct_stratified_speaker_bootstrap_CI": [
+            -0.0400802607319059,
+            0.6053547285189886
+          ]
+        }
+      },
+      "changed_hypotheses": 36,
+      "status": "both macro CIs include zero; South WER point delta unfavorable with region-stratified interval above zero"
+    }
+  },
+  "cross_dataset_pooling": "none",
+  "limitations": [
+    "All four cohorts were previously used in frozen evaluations of candidate 0008; they were new only for candidate 0064, and are not untouched research benchmarks.",
+    "The source splits have different licenses and domain limitations; see the preregistration and docs/DATASETS.md.",
+    "VIVOS model pretraining overlap is unknown.",
+    "VietMed is medical-domain ASR only, not a clinical safety evaluation; data provenance is a documented caveat.",
+    "DNU has four speaker clusters and its unseen-speaker/recording shift factors are confounded.",
+    "ViMD result uses a small 120-item balanced regional sample of broadcast speech, not natural population prevalence or spontaneous speech.",
+    "Vietnamese whitespace-token WER approximates syllable error rate.",
+    "No full corpus result or cross-domain aggregate was pooled."
+  ],
+  "local_inference_output_sha256": {
+    "dnu-candidate0064.json": "26d8dcf9b029bf1fca8ffabd3562c2b515e7363ba11330bd8b58974949d9e28f",
+    "dnu-parent.json": "200e3515919f3535403a49b44f37a21a84b8b7059020bc879ba5be09cf411d34",
+    "vietmed-candidate0064.json": "51f3d9c3cf6a9e48aee845061e19706f9f2a1b59e1ddb27d795ebd1cad00c224",
+    "vietmed-parent.json": "2ba5ef49fdc08394e0fcadb8a3295fa2f65da14a8ef6c78fc13f0de486a3dbb5",
+    "vimd-candidate0064.json": "bb302c4e5dd0a7abd3f1bf54cba7f7e0426a61b6c27239f98fa1323158a920a3",
+    "vimd-parent.json": "aa63a29a5a3dfc850ad1f0c8cf284a20901d287f4631587b5dc5944de844bb11",
+    "vivos-candidate0064.json": "6604f659fe78798f92d6f591deb18252a8209c56aea3dc34ce22104d5668693e",
+    "vivos-parent.json": "d795dd24202b00b7e2898e37281630833333d614faf03e53f7958b55875cc435"
+  }
+}

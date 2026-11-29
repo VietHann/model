@@ -191,3 +191,18 @@ Experiment 0064 fit one 2,000-parameter output-bias patch on 600 utterances from
 On the held-out cohort, parent WER/CER were 9.185%/6.812%; candidate 0064 scored 9.251%/6.725%. Versus parent, the patch changed 69 hypotheses. Speaker-cluster bootstrap deltas were +0.066 pp WER (95% CI [−0.014, +0.153]) and −0.088 pp CER (CI [−0.175, −0.010]). The preregistered retention gate passed: the CER interval is below zero and the WER upper bound is below the +0.20 pp guardrail. Retain compact patch 0064 as a provisional same-source CER-focused Pareto candidate; keep the original parent as the default and do not claim general improvement. Candidate 0064 and 0008 are statistically indistinguishable on this shared cohort (0064-minus-0008 WER −0.007 pp, CI [−0.077, +0.059]; CER +0.020 pp, CI [−0.021, +0.062]). This is same-source read-speech evidence; possible model pretraining overlap with FLEURS is unknown. Vietnamese whitespace-token WER approximates syllable error rate.
 
 The compact 9.3 KB patch is `artifacts/candidates/0064-joiner-output-bias.pt`. Aggregate-only metrics, bootstrap intervals, hashes, and disposition are in `experiments/0064-more-data-joiner-bias-results.json` and `reports/fleurs-0064-aggregate.json`; cohort audio, references, manifests, hypotheses, and per-item outputs are not published. The frozen plan and amendment are in `experiments/0064-preregistration-more-data-joiner-bias.json` and `experiments/0064-amendment-01-within-speaker-reference-repeats.json`.
+
+## One-time external evaluation of frozen candidate 0064 (0065)
+
+After the patch passed its FLEURS retention gate, experiment 0065 compared the frozen patch with the immutable parent on four already-local external cohorts. The cohorts had previously been evaluated for candidate 0008, but had not been used for candidate 0064. All comparisons used identical ordered rows and PyTorch FP32 greedy decoding; 20,000 cluster bootstrap draws used seed 20261129. Scores are reported separately and are not pooled.
+
+| Cohort | Items / clusters | WER delta, pp (95% CI) | CER delta, pp (95% CI) |
+|---|---:|---:|---:|
+| VIVOS official test | 760 / 19 | +0.039 [−0.051, +0.144] | +0.024 [−0.015, +0.068] |
+| VietMed current test | 3,437 / 27 | +0.026 [−0.036, +0.088] | −0.070 [−0.125, −0.002] |
+| DNU-ViSpeech v1.1 test, official normalizer | 3,345 / 4 | −0.029 [−0.058, −0.002] | −0.036 [−0.083, +0.009] |
+| ViMD fixed balanced sample | 120 / 60 | +0.170 [−0.018, +0.357] | +0.084 [−0.105, +0.269] |
+
+VIVOS intervals include zero. VietMed shows a small CER reduction but uncertain WER. DNU shows a small WER reduction under the corpus normalizer, but its four-speaker interval is low-resolution and 111 of 137 changed hypotheses came from one speaker cluster. The ViMD macro intervals include zero; its South-region WER delta was +0.356 pp (region-stratified CI [+0.041, +0.699]) on just 40 balanced sample utterances, so treat it as a narrow warning signal, not a population estimate.
+
+These external outcomes are mixed and do not establish general replacement superiority. Keep the parent as default and candidate 0064 provisional. No test result was used for tuning, candidate selection, or further evaluation planning. The aggregate-only result is in `experiments/0065-frozen-0064-external-results.json` and `reports/0065-external-aggregate.json`; row-level outputs remain local. The frozen protocol records source terms, exact manifest hashes, methods, and limitations in `experiments/0065-preregistration-frozen-0064-external.json`.

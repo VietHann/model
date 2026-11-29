@@ -8,6 +8,8 @@ Candidate `0008-gradient-joiner-bias-lr002` edits only `joiner.output_linear.bia
 
 Experiment 0064 adds compact patch `artifacts/candidates/0064-joiner-output-bias.pt` as a second **provisional same-source CER-focused Pareto candidate**. On 480 new FLEURS train utterances from 240 speakers it lowered CER by 0.088 pp (95% speaker-cluster CI [−0.175, −0.010]) and raised WER by 0.066 pp (CI [−0.014, +0.153]); the preregistered retention gate passed. The original parent remains the default. This result does not establish broad generalization. See [`experiments/0064-more-data-joiner-bias-results.json`](experiments/0064-more-data-joiner-bias-results.json) and [`reports/fleurs-0064-aggregate.json`](reports/fleurs-0064-aggregate.json).
 
+A one-time frozen external evaluation (0065) then compared 0064 with the parent on VIVOS, VietMed, DNU-ViSpeech, and a fixed ViMD sample. Results were mixed: no clear change on VIVOS; small CER reduction on VietMed; small WER reduction on four-speaker DNU; and unfavorable point estimates on the small ViMD sample. These do not establish general superiority, so the parent remains default. See [`experiments/0065-frozen-0064-external-results.json`](experiments/0065-frozen-0064-external-results.json) and the [reproduction notes](scripts/0065-external-eval-notes.md).
+
 ## Contents
 
 - `models/candidates/0008-gradient-joiner-bias-lr002/`: full PyTorch checkpoint, tokenizer, config, and candidate metadata.
