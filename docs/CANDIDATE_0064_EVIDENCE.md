@@ -63,3 +63,4 @@ These corpora differ in domain, split quality, annotation, normalization, cluste
 - Speech-MASSIVE: experiment 0071 preregistration, amendments, and `reports/speech-massive-0071-aggregate.json`.
 - OpenBibleTTS: experiment 0072 preregistration and `reports/openbible-0072-aggregate.json`.
 - Patch geometry: read-only experiment 0073 in `reports/0073-bias-geometry.json`, reproducible with `scripts/analyze_bias_geometry_0064.py`; no audio, references, or evaluation outputs were used.
+- Materialization integrity: experiment 0074 in `reports/0074-materialization-verification.json`, reproducible with `scripts/verify_materialized_candidate.py` when the parent checkpoint and released patch are available.

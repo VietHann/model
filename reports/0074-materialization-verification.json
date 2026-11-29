@@ -1,0 +1,18 @@
+{
+  "experiment": "0074",
+  "verification": "re-materialized checkpoint integrity; no inference or evaluation data used",
+  "parent_checkpoint": "model.pt",
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "patch": "0064-joiner-output-bias.pt",
+  "patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+  "materialized_checkpoint": "model.pt",
+  "materialized_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+  "expected_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+  "state_tensor_count": 745,
+  "unchanged_tensor_count": 744,
+  "changed_tensors": [
+    "joiner.output_linear.bias"
+  ],
+  "bias_exactly_equals_parent_plus_patch": true,
+  "expected_checkpoint_hash_matches": true
+}

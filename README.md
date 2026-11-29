@@ -46,6 +46,17 @@ python scripts/materialize_bias_candidate.py \
 
 The parent remains the default; see [`docs/CANDIDATE_0064_EVIDENCE.md`](docs/CANDIDATE_0064_EVIDENCE.md) before using candidate 0064.
 
+To verify a materialized 0064 checkpoint against the parent and patch, run:
+
+```bash
+python scripts/verify_materialized_candidate.py \
+  --parent gipformer1.5-68M-rnnt/model.pt \
+  --patch artifacts/candidates/0064-joiner-output-bias.pt \
+  --candidate /tmp/0064-larger-data-joiner-output-bias/model.pt
+```
+
+The verifier checks the recorded checkpoint hash and confirms that only `joiner.output_linear.bias` changed. See [`reports/0074-materialization-verification.json`](reports/0074-materialization-verification.json).
+
 ## Data and usage notes
 
 No third-party audio, transcripts, or per-item outputs are included. FLEURS, VIVOS, DNU-ViSpeech, VietMed, VietSuperSpeech, and Speech-MASSIVE retain their own terms and limitations; read [`docs/DATASETS.md`](docs/DATASETS.md). VietSuperSpeech comparison is against model-generated pseudo-labels, with non-commercial and provenance caveats. Speech-MASSIVE experiment 0048 is preregistered on its public validation split under CC-BY-NC-SA-4.0; its separate test split will not be accessed. Dataset access and use must follow each source's terms.
@@ -61,3 +72,5 @@ A later one-time Speech-MASSIVE validation comparison (0071) checked frozen 0064
 Experiment 0072 also checked frozen 0064 on the complete 1,523-verse OpenBibleTTS Vietnamese test split (previously evaluated for 0008). CER decreased by 0.055 pp and WER increased by 0.078 pp. The split has only two automatic speaker labels, both present in train; these are verse-level diagnostic point estimates, not speaker-independent evidence. The parent remains default and 0064 provisional. See [`experiments/0072-frozen-0064-openbible-vietnamese-results.json`](experiments/0072-frozen-0064-openbible-vietnamese-results.json).
 
 Read-only analysis 0073 found that the centered 0008 and 0064 bias patches have cosine similarity 0.756; 0064's centered norm is 70.3% of 0008's. This describes parameter geometry only and adds no accuracy or generalization evidence. See [`reports/0073-bias-geometry.json`](reports/0073-bias-geometry.json) and [`scripts/analyze_bias_geometry_0064.py`](scripts/analyze_bias_geometry_0064.py).
+
+Experiment 0074 independently re-materialized candidate 0064 from the parent and patch: the checkpoint SHA-256 matched the registered hash and only the intended bias tensor changed. This verifies the released artifact, not its accuracy. See [`reports/0074-materialization-verification.json`](reports/0074-materialization-verification.json).
