@@ -1,0 +1,25 @@
+{
+  "experiment_id": "0078-frozen-0064-vivos-previously-unseen-train-speakers",
+  "amendment": "01-source-file-sha256-correction",
+  "recorded_utc_date": "2026-11-29",
+  "status": "recorded before any selected-row metadata or audio inspection",
+  "reason": "The initial Hugging Face API/HEAD lookup returned ETag values that were mistakenly recorded as SHA-256. The first preparation attempt downloaded only the first pinned train shard, checked its byte count, computed its actual SHA-256, and stopped on mismatch before opening the Parquet file. A separate checksum-only stream then computed the actual SHA-256 for both pinned train shards without parsing their contents.",
+  "source_revision_unchanged": "851c7ed399625a22da0ddf4037c76fed830c30fe",
+  "corrected_files": [
+    {
+      "path": "data/train-00001-of-00003.parquet",
+      "bytes": 616772234,
+      "sha256": "f38a20005797e566b2a21730be4e0de8be7cce0417d9830bb04a8a00ccc3a891",
+      "previous_preregistration_value": "4d0c1817e18134d9504d0f62d731c52d3bf4ed509a97908ecb2b62729a4f2caf",
+      "previous_value_was": "Hugging Face Xet ETag, not a SHA-256 digest"
+    },
+    {
+      "path": "data/train-00002-of-00003.parquet",
+      "bytes": 656491530,
+      "sha256": "77c7dd6dabaaf7e07700feafe6c14971ab925dd6026968d71af7b291d85c05ac",
+      "previous_preregistration_value": "d66668d62bf623bbde983ddb7542f894b0ef8e17e5f8118c0d8560a692ca9399",
+      "previous_value_was": "Hugging Face Xet ETag, not a SHA-256 digest"
+    }
+  ],
+  "design_impact": "No source revision, fixed speaker IDs, sample-selection rule, model artifact, decoding setting, metric, bootstrap plan, or interpretation boundary changed. The preparation script is updated to verify the corrected whole-file SHA-256 values. The original preregistration is retained as written, with this amendment taking precedence for source integrity hashes."
+}

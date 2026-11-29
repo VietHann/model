@@ -21,11 +21,11 @@ SPEAKERS = [
 SHARDS = {
     "train-00001-of-00003.parquet": {
         "bytes": 616772234,
-        "sha256": "4d0c1817e18134d9504d0f62d731c52d3bf4ed509a97908ecb2b62729a4f2caf",
+        "sha256": "f38a20005797e566b2a21730be4e0de8be7cce0417d9830bb04a8a00ccc3a891",
     },
     "train-00002-of-00003.parquet": {
         "bytes": 656491530,
-        "sha256": "d66668d62bf623bbde983ddb7542f894b0ef8e17e5f8118c0d8560a692ca9399",
+        "sha256": "77c7dd6dabaaf7e07700feafe6c14971ab925dd6026968d71af7b291d85c05ac",
     },
 }
 
