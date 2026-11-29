@@ -1,0 +1,27 @@
+# Dataset source audit (0041)
+
+Audit date: 2026-11-29. This is a source and access review only; no dataset files were downloaded and no new split was evaluated. The public leaderboard viewer showed previews from the FLEURS test split already evaluated in 0040; those rows were not used for analysis. This audit does not change candidate 0008.
+
+## Findings
+
+| Candidate source | What the source currently says | Decision |
+|---|---|---|
+| Mozilla Common Voice Vietnamese | Mozilla Data Collective lists Common Voice Scripted Speech 27.0 Vietnamese as CC0-1.0, about 462 MB. Mozilla's terms say datasets are available exclusively through Mozilla Data Collective and ask users not to post, distribute, or mirror a Common Voice dataset elsewhere. The current terms also specify account/participation conditions. | Potential future read-speech source, but use only through the official Data Collective under its current access terms. Do not use third-party Hugging Face mirrors. No data accessed in this audit. |
+| `zohuyhieuzo03/open-asr-leaderboard-vietnamese` | The card's `fleurs_vi` config is the same 857-row FLEURS vi_vn test split used in experiment 0040. Its `mcv_vi` config is Common Voice 22.0 from a third-party mirror. | `fleurs_vi` is a duplicate of a spent test; `mcv_vi` is a rehosted Common Voice version. Do not treat either as a fresh source. |
+| `SpeechDataAI/vietnamese-conversational-speech` | Dataset card describes 2,000 hours of spontaneous, two-person Vietnamese conversation, 200 speakers, human-verified transcripts, commercial terms, and a listed price of $65/hour. The audio is not hosted on Hugging Face; samples are available by request. | Strong domain fit on paper, but paid access and license details need to be reviewed before use. No purchase or contact initiated. |
+| `linhtran92/viet_bud500` | Card describes approximately 500 hours with podcast/travel/book/food domains and regional accents, plus 7,500 test rows (~5.46 hours). Files require agreeing to share Hugging Face account information. The dataset metadata tags CC-BY-NC-SA-4.0, while the card's license text reproduces Apache-2.0 language and separately warns that copyrighted material may be included inadvertently. | Do not download or evaluate until dataset-level rights, test provenance, and consent/terms are clarified by the maintainers. The current public card is internally inconsistent. |
+| `fsicoli/common_voice_22_0` | Third-party Common Voice 22.0 mirror tagged CC0-1.0. Mozilla's current terms say access should take place only through Mozilla Data Collective and ask users not to mirror or distribute Common Voice data elsewhere. | Do not use the mirror, even though its card says CC0. A license label does not override the source's access and stewardship terms. |
+
+## Next valid evidence path
+
+Current public sources reviewed here do not provide a clearly accessible, fresh, human-labeled, speaker-clustered Vietnamese conversational test set ready for this run. Future evaluation should use a dataset obtained directly under its applicable terms, with documented transcript quality, split provenance, and speaker IDs when available. A user-provided corpus can be evaluated locally if the user confirms they have rights to use it for this research. Do not reuse any already-spent test set for tuning.
+
+## Sources
+
+- [Mozilla Common Voice Vietnamese dataset page](https://commonvoice.mozilla.org/vi/datasets)
+- [Mozilla Common Voice legal terms](https://commonvoice.mozilla.org/terms/en.html)
+- [Mozilla Common Voice dataset documentation](https://common-voice.github.io/common-voice-docs/en/datasets/)
+- [Vietnamese Open ASR leaderboard dataset card](https://huggingface.co/datasets/zohuyhieuzo03/open-asr-leaderboard-vietnamese)
+- [SpeechDataAI Vietnamese conversational dataset card](https://huggingface.co/datasets/SpeechDataAI/vietnamese-conversational-speech)
+- [Bud500 dataset card](https://huggingface.co/datasets/linhtran92/viet_bud500)
+- [Common Voice 22.0 mirror card](https://huggingface.co/datasets/fsicoli/common_voice_22_0)
