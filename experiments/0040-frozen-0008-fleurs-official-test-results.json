@@ -3,5 +3,7 @@
   "registered_utc_date": "2026-11-29",
   "status": "completed_once_on_complete_official_test_split",
   "preregistration": "experiments/0040-preregistration-fleurs-official-test-0008.json",
-  "aggregate_report": "reports/fleurs-test-0040-aggregate.json"
+  "aggregate_report": "reports/fleurs-test-0040-aggregate.json",
+  "preparation_script": "scripts/prepare_fleurs_test_0040.py",
+  "analysis_script": "scripts/analyze_fleurs_test_0040.py"
 }
