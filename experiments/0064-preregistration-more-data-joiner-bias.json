@@ -1,0 +1,45 @@
+{
+  "experiment_id": "0064-more-data-fitted-joiner-bias-fleurs-speaker-disjoint",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_new_audio_materialization_candidate_training_and_inference",
+  "question": "Does one frozen larger-data fit of the 2,000-parameter joiner output bias produce a more reliable same-source CER improvement than parent and candidate 0008 on entirely new FLEURS speakers?",
+  "hypothesis": "Fitting the bias on 600 utterances from 300 speakers with a lower fixed learning rate may reduce overfitting to the 59-example fit used for 0008. This hypothesis is exploratory. Any positive result remains same-source FLEURS read-speech evidence and cannot establish broad generalization.",
+  "source": {
+    "dataset": "google/fleurs vi_vn train",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "license": "CC-BY-4.0",
+    "metadata_path": "data/vi_vn/train.tsv",
+    "metadata_sha256": "c714df11001942e0d1b3a00c0928828b30beb2e6331786032f7bf75d8ff88563",
+    "audio_archive_path": "data/vi_vn/audio/train.tar.gz",
+    "audio_archive_bytes": 1607278457,
+    "audio_archive_sha256": "016a568afc1909cfaf9efb1a2fc2f1d3311e646d9b52d05dc2e84ac0c17c34ce"
+  },
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "existing_candidate_0008_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+    "existing_candidate_0008_patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "new_candidate_trainable_tensor": "joiner.output_linear.bias only; all other parameters frozen",
+    "new_candidate_trainable_parameters": 2000,
+    "decoding": "PyTorch FP32 greedy search; no decoding changes"
+  },
+  "selection_script": "scripts/prepare_fleurs_0064.py",
+  "sample_selection": {
+    "target_fit": "600 utterances from 300 speakers, exactly 2 utterances per speaker",
+    "target_evaluation": "480 utterances from 240 speakers, exactly 2 utterances per speaker",
+    "exclusions": "Before audio materialization, exclude every speaker ID, filename, and normalized reference in all existing FLEURS vi_vn train manifests supplied to the selector, including the 0060 manifest and every earlier model-fit, discovery, confirmation, trace, and validation manifest. Selection is metadata-only. Enforce no duplicate normalized reference or filename across the new fit and evaluation sets.",
+    "speaker_order": "Sort eligible speaker IDs by SHA256 of UTF-8 string 0064|20261129|speaker_id; take the first 300 eligible speakers for fit and the next 240 for evaluation.",
+    "utterance_order": "Within each speaker, sort eligible rows by SHA256 of UTF-8 string 0064|20261129|utterance|filename; take the first two rows whose normalized references are unique across the selected fit and evaluation cohort.",
+    "fit_method": "Single fixed training pass: 600 optimizer steps, Adam, learning rate 0.002, L2 trust penalty 0.001, seed 20261129, token-normalized simple RNN-T loss + 0.1 pruned RNN-T loss. No early stopping, checkpoint selection, or hyperparameter tuning.",
+    "failure_rule": "If fewer than 540 eligible speakers with two unique transcript rows remain after all exclusions, stop before materializing audio or training. Do not relax exclusions or reduce either cohort. If model training or inference fails, record failure and do not alter the frozen plan."
+  },
+  "analysis": {
+    "primary_comparison": "New candidate versus immutable parent checkpoint.",
+    "primary_metric": "CER delta, candidate minus parent, using lowercase, punctuation stripped, whitespace collapsed, digits preserved.",
+    "secondary_comparisons": ["New candidate versus candidate 0008 on the same 480 speakers.", "WER deltas versus parent and candidate 0008 under the same normalization; Vietnamese whitespace-token WER is an approximate syllable error rate."],
+    "retention_gate": "Retain the new patch only as a provisional same-source CER-focused Pareto candidate if its CER 95% speaker-bootstrap CI is entirely below zero versus parent and the upper 95% WER CI versus parent is below +0.20 percentage points. This gate cannot promote it as a general replacement. Otherwise report the result and do not retain it as an improved candidate.",
+    "uncertainty": "20,000 paired bootstrap replicates resampling speaker clusters with replacement; seed 20261129; percentile 95% confidence intervals.",
+    "report": ["Aggregate WER/CER point estimates and deltas", "S/D/I counts and changed hypotheses", "speaker-cluster intervals and per-speaker direction counts", "training loss, patch norm, exact source/model/script hashes"],
+    "interpretation": "Same-source FLEURS read-speech research only. Potential pretraining overlap is unknown. Do not use the evaluation cohort for tuning, threshold adjustment, or another candidate-selection decision. No cross-domain or final-model claim may be based on this experiment."
+  },
+  "retention": "Keep audio, manifests, references, hypotheses, and per-item outputs local. Publish the preregistration, selection/training/inference/analysis code, source/model/script hashes, and aggregate-only results."
+}
