@@ -1,0 +1,59 @@
+{
+  "experiment_id": "0075-frozen-0064-fleurs-official-test-diagnostic",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_candidate_0064_inference; this official test split was previously evaluated for candidate_0008 and is not an untouched benchmark",
+  "question": "How does frozen candidate 0064 compare with its immutable parent on the complete pinned official Vietnamese FLEURS test split?",
+  "hypothesis": "No direction is assumed for candidate-minus-parent WER or CER.",
+  "relationship_to_prior_work": {
+    "split_history": "The complete official FLEURS vi_vn test split was evaluated once for candidate 0008 in experiment 0040. Those outputs and results are known. Candidate 0064 has not been evaluated on this split.",
+    "candidate_history": "Candidate 0064 is already frozen and its patch SHA-256 is recorded below. No FLEURS test metrics or item outputs were used to fit, select, or modify the 0064 patch.",
+    "interpretation_boundary": "This is a reused-corpus diagnostic for frozen 0064, not an independent or untouched replication. It cannot be used to tune, select, threshold, or promote 0064. The immutable parent remains the default regardless of outcome."
+  },
+  "source": {
+    "dataset": "google/fleurs",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "split": "vi_vn official test; all rows in pinned metadata order, exactly once",
+    "dataset_license": "CC-BY-4.0",
+    "files": [
+      {
+        "path": "data/vi_vn/test.tsv",
+        "bytes": 613728,
+        "sha256": "eb744c2be5f677b49c35527d428a4f647294bd0f67abd790c296e91efaaffb93"
+      },
+      {
+        "path": "data/vi_vn/audio/test.tar.gz",
+        "bytes": 544139865,
+        "sha256": "b359261216ef14b8eea159abce794e270c2a0be903218cf1e1e8f7c7c1565b5c"
+      }
+    ],
+    "provenance": "Use the official google/fleurs repository at the exact revision above. The file hashes and full-test preparation checks are shared with experiment 0040."
+  },
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate": "frozen candidate 0064",
+    "candidate_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+    "patch": "artifacts/candidates/0064-joiner-output-bias.pt",
+    "patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+    "decoding": "PyTorch FP32 greedy search; unchanged tokenizer, audio preprocessing, and decoding settings"
+  },
+  "sample_selection": {
+    "target": "All 857 metadata rows in original order; no sampling, filtering, or replacements.",
+    "expected_speakers": 347,
+    "pre_inference_checks": [
+      "Verify exact pinned TSV and archive hashes.",
+      "Require one unique test audio member for each non-empty metadata row.",
+      "Require the expected 857 rows and 347 speaker IDs.",
+      "Write a local manifest before inference and keep it, the audio, transcripts, and per-item outputs out of Git."
+    ],
+    "failure_rule": "If any pinned file, row, speaker, or audio mapping check fails, stop before candidate inference and document the failure; do not substitute another split."
+  },
+  "analysis": {
+    "primary_metric": "CER; delta candidate 0064 minus parent, reported in percentage points",
+    "secondary_metrics": ["WER", "S/D/I counts", "changed hypotheses", "utterance and speaker counts"],
+    "normalization": "lowercase, strip ASCII and listed Unicode punctuation, collapse whitespace; preserve digits, matching experiment 0040",
+    "uncertainty": "20,000 paired speaker-cluster bootstrap replicates; resample the 347 speaker IDs with replacement and retain every utterance for each sampled speaker; seed 20261129; percentile 95% intervals.",
+    "analysis_script": "Reuse scripts/paired_bootstrap.py and an aggregate-only analyzer consistent with scripts/analyze_fleurs_test_0040.py. Do not pool this result with any other corpus.",
+    "interpretation": "Report only the comparison of the frozen 0064 artifact with the immutable parent on this known, previously used FLEURS test split. The result is same-source read-speech evidence with prior-corpus exposure and unknown pretraining overlap; it does not establish generalization. No result may change candidate selection or the parent-default decision."
+  },
+  "retention": "Process audio locally. Do not commit audio, TSV, transcript-bearing manifests, speaker IDs, per-item hypotheses, or row-level outputs. Publish source hashes and aggregate metrics only."
+}
