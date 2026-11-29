@@ -60,8 +60,11 @@
   "scripts_sha256": {
     "scripts/evaluate_pytorch_fleurs.py": "327c39c7e315b7eff02ea22f1ed25f9d167581076b0647dde382f9dd2f2c40f8",
     "vendor/gipformer/infer_pytorch.py": "6287bccce31232a1d7d72a347bfd60b945facf6acb4dd9cc3c1a34741a7ca5dc",
-    "scripts/analyze_speech_massive_0071.py": "79abf36c5dd0eaed60e114144caf1aea38f15ace0678500d29c48bc25b5c1c1b"
+    "scripts/analyze_speech_massive_0071.py": "ade60d488cc5002a26fc31d9dd6ebbeb6f625f07d04b6d9b1f8735f205ce76c0"
   },
+  "amendments": [
+    "experiments/0071-amendment-01-parent-run-list-format.json"
+  ],
   "artifacts_to_publish": [
     "experiments/0071-preregistration-frozen-0064-speech-massive-validation.json",
     "scripts/analyze_speech_massive_0071.py",

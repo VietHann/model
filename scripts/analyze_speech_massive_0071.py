@@ -80,7 +80,8 @@ def main():
 
     parent = json.loads(args.parent_run.read_text(encoding="utf-8"))
     candidate = json.loads(args.candidate_run.read_text(encoding="utf-8"))
-    parent_items, candidate_items = parent["items"], candidate["items"]
+    parent_items = parent if isinstance(parent, list) else parent["items"]
+    candidate_items = candidate if isinstance(candidate, list) else candidate["items"]
     if len(parent_items) != len(entries) or len(candidate_items) != len(entries):
         raise RuntimeError("paired run row count mismatch")
 

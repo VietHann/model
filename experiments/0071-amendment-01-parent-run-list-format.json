@@ -1,0 +1,12 @@
+{
+  "experiment_id": "0071-frozen-0064-speech-massive-validation",
+  "amendment_id": "0071-01",
+  "recorded_utc_date": "2026-11-29",
+  "recorded_after": "candidate 0064 inference completed; before paired metric aggregation",
+  "issue": "The preregistered aggregate analyzer expected the saved 0048 parent run to be an object containing an items field. The authoritative local 0048 parent output is a JSON list of item records.",
+  "change": "Update scripts/analyze_speech_massive_0071.py to read either the list shape used by the frozen 0048 parent output or an items-wrapped run. No data, models, normalization, metric definitions, bootstrap settings, or interpretation changed.",
+  "reason": "Allow the predeclared paired analysis to consume the actual saved parent-output format.",
+  "initial_analyzer_sha256": "79abf36c5dd0eaed60e114144caf1aea38f15ace0678500d29c48bc25b5c1c1b",
+  "amended_analyzer_sha256": "ade60d488cc5002a26fc31d9dd6ebbeb6f625f07d04b6d9b1f8735f205ce76c0",
+  "analysis_plan_unchanged": true
+}
