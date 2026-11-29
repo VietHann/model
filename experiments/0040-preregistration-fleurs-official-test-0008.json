@@ -1,0 +1,38 @@
+{
+  "experiment_id": "0040-frozen-0008-fleurs-official-test",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_test_metadata_or_audio_download_and_model_inference",
+  "question": "How does frozen candidate 0008 compare with its immutable parent on the complete official Vietnamese FLEURS test split?",
+  "hypothesis": "No direction is assumed for the candidate-parent difference.",
+  "source": {
+    "dataset": "google/fleurs",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "split": "vi_vn official test only; use every row exactly once",
+    "dataset_license": "CC-BY-4.0",
+    "files": [
+      {"path": "data/vi_vn/test.tsv", "bytes": 613728, "git_blob_oid": "5e6d9d0bb2252181c78080eb80d5c0af09b5c42f"},
+      {"path": "data/vi_vn/audio/test.tar.gz", "bytes": 544139865, "git_blob_oid": "a6589f9f49709e35218e49678968e586b785f925", "lfs_sha256": "a6589f9f49709e35218e49678968e586b785f925"}
+    ]
+  },
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate": "models/candidates/0008-gradient-joiner-bias-lr002",
+    "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "decoding": "PyTorch FP32 greedy search; unchanged tokenizer and decoding settings"
+  },
+  "sample_selection": {
+    "target": "Complete official vi_vn test split, with all rows in metadata order; no sampling or exclusions.",
+    "eligibility": "Require every metadata row to map to exactly one audio member and a non-empty reference. If speaker IDs are unavailable or any row cannot be mapped, stop before inference and report the issue; do not substitute another split.",
+    "outcome_blinding": "No model inference or hypothesis inspection before the complete test manifest and audio integrity checks are fixed.",
+    "failure_rule": "No row replacement, resampling, or test-set-specific preprocessing changes."
+  },
+  "analysis": {
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "primary_metric": "CER; delta candidate minus parent",
+    "secondary_metrics": ["WER", "S/D/I counts", "changed hypotheses", "number of speakers and utterances"],
+    "uncertainty": "20,000 paired speaker-cluster bootstrap replicates, resampling speaker IDs with replacement and retaining all utterances for each sampled speaker; seed 20261129; percentile 95% interval for candidate-parent CER and WER differences.",
+    "interpretation": "One-time evaluation of frozen candidate 0008. No tuning, selection, threshold changes, or promotion based on this split. This is another split from FLEURS and is not independent evidence of a new domain; model pretraining overlap is unknown."
+  },
+  "retention": "Process audio locally. Do not publish audio, transcripts, filenames, speaker IDs, per-item hypotheses, or row-level outputs. Publish only code, preregistration, source integrity hashes, citations, and aggregate-only results."
+}
