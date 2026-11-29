@@ -86,6 +86,8 @@ def main() -> None:
             raise ValueError(f"{cohort_id}: not the preregistered full-strength patch")
         if parent.get("normalization") != "lowercase, punctuation stripped, whitespace collapsed; digits preserved":
             raise ValueError(f"{cohort_id}: unexpected normalization")
+        if candidate.get("normalization") != parent.get("normalization"):
+            raise ValueError(f"{cohort_id}: parent/candidate normalization differs")
         b_rows, c_rows = parent["items"], candidate["items"]
         if len(b_rows) != len(c_rows) or [r["filename"] for r in b_rows] != [r["filename"] for r in c_rows]:
             raise ValueError(f"{cohort_id}: parent/candidate rows are not paired")
