@@ -31,7 +31,7 @@ The script verifies expected parent and candidate hashes. The released candidate
 
 ## Data and usage notes
 
-No third-party audio, transcripts, or per-item outputs are included. FLEURS, VIVOS, DNU-ViSpeech, VietMed, and VietSuperSpeech retain their own terms and limitations; read [`docs/DATASETS.md`](docs/DATASETS.md). VietSuperSpeech comparison is against model-generated pseudo-labels, with non-commercial and provenance caveats. Dataset access and use must follow each source's terms.
+No third-party audio, transcripts, or per-item outputs are included. FLEURS, VIVOS, DNU-ViSpeech, VietMed, VietSuperSpeech, and Speech-MASSIVE retain their own terms and limitations; read [`docs/DATASETS.md`](docs/DATASETS.md). VietSuperSpeech comparison is against model-generated pseudo-labels, with non-commercial and provenance caveats. Speech-MASSIVE experiment 0048 is preregistered on its public validation split under CC-BY-NC-SA-4.0; its separate test split will not be accessed. Dataset access and use must follow each source's terms.
 
 ## License
 

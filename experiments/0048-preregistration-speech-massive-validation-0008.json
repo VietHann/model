@@ -1,0 +1,47 @@
+{
+  "experiment_id": "0048-frozen-0008-speech-massive-vi-validation",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_dataset_download_and_model_inference",
+  "question": "How does frozen candidate 0008 compare with its parent on the human-validated Vietnamese Speech-MASSIVE validation speech?",
+  "hypothesis": "No direction is assumed. Existing evidence suggests a possible CER-focused tradeoff, but this validation set is a single narrow-domain diagnostic and cannot establish general conversational robustness.",
+  "source": {
+    "dataset": "FBK-MT/Speech-MASSIVE",
+    "config": "vi-VN",
+    "split": "validation",
+    "revision": "ff792febc16187a21e5bca38fb02a55daf91dc05",
+    "license": "CC-BY-NC-SA-4.0",
+    "official_paper": "https://www.isca-archive.org/interspeech_2024/lee24i_interspeech.pdf",
+    "official_dataset_card": "https://huggingface.co/datasets/FBK-MT/Speech-MASSIVE",
+    "published_counts": {
+      "total_rows": 2033,
+      "human_validated_rows": 1978,
+      "speakers_including_invalid_rows": 28,
+      "hours_including_invalid_rows": 2.10
+    },
+    "selection": "Use every vi-VN validation row whose is_validated field is true. Do not inspect model outputs or audio before freezing the manifest. Do not sample by transcript, speaker, audio duration, or predicted difficulty. Exclude only rows explicitly marked unvalidated.",
+    "access_boundary": "Use validation only. Do not access the separate Speech-MASSIVE-test repository, which requires accepting provider conditions. Do not use train_115.",
+    "known_limits": [
+      "Speech-MASSIVE consists of crowd-recorded readings of spoken-language-understanding prompts, not spontaneous two-way conversation.",
+      "The paper reports that some recordings may not perfectly align with the reference; use the provider's human-validation flag and report this limitation.",
+      "The dataset provides speaker IDs, but the number of validated speaker clusters and overlap with train_115 will be measured from metadata and reported; do not claim speaker independence without verifying it.",
+      "Pretraining overlap with Gipformer is unknown."
+    ]
+  },
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate": "models/candidates/0008-gradient-joiner-bias-lr002",
+    "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "decoding": "PyTorch FP32 greedy; identical preprocessing, audio order, and decoding settings"
+  },
+  "analysis": {
+    "primary_metrics": ["WER", "CER"],
+    "normalization": "lowercase, strip punctuation, collapse whitespace; preserve digits",
+    "word_unit_note": "Vietnamese whitespace-token WER approximates syllable error rate.",
+    "uncertainty": "20,000 paired cluster-bootstrap replicates resampling speaker IDs with replacement; retain all utterances for each sampled speaker; seed 20261129. If speaker IDs are missing or duplicated inconsistently, stop and report rather than substitute row-level bootstrap.",
+    "additional_descriptives": ["row and validated-speaker counts", "WER/CER parent and candidate", "paired S/D/I changes", "changed hypotheses", "per-speaker aggregate deltas", "audio duration and inference time"],
+    "selection_rule": "No post-hoc normalization selection, row filtering, patch scaling, decoding changes, or candidate promotion based on this result.",
+    "interpretation": "One external validation comparison on prompted read speech. It is not a held-out final test, does not demonstrate spontaneous conversational performance, and cannot override the existing evidence summary or promote candidate 0008.",
+    "retention": "Keep audio, transcripts, speaker metadata, and per-item outputs local under CC-BY-NC-SA-4.0 attribution and noncommercial conditions. Publish this preregistration, code, source revision/file hashes, attribution, and aggregate-only results; do not publish third-party media, references, speaker details, or hypotheses."
+  }
+}
