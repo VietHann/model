@@ -1,0 +1,149 @@
+{
+  "experiment_id": "0064-more-data-fitted-joiner-bias-fleurs-speaker-disjoint",
+  "status": "completed_preregistered_single_candidate",
+  "source": {
+    "dataset": "google/fleurs vi_vn train",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "license": "CC-BY-4.0",
+    "archive_bytes": 1607278457,
+    "archive_sha256": "016a568afc1909cfaf9efb1a2fc2f1d3311e646d9b52d05dc2e84ac0c17c34ce"
+  },
+  "cohort": {
+    "fit_utterances": 600,
+    "fit_speakers": 300,
+    "evaluation_utterances": 480,
+    "evaluation_speakers": 240,
+    "prior_fleurs_train_rows_scanned": 1094,
+    "speaker_overlap": 0,
+    "normalized_reference_overlap": 0,
+    "fit_manifest_sha256": "50a574e3edd22bfa2087f7b361995402c1b07a97ee014c6c9140163013df3012",
+    "evaluation_manifest_sha256": "2b6a7ae1e0076e9750359edf6bf493be2d214531ad4057c9372068687e869ad5",
+    "audio_files_verified": 1080,
+    "local_audio_bytes": 746689200,
+    "published_sample_data": false
+  },
+  "training": {
+    "method": "Adam; token-normalized simple RNNT + 0.1 pruned RNNT; only joiner.output_linear.bias trainable",
+    "steps": 600,
+    "learning_rate": 0.002,
+    "l2_trust_penalty": 0.001,
+    "seed": 20261129,
+    "trainable_parameters": 2000,
+    "patch_l2": 9.643075942993164,
+    "patch_max_abs": 1.2005186080932617,
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+    "candidate_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff"
+  },
+  "evaluation": {
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "decoder": "PyTorch FP32 greedy",
+    "bootstrap": {
+      "unit": "speaker cluster",
+      "replicates": 20000,
+      "seed": 20261129,
+      "interval": "percentile 95% CI"
+    },
+    "arms": {
+      "parent": {
+        "examples": 480,
+        "WER": 0.09185467330794023,
+        "CER": 0.06812250156926228,
+        "substitutions": 669,
+        "deletions": 59,
+        "insertions": 526,
+        "audio_seconds": 5143.44,
+        "RTF": 0.016377256551940757
+      },
+      "candidate0008": {
+        "examples": 480,
+        "WER": 0.09258716671549956,
+        "CER": 0.06704879579768079,
+        "substitutions": 677,
+        "deletions": 44,
+        "insertions": 543,
+        "audio_seconds": 5143.44,
+        "RTF": 0.01638853955832153
+      },
+      "candidate0064": {
+        "examples": 480,
+        "WER": 0.09251391737474363,
+        "CER": 0.06724701840166507,
+        "substitutions": 678,
+        "deletions": 45,
+        "insertions": 540,
+        "audio_seconds": 5143.44,
+        "RTF": 0.017032776741014898
+      }
+    },
+    "candidate0064_vs_parent_changed_hypotheses": 69,
+    "candidate0064_vs_parent_speaker_wer_direction": {
+      "WER_better": 6,
+      "WER_worse": 13,
+      "WER_tied": 221
+    },
+    "parent-vs-0008": {
+      "WER": 0.0007324934075593342,
+      "WER_95pct_CI": [
+        -0.00021695189825894808,
+        0.0017373930559522132
+      ],
+      "CER": -0.0010737057715814874,
+      "CER_95pct_CI": [
+        -0.0021555288898957884,
+        -0.00016084218185183604
+      ],
+      "probability_candidate_lower_WER": 0.0575
+    },
+    "parent-vs-0064": {
+      "WER": 0.0006592440668033994,
+      "WER_95pct_CI": [
+        -0.00014397346011076547,
+        0.001528645767807987
+      ],
+      "CER": -0.0008754831675972102,
+      "CER_95pct_CI": [
+        -0.0017482531503078096,
+        -9.956498401483274e-05
+      ],
+      "probability_candidate_lower_WER": 0.04235
+    },
+    "0008-vs-0064": {
+      "WER": -7.324934075593481e-05,
+      "WER_95pct_CI": [
+        -0.0007681886639384964,
+        0.0005937360843105283
+      ],
+      "CER": 0.00019822260398427716,
+      "CER_95pct_CI": [
+        -0.00021451614290940202,
+        0.0006198874597475046
+      ],
+      "probability_candidate_lower_WER": 0.5285
+    }
+  },
+  "retention": {
+    "registered_gate_passed": true,
+    "reason": "CER 95% CI entirely below zero and WER upper 95% CI is below +0.20 percentage points.",
+    "disposition": "Retain patch 0064 as a provisional same-source CER-focused Pareto candidate. Keep original parent as default; no broad-domain or general replacement claim."
+  },
+  "limitations": [
+    "Same-source FLEURS read speech only.",
+    "Model pretraining overlap with FLEURS is unknown.",
+    "Vietnamese whitespace-token WER is an approximate syllable error rate.",
+    "Candidate 0008 and 0064 were compared on the same registered evaluation cohort; 0064 was a single planned candidate fit, not a multi-candidate sweep.",
+    "Initial buggy selector stopped during metadata inspection before audio access; amendment and corrected selector were applied before materialization and model work."
+  ],
+  "reproducibility": {
+    "scripts_sha256": {
+      "scripts/prepare_fleurs_0064.py": "e9db624d8f0e95756114af8d021905a6849f86e717230b79610f4abad469ad27",
+      "scripts/train_joiner_bias.py": "890d14627c354f4dbf02eee30ce171dc7f81c1c5d98ccac994983f0d04ecf644",
+      "scripts/materialize_bias_candidate.py": "b60797fd55093f2fdff7dff68c121381887f49a0c54212eeda27eb4b31ef5fbb",
+      "scripts/evaluate_pytorch_fleurs.py": "327c39c7e315b7eff02ea22f1ed25f9d167581076b0647dde382f9dd2f2c40f8",
+      "scripts/paired_bootstrap.py": "0595d7c33a772fc8bd54678d8d384cdba91ab63cc0b7c61b3fb3a52abe174894"
+    },
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+    "patch_path": "artifacts/candidates/0064-joiner-output-bias.pt"
+  }
+}

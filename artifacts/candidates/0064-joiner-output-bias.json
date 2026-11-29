@@ -1,0 +1,12 @@
+{
+  "candidate_id": "0064-larger-data-joiner-output-bias",
+  "status": "provisional same-source CER-focused Pareto candidate; parent remains default",
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "patch_path": "artifacts/candidates/0064-joiner-output-bias.pt",
+  "patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+  "candidate_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+  "edited_tensor": "joiner.output_linear.bias",
+  "trainable_parameters": 2000,
+  "evaluation_result": "experiments/0064-more-data-joiner-bias-results.json",
+  "reproduction": "Run scripts/materialize_bias_candidate.py with the pinned parent checkpoint and this patch; verify the resulting checkpoint hash before use."
+}

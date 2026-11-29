@@ -61,40 +61,42 @@ def main() -> None:
 
     speakers = []
     for speaker, rows in grouped.items():
-        rows.sort(key=lambda row: (digest(f"0064|{SEED}|utterance|{row['filename']}"), row["filename"]))
-        speakers.append((digest(f"0064|{SEED}|{speaker}"), speaker, rows))
+        refs = {}
+        for row in rows:
+            refs.setdefault(row["normalized_reference"], []).append(row)
+        eligible_refs = []
+        for ref, ref_rows in refs.items():
+            if not ref or ref in used_refs or len(ref_rows) < 2:
+                continue
+            ref_rows.sort(key=lambda row: (digest(f"0064|{SEED}|utterance|{row['filename']}"), row["filename"]))
+            eligible_refs.append((digest(f"0064|{SEED}|reference|{ref}"), ref, ref_rows))
+        if eligible_refs:
+            eligible_refs.sort(key=lambda item: (item[0], item[1]))
+            speakers.append((digest(f"0064|{SEED}|{speaker}"), speaker, eligible_refs))
     speakers.sort(key=lambda item: (item[0], item[1]))
 
-    selected_fit, selected_eval = [], []
-    globally_used_refs, globally_used_files = set(used_refs), set(used_filenames)
+    # One reference group can be shared by distinct speaker IDs. Assign each normalized
+    # reference to only the first eligible speaker in preregistered order.
+    globally_used_refs = set(used_refs)
     eligible_speakers = []
-    for _, speaker, rows in speakers:
-        # Use two rows with unique references; deduplicate reference strings across both cohorts.
-        chosen = []
-        local_refs, local_files = set(), set()
-        for row in rows:
-            ref, filename = row["normalized_reference"], row["filename"]
-            if ref in globally_used_refs or ref in local_refs or filename in globally_used_files or filename in local_files:
-                continue
-            chosen.append(row)
-            local_refs.add(ref)
-            local_files.add(filename)
-            if len(chosen) == 2:
-                break
-        if len(chosen) == 2:
-            eligible_speakers.append((speaker, chosen))
-            globally_used_refs.update(local_refs)
-            globally_used_files.update(local_files)
+    for _, speaker, ref_groups in speakers:
+        available = [item for item in ref_groups if item[1] not in globally_used_refs]
+        if not available:
+            continue
+        _, ref, rows = available[0]
+        chosen = rows[:2]
+        eligible_speakers.append((speaker, ref, chosen))
+        globally_used_refs.add(ref)
 
-    if len(eligible_speakers) < FIT_SPEAKERS + EVAL_SPEAKERS:
-        raise RuntimeError(f"registered stop: only {len(eligible_speakers)} eligible speakers; need {FIT_SPEAKERS + EVAL_SPEAKERS}")
-    selected_fit = [row for _, rows in eligible_speakers[:FIT_SPEAKERS] for row in rows]
-    selected_eval = [row for _, rows in eligible_speakers[FIT_SPEAKERS:FIT_SPEAKERS + EVAL_SPEAKERS] for row in rows]
+    selected_fit = [row for _, _, rows in eligible_speakers[:FIT_SPEAKERS] for row in rows]
+    selected_eval = [row for _, _, rows in eligible_speakers[FIT_SPEAKERS:FIT_SPEAKERS + EVAL_SPEAKERS] for row in rows]
     if {r["speaker_id"] for r in selected_fit} & {r["speaker_id"] for r in selected_eval}:
         raise RuntimeError("speaker overlap between fit and evaluation")
     if {r["normalized_reference"] for r in selected_fit} & {r["normalized_reference"] for r in selected_eval}:
         raise RuntimeError("normalized-reference overlap between fit and evaluation")
 
+    if len(eligible_speakers) < FIT_SPEAKERS + EVAL_SPEAKERS:
+        raise RuntimeError(f"registered stop: only {len(eligible_speakers)} eligible speakers; need {FIT_SPEAKERS + EVAL_SPEAKERS}")
     out.mkdir(parents=True, exist_ok=True)
     for role, rows in (("fit", selected_fit), ("evaluation", selected_eval)):
         (out / role / "audio").mkdir(parents=True)
