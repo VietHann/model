@@ -1,0 +1,11 @@
+{
+  "experiment_id": "0075",
+  "amendment": "01",
+  "registered_utc_date": "2026-11-29",
+  "status": "recorded before downloading FLEURS assets and before candidate 0064 inference",
+  "change": "Add a reproducible Hugging Face downloader for the two already-pinned official FLEURS files.",
+  "script": "scripts/download_fleurs_0075_assets.py",
+  "download_target": "Hugging Face dataset google/fleurs at revision 70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "integrity_checks": "The downloader checks registered file sizes and SHA-256 values before copying each file to the requested local output directory. It refuses to overwrite existing destination files.",
+  "analysis_impact": "No changes to sample, frozen models, inference, normalization, metrics, bootstrap, or interpretation. No data are included in Git."
+}
