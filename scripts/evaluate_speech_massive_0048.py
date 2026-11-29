@@ -83,6 +83,20 @@ def score(refs, hyps):
     }
 
 
+def runtime_summary(outputs):
+    elapsed = np.asarray([x["elapsed_seconds"] for x in outputs], dtype=np.float64)
+    audio = np.asarray([x["audio_seconds"] for x in outputs], dtype=np.float64)
+    return {
+        "utterances": len(outputs),
+        "sum_per_utterance_elapsed_seconds": float(elapsed.sum()),
+        "mean_elapsed_seconds": float(elapsed.mean()),
+        "median_elapsed_seconds": float(np.median(elapsed)),
+        "p90_elapsed_seconds": float(np.percentile(elapsed, 90)),
+        "audio_seconds": float(audio.sum()),
+        "aggregate_rtf": float(elapsed.sum() / audio.sum()),
+    }
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--manifest", type=Path, required=True)
@@ -206,6 +220,12 @@ def main():
         "baseline": baseline,
         "candidate_0008": candidate,
         "delta_candidate_minus_parent": delta,
+        "runtime_profile": {
+            "measurement": "Per-item wall time emitted by the inference entrypoint; includes audio load, feature extraction, encoding, and decoding; excludes checkpoint/model startup.",
+            "caveat": "One sequential run per model, parent first; no explicit CUDA synchronization and no repeated controlled latency benchmark. Treat as descriptive, not a speed comparison.",
+            "parent": runtime_summary(baseline_output),
+            "candidate_0008": runtime_summary(candidate_output),
+        },
         "changed_hypotheses": sum(a0 != a1 for a0, a1 in zip(baseline_hyps, candidate_hyps)),
         "retention": "Per-item audio, references, speaker metadata, and hypotheses remain local; this report contains aggregate metrics only.",
     }

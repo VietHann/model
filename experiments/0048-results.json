@@ -12,5 +12,10 @@
   "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
   "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
   "interpretation": "CER improves by 0.121 percentage points with a speaker-cluster 95% CI excluding zero; WER changes by +0.011 pp with a CI including zero. This is prompted SLU command reading on a validation split, not spontaneous conversation or a held-out final test. It does not promote candidate 0008.",
-  "retention": "Audio, references, speaker IDs, manifest, and item hypotheses remain local under CC-BY-NC-SA-4.0 terms. The public repository contains only code, source hashes, and aggregate metrics."
+  "retention": "Audio, references, speaker IDs, manifest, and item hypotheses remain local under CC-BY-NC-SA-4.0 terms. The public repository contains only code, source hashes, and aggregate metrics.",
+  "runtime_profile": {
+    "parent_aggregate_rtf": 0.03240544282286882,
+    "candidate_0008_aggregate_rtf": 0.032504663154194875,
+    "interpretation": "Descriptive per-item runtime from the same sequential run. Startup excluded; no explicit CUDA synchronization or repeated controlled benchmark, so no speed claim is made."
+  }
 }

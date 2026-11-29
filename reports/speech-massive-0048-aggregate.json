@@ -90,5 +90,27 @@
     "torchaudio": "2.11.0+cu130",
     "jiwer": "4.0.0",
     "numpy": "2.1.3"
+  },
+  "runtime_profile": {
+    "measurement": "Per-item wall time emitted by the inference entrypoint; includes audio load, feature extraction, encoding, and decoding; excludes checkpoint/model startup.",
+    "caveat": "One sequential run per model, parent first; no explicit CUDA synchronization and no repeated controlled latency benchmark. Treat as descriptive, not a speed comparison.",
+    "parent": {
+      "utterances": 1978,
+      "sum_per_utterance_elapsed_seconds": 235.47093200683594,
+      "mean_elapsed_seconds": 0.1190449605696845,
+      "median_elapsed_seconds": 0.11451315879821777,
+      "p90_elapsed_seconds": 0.13949596881866455,
+      "audio_seconds": 7266.4006875,
+      "aggregate_rtf": 0.03240544282286882
+    },
+    "candidate_0008": {
+      "utterances": 1978,
+      "sum_per_utterance_elapsed_seconds": 236.19190669059753,
+      "mean_elapsed_seconds": 0.1194094573764396,
+      "median_elapsed_seconds": 0.1141434907913208,
+      "p90_elapsed_seconds": 0.14190874099731446,
+      "audio_seconds": 7266.4006875,
+      "aggregate_rtf": 0.032504663154194875
+    }
   }
 }
