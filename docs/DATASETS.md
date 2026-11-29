@@ -43,4 +43,11 @@ All audio is processed locally. No audio or transcripts from these corpora are s
 - Experiment 0037 selected 240 clips from 60 source-video clusters by a preregistered hash-based rule. Audio was processed locally, hashed, and removed after inference. Only aggregate metrics and the selection code are retained for reporting; pseudo-transcripts and per-clip hypotheses are not part of the public release. This is not a human-verified benchmark, and speaker identities are unavailable.
 
 
+## ViMD multi-dialect speech (`nguyendv02/ViMD_Dataset`)
+
+- The [dataset card](https://huggingface.co/datasets/nguyendv02/ViMD_Dataset) declares CC BY-NC-ND 4.0 and provides `train`, `valid`, and `test` splits. The [EMNLP paper](https://aclanthology.org/2024.emnlp-main.426/) describes broadcast-station speech from 63 provinces and semi-automatic transcripts followed by manual verification. The license permits non-commercial research under its terms; this release does not redistribute the source audio or text.
+- Experiment 0039 pinned repository revision `3a5b30157034e7eadd5c75fae1a820c6f9383398`, downloaded and verified all 14 test shards, then selected 120 clips from 60 held-out test speakers balanced across North, Central, and South. It excluded exact normalized references from the candidate's 59-utterance FLEURS fit set. The sample was used once for frozen-candidate evaluation and is now spent.
+- The public repository contains only shard hashes, code, preregistration, and aggregate metrics. The selected audio, transcript-bearing manifest, and per-item outputs remain local.
+
+
 - Experiment 0038 used a further FLEURS vi_vn train cohort from 60 speakers, excluding speakers/files in prior FLEURS train manifests and exact normalized texts in candidate 0008's fit manifest. The cohort and its labels were used only for the registered frozen comparison; no audio, transcript, or per-item output is in the public release. See experiment 0038.

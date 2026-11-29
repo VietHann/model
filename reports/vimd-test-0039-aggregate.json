@@ -1,0 +1,143 @@
+{
+  "experiment_id": "0039-frozen-0008-vimd-multidialect-test",
+  "source": "nguyendv02/ViMD_Dataset test split, revision 3a5b30157034e7eadd5c75fae1a820c6f9383398",
+  "license": "CC-BY-NC-ND-4.0; non-commercial research; no source data redistribution",
+  "sample": {
+    "utterances": 120,
+    "speaker_clusters": 60,
+    "utterances_per_region": {
+      "North": 40,
+      "Central": 40,
+      "South": 40
+    },
+    "speaker_clusters_per_region": {
+      "North": 20,
+      "Central": 20,
+      "South": 20
+    }
+  },
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "metric_note": "Vietnamese whitespace-token WER approximates syllable error rate.",
+  "regional_rates": {
+    "North": {
+      "parent_WER": 0.05665399239543726,
+      "candidate_WER": 0.05741444866920152,
+      "parent_CER": 0.0449418399718012,
+      "candidate_CER": 0.04476559746210786
+    },
+    "Central": {
+      "parent_WER": 0.061971830985915494,
+      "candidate_WER": 0.06277665995975855,
+      "parent_CER": 0.04714548802946593,
+      "candidate_CER": 0.047237569060773484
+    },
+    "South": {
+      "parent_WER": 0.06096595407759303,
+      "candidate_WER": 0.06413301662707839,
+      "parent_CER": 0.04452118723165951,
+      "candidate_CER": 0.04666791114429718
+    }
+  },
+  "macro_average_equal_region_weight": {
+    "delta_candidate_minus_parent_WER": 0.0015774492656975582,
+    "delta_candidate_minus_parent_WER_percentage_points": 0.15774492656975583,
+    "WER_95pct_stratified_speaker_bootstrap_CI_percentage_points": [
+      -0.01901304453689884,
+      0.3352900520334039
+    ],
+    "delta_candidate_minus_parent_CER": 0.0006875208114172962,
+    "delta_candidate_minus_parent_CER_percentage_points": 0.06875208114172962,
+    "CER_95pct_stratified_speaker_bootstrap_CI_percentage_points": [
+      -0.1072060652140112,
+      0.24455652771115258
+    ],
+    "replicates": 20000,
+    "seed": 20261129,
+    "bootstrap": "resample 20 speakers with replacement within each region; compute regional pooled rates, then equally average regional changes"
+  },
+  "regional_deltas_percentage_points": {
+    "North": {
+      "WER": 0.07604562737642609,
+      "WER_95pct_stratified_speaker_bootstrap_CI": [
+        -0.29094234268797875,
+        0.43780041915545764
+      ],
+      "CER": -0.01762425096933362,
+      "CER_95pct_stratified_speaker_bootstrap_CI": [
+        -0.38606490002273725,
+        0.333249335316769
+      ]
+    },
+    "Central": {
+      "WER": 0.08048289738430553,
+      "WER_95pct_stratified_speaker_bootstrap_CI": [
+        -0.1675761169312264,
+        0.3277345350266282
+      ],
+      "CER": 0.009208103130755457,
+      "CER_95pct_stratified_speaker_bootstrap_CI": [
+        -0.23197968905645464,
+        0.25108658884140983
+      ]
+    },
+    "South": {
+      "WER": 0.3167062549485358,
+      "WER_95pct_stratified_speaker_bootstrap_CI": [
+        0.04068348250610282,
+        0.6227159468438532
+      ],
+      "CER": 0.214672391263767,
+      "CER_95pct_stratified_speaker_bootstrap_CI": [
+        -0.05871042819292425,
+        0.5290653460989525
+      ]
+    }
+  },
+  "edit_counts": {
+    "North": {
+      "parent": {
+        "S": 39,
+        "D": 36,
+        "I": 74
+      },
+      "candidate": {
+        "S": 43,
+        "D": 24,
+        "I": 84
+      }
+    },
+    "Central": {
+      "parent": {
+        "S": 44,
+        "D": 54,
+        "I": 56
+      },
+      "candidate": {
+        "S": 48,
+        "D": 47,
+        "I": 61
+      }
+    },
+    "South": {
+      "parent": {
+        "S": 51,
+        "D": 42,
+        "I": 61
+      },
+      "candidate": {
+        "S": 53,
+        "D": 37,
+        "I": 72
+      }
+    }
+  },
+  "changed_hypotheses": 37,
+  "limitations": [
+    "One-time sample from the authors' test split; do not tune or promote based on this result.",
+    "The split is balanced by macro-region for this sample and does not represent natural dataset prevalence.",
+    "Broadcast speech from provincial stations is not spontaneous conversation.",
+    "Bootstrap uncertainty uses 20 speakers per region and only two utterances per speaker.",
+    "The base checkpoint's pretraining overlap with ViMD is unknown.",
+    "Source transcripts, speaker IDs, filenames, audio and per-item hypotheses are excluded from this aggregate report."
+  ]
+}

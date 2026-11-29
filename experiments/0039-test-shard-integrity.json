@@ -1,0 +1,76 @@
+{
+  "dataset_revision": "3a5b30157034e7eadd5c75fae1a820c6f9383398",
+  "license": "CC-BY-NC-ND-4.0; research use only",
+  "test_shards": [
+    {
+      "path": "data/test-00000-of-00014.parquet",
+      "size": 430095994,
+      "sha256": "e3df51b347bb4909b01083d7e134206553deae1afb4f1430ff69340ea69d6369"
+    },
+    {
+      "path": "data/test-00001-of-00014.parquet",
+      "size": 469677893,
+      "sha256": "0520fb3d6666e1804ad5d65529bc21c93628b3cc928bcc82276d72b8b8458d6c"
+    },
+    {
+      "path": "data/test-00002-of-00014.parquet",
+      "size": 418649912,
+      "sha256": "c484bb6496563d5d62fe111986d6bb71446bf2de80a8aad2e3afe4aec56fd1db"
+    },
+    {
+      "path": "data/test-00003-of-00014.parquet",
+      "size": 458252181,
+      "sha256": "a7e24f9f4fc7b9be63409103eb41451a4199c49ca51f7cf12ef448f99fc13518"
+    },
+    {
+      "path": "data/test-00004-of-00014.parquet",
+      "size": 425366117,
+      "sha256": "560557ff21b7d1ee0966e7040750b6fab1b59e4e21acce727c732d3e5802ff57"
+    },
+    {
+      "path": "data/test-00005-of-00014.parquet",
+      "size": 404756514,
+      "sha256": "e9890171776d437608a8612b670ef263c0cbc4cce32661364589e48f3c90228c"
+    },
+    {
+      "path": "data/test-00006-of-00014.parquet",
+      "size": 461551153,
+      "sha256": "965f53016e364c732090db2aa9510f12ac26d89c5236dcf5ea8cd2cce0601a58"
+    },
+    {
+      "path": "data/test-00007-of-00014.parquet",
+      "size": 500765926,
+      "sha256": "1b2090a1b93c657e9c5a1a564ab289eefc3fdcdaaf7ee000bdd4117b2175f84f"
+    },
+    {
+      "path": "data/test-00008-of-00014.parquet",
+      "size": 463369845,
+      "sha256": "d617472eb2880ed1c74352381f3158cf77891694e6647f4c01dd547ce18107eb"
+    },
+    {
+      "path": "data/test-00009-of-00014.parquet",
+      "size": 449628130,
+      "sha256": "fadb8b19c8bc2bc62165de5bbf4066b72351a5b9b025d129c725c7f8adff4f8d"
+    },
+    {
+      "path": "data/test-00010-of-00014.parquet",
+      "size": 426638913,
+      "sha256": "32ae6182cdc09e91f65f2b5867ebbc0fe19ceb2016ad59f57e5fc626319a8fb4"
+    },
+    {
+      "path": "data/test-00011-of-00014.parquet",
+      "size": 389712319,
+      "sha256": "2cd7184e665811b6df5ecabad4c72ca21d8f89ed32aa7a59e590cd95ed44cbc5"
+    },
+    {
+      "path": "data/test-00012-of-00014.parquet",
+      "size": 478749861,
+      "sha256": "ee1cfccae0618ec5cb6e9053e2e9ee4dcb45a163d2755e281720f981c4c97826"
+    },
+    {
+      "path": "data/test-00013-of-00014.parquet",
+      "size": 451834713,
+      "sha256": "4f83997a860facdfab0bd3f12d0ce9a67afdac309bc7cb77359eb4d92771fdab"
+    }
+  ]
+}

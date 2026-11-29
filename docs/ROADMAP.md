@@ -52,3 +52,6 @@ Freeze candidate and code before held-out evaluation. Run the evaluator outside 
 
 
 - Experiment 0038 added 120 FLEURS train clips from 60 fresh speakers, also excluding exact fit-transcript overlap. Candidate 0008 again had lower CER and slightly lower WER point estimates, but both speaker-cluster intervals included zero. This modestly supports repeatability on FLEURS read speech without resolving the broader generalization question. Keep the candidate provisional. A genuinely new corpus still has higher value; Common Voice v27 Vietnamese is listed by Mozilla as CC0, but its current download path requires an account and dataset-terms acceptance, so use only after authorized access is available.
+
+
+- Experiment 0039 evaluated frozen 0008 once on a balanced ViMD test sample from 60 speakers across North, Central, and South. Equal-region macro WER/CER point estimates were slightly worse for the candidate; both stratified speaker-bootstrap intervals included zero. South WER was the largest adverse regional point estimate and its unadjusted interval was above zero, so do not promote 0008 as dialect-robust. The test split is spent. Any next candidate needs a different untouched corpus; prioritize a source with transparent human labels, speaker IDs, and a license that permits local non-commercial research.

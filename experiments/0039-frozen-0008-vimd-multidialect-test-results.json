@@ -1,0 +1,54 @@
+{
+  "experiment_id": "0039-frozen-0008-vimd-multidialect-test-results",
+  "preregistration": "experiments/0039-preregistration-vimd-multidialect-test-0008.json",
+  "status": "completed_one_time_frozen_candidate_evaluation_no_promotion",
+  "source_integrity": "experiments/0039-test-shard-integrity.json",
+  "source_integrity_sha256": "c61cea67a0cbbf79d164e36634510d690d1cd64f99bb2d67d47ca4908596d719",
+  "selection_code": "prepare_vimd_0039.py",
+  "selection_code_sha256": "77770654225909b5e75c6fce6a76787672a19b4daa3057331065f3d1a2563ec8",
+  "analysis_code": "analyze_vimd_0039.py",
+  "analysis_code_sha256": "44fe76c8ed5386541990da2701b173ed3089f8f895a93832a71ac8d4071d7434",
+  "aggregate_report": "reports/vimd-test-0039-aggregate.json",
+  "aggregate_report_sha256": "3fbff6c8518074debdd4fc4a81dfbc8404153f5fd6ee63f59a6f4cc76a974447",
+  "selection_manifest_sha256_local_only": "e90cd64111a9d74e52e43a51eeb2a720b9e7bdb3a3821d24a4e04da5f6bc4f68",
+  "selected_metadata_rows_scanned": 2026,
+  "selected_clips": 120,
+  "speakers": 60,
+  "speaker_clusters_by_region": {
+    "North": 20,
+    "Central": 20,
+    "South": 20
+  },
+  "utterances_by_region": {
+    "North": 40,
+    "Central": 40,
+    "South": 40
+  },
+  "exact_fit_transcript_overlap": 0,
+  "audio_seconds": 2226.297201814058,
+  "audio_integrity_failures": 0,
+  "audio_source_rates_hz": {
+    "44100": 94,
+    "48000": 26
+  },
+  "stereo_clips": 104,
+  "inference_audio_handling": "Existing upstream inference path resampled to 16 kHz and used channel 0; channel RMS levels were comparable, with no selected clip having channel 0 below 1% of channel 1.",
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+  "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+  "macro_delta_percentage_points": {
+    "WER": 0.15774492656975583,
+    "WER_95pct_CI": [
+      -0.01901304453689884,
+      0.3352900520334039
+    ],
+    "CER": 0.06875208114172962,
+    "CER_95pct_CI": [
+      -0.1072060652140112,
+      0.24455652771115258
+    ]
+  },
+  "changed_hypotheses": 37,
+  "interpretation": "Equal-region macro point estimates are slightly worse for candidate 0008 and both primary intervals include zero. South WER is +0.317 pp with an unadjusted regional 95% interval above zero; treat this as a caution signal because the regional comparisons are secondary and not multiplicity-adjusted. Do not tune or promote the candidate using this spent test split.",
+  "retention": "Audio, transcript-bearing manifest and per-item hypotheses remain local and are excluded from public release; only source hashes, code, preregistration and aggregate results are shared."
+}

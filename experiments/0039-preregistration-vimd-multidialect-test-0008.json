@@ -1,0 +1,40 @@
+{
+  "experiment_id": "0039-frozen-0008-vimd-multidialect-test",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_test_sample_selection_and_model_inference",
+  "question": "How does frozen candidate 0008 compare with its parent on an untouched, manually verified, multi-dialect Vietnamese speech test split?",
+  "hypothesis": "Candidate 0008 may change error rates differently across macro-regions; no direction is assumed for the equally weighted regional aggregate.",
+  "source": {
+    "dataset": "nguyendv02/ViMD_Dataset",
+    "revision": "3a5b30157034e7eadd5c75fae1a820c6f9383398",
+    "split": "test only",
+    "dataset_license": "CC-BY-NC-ND-4.0; non-commercial research use only; no dataset or adapted data redistribution",
+    "source_type": "speech collected from provincial television/broadcast stations; official paper describes semi-automatic transcription followed by manual verification",
+    "official_paper": "https://aclanthology.org/2024.emnlp-main.426/",
+    "file_set": "data/test-00000-of-00014.parquet through data/test-00013-of-00014.parquet",
+    "file_set_bytes": 6229049471
+  },
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate": "models/candidates/0008-gradient-joiner-bias-lr002",
+    "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194",
+    "decoding": "PyTorch FP32 greedy search; no decoding changes"
+  },
+  "sample_selection": {
+    "target": "120 utterances from 60 speakers: 20 speakers from each of North, Central, South, with exactly 2 utterances per speaker",
+    "eligibility": "Use test-split rows only. Exclude any speaker, filename, or exact normalized reference in an existing ViMD manifest if one exists; also exclude exact normalized references in the 59-utterance FLEURS fit manifest. A speaker is eligible within a region if at least two rows remain.",
+    "speaker_order": "Within each region, sort eligible speaker IDs by SHA256 of UTF-8 string '0039|20261129|region|speaker_id'; choose the first 20 speakers.",
+    "utterance_order": "Within each selected speaker, sort filenames by SHA256 of UTF-8 string '0039|20261129|utterance|filename'; choose the first two.",
+    "outcome_blinding": "Metadata and split labels only; do not inspect or decode audio or model outputs before the sample is fixed.",
+    "failure_rule": "If any region has fewer than 20 eligible speakers with two eligible utterances, stop before audio extraction and inference; do not relax the balance or change the split."
+  },
+  "analysis": {
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "primary_metric": "Equally weighted macro-average of regional CER; delta candidate minus parent.",
+    "secondary_metrics": ["Equally weighted macro-average of regional WER", "North/Central/South WER and CER separately", "overall pooled WER/CER descriptively", "S/D/I counts", "changed hypotheses"],
+    "uncertainty": "20,000 paired stratified speaker-cluster bootstrap replicates. Resample 20 speakers with replacement independently within each macro-region, pool each region's selected utterances, then average the three regional rates equally. Seed 20261129. Report percentile 95% intervals for macro and per-region changes.",
+    "interpretation": "One-time test evaluation of frozen candidate 0008 only. No tuning, candidate selection, threshold changes, or promotion based on this split. This is broadcast speech and does not establish conversational robustness."
+  },
+  "retention": "Process audio locally. Do not publish audio, transcripts, filenames, speaker IDs, per-item hypotheses, or row-level outputs. Share only code, preregistration, citations, integrity hashes, and aggregate-only results subject to the dataset's NC-ND terms."
+}

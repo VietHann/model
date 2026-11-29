@@ -1,4 +1,5 @@
 jiwer==4.0.0
 numpy==2.5.5
+pyarrow==23.0.1
 rapidfuzz==3.14.6
 vietnormalizer==0.2.3

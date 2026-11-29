@@ -160,5 +160,34 @@
       0.02862561419835381
     ],
     "interpretation": "Same-source FLEURS read-speech replication; point estimates favor candidate but both intervals include zero. Does not establish generalization or promotion."
+  },
+  "external_vimd_multidialect_test_0039": {
+    "sample_utterances": 120,
+    "speaker_clusters": 60,
+    "macro_region_balance": {
+      "North": 20,
+      "Central": 20,
+      "South": 20
+    },
+    "macro_wer_delta_percentage_points": 0.15774492656975583,
+    "macro_wer_95pct_ci_percentage_points": [
+      -0.01901304453689884,
+      0.3352900520334039
+    ],
+    "macro_cer_delta_percentage_points": 0.06875208114172962,
+    "macro_cer_95pct_ci_percentage_points": [
+      -0.1072060652140112,
+      0.24455652771115258
+    ],
+    "regional_wer_delta_percentage_points": {
+      "North": 0.07604562737642609,
+      "Central": 0.08048289738430553,
+      "South": 0.3167062549485358
+    },
+    "south_wer_unadjusted_95pct_ci_percentage_points": [
+      0.04068348250610282,
+      0.6227159468438532
+    ],
+    "interpretation": "Point estimates are slightly worse on equal-region macro WER and CER; both primary intervals include zero. South WER is an unadjusted secondary caution signal. Candidate remains provisional and this split is spent."
   }
 }
