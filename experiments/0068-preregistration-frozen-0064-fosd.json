@@ -1,0 +1,60 @@
+{
+  "experiment_id": "0068-frozen-candidate-0064-fosd-v4-full-release-diagnostic",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_archive_retrieval_and_candidate0064_inference",
+  "relationship_to_prior_work": "This extends the completed 0042 FOSD full-release diagnostic to newly frozen candidate 0064. The archive has already been evaluated for candidate 0008 and is not an untouched test. No FOSD outcomes may be used to tune or select candidate 0064.",
+  "question": "On the complete official FOSD v4 mixed-source release, how does frozen candidate 0064 compare with the immutable parent checkpoint under the unchanged greedy decoder?",
+  "source": {
+    "dataset": "FPT Open Speech Dataset (FOSD) - Vietnamese",
+    "repository": "Mendeley Data",
+    "record_doi": "10.17632/k9sxg2twv4.4",
+    "record": "https://data.mendeley.com/datasets/k9sxg2twv4/4",
+    "version": 4,
+    "expected_rows": 25921,
+    "description": "About 30 hours compiled from three sub-datasets; no held-out split or speaker IDs documented in the release.",
+    "license": "CC BY 4.0 as listed on the official Mendeley record; cite FPT Corporation and DOI. The page also reproduces the FPT Public License notice."
+  },
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate_id": "0064-larger-data-joiner-output-bias",
+    "patch": "artifacts/candidates/0064-joiner-output-bias.pt",
+    "patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+    "candidate_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+    "frozen": true,
+    "no training/tuning/selection based on FOSD": true
+  },
+  "sample_selection": {
+    "target": "All 25,921 transcript/audio pairs in the pinned official version-4 archive exactly once, no sampling or outcome-based filtering.",
+    "integrity": "Use the existing scripts/prepare_fosd_0042.py inventory checks; expected official archive SHA-256 is 38daac2f6032c94841a75d40b99cd0071df6a3e2dcd2832f004cb73982f12706.",
+    "failure_rule": "If archive hash, transcript/audio inventory, row count, or complete materialization fails, stop and document the mismatch. Do not substitute a mirror or omit rows."
+  },
+  "comparison": {
+    "arms": [
+      "immutable parent checkpoint",
+      "same parent plus frozen 0064 output-bias patch"
+    ],
+    "inference": "PyTorch FP32 CUDA greedy search; identical row order and preprocessing",
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "primary_metric": "Full-release CER delta, candidate minus parent.",
+    "secondary_metrics": [
+      "full-release WER",
+      "S/D/I edit counts",
+      "changed hypotheses"
+    ],
+    "uncertainty": "Complete-corpus point estimates only. No speaker IDs or held-out test; do not bootstrap utterances."
+  },
+  "interpretation": "One-time mixed-source corpus diagnostic, not independent speaker-held-out evidence. It cannot change the pre-existing provisional retention status of candidate 0064 or justify general replacement claims, regardless of outcome. The original parent remains the default absent stronger independent evidence.",
+  "data_handling": "Process locally under the official source terms. Publish only code, preregistration, source/model/script hashes, and aggregate-only metrics. Keep archive, extracted audio, transcript manifest, and per-item outputs local. No external inference provider or contact.",
+  "scripts_sha256": {
+    "scripts/prepare_fosd_0042.py": "605ce59e89ff8e9f2d9eceeffd168d017172989b38d6ba4e2b0b81d9783e3a2d",
+    "scripts/evaluate_pytorch_fleurs.py": "327c39c7e315b7eff02ea22f1ed25f9d167581076b0647dde382f9dd2f2c40f8",
+    "scripts/analyze_fosd_0068.py": "160e85c6008991d9ac4c0278d6d64ead09ea085f468be28380af79e7f0f0e08d",
+    "vendor/gipformer/infer_pytorch.py": "6287bccce31232a1d7d72a347bfd60b945facf6acb4dd9cc3c1a34741a7ca5dc"
+  },
+  "artifacts_to_publish": [
+    "experiments/0068-preregistration-frozen-0064-fosd.json",
+    "scripts/analyze_fosd_0068.py",
+    "experiments/0068-frozen-0064-fosd-results.json",
+    "reports/fosd-0068-aggregate.json"
+  ]
+}
