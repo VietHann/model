@@ -1,0 +1,63 @@
+{
+  "experiment_id": "0072-frozen-0064-openbible-vietnamese-test",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_candidate_0064_inference",
+  "relationship_to_prior_work": "The complete pinned OpenBibleTTS Vietnamese test split was evaluated for candidate 0008 in experiment 0044. It has not been evaluated for candidate 0064. This comparison is new only for frozen 0064 and is not an untouched model test. Reuse the verified parent output from 0044; do not use any OpenBible results to tune or select 0064.",
+  "question": "On the complete pinned Vietnamese OpenBibleTTS test split, how does frozen candidate 0064 compare with the immutable parent under unchanged PyTorch FP32 greedy decoding?",
+  "source": {
+    "dataset": "OpenBibleTTS / Open Bible resources - Vietnamese",
+    "repository": "davidguzmanr/open-bible-resources",
+    "revision": "7fbf0a1fea60bea76dc93a9f82156fdda2ddcac7",
+    "split": "Vietnamese/test, complete split",
+    "license": "CC BY-SA 4.0; attribute Open Bible and OpenBibleTTS authors",
+    "selection": "All 1,523 rows in the previously frozen 0044 test manifest, without sampling or filtering.",
+    "manifest_sha256": "b98ea2c764ea92b259e377c1526fd2875e268bb3f459bcd4a9a314fdd9c06ea9",
+    "source_metadata_sha256": "75b5294609b623ff424a4049ef64e7c5fbfa2dfcd441dc3a78cf677f379d1ff6",
+    "source_shards_sha256": {
+      "Vietnamese/test-00000-of-00002.parquet": "85a489b7e433a5fac9e8bafe8ffbfc163c40e4d2f8b61bd3454d2ff508a3904a",
+      "Vietnamese/test-00001-of-00002.parquet": "76a6f18e11d426036dd6ee11cfa9fada9b8ce30ff5d942ec7efde4eef0ab92af"
+    },
+    "audio_inventory_sha256": "755c23879b8665358e509bcc9d68768d308e7e4f108debb1bb3a24197f76f801",
+    "speaker_metadata_observation": "Two diarization-generated labels, sizes 1,459 and 64; both occur in train. Do not claim speaker disjointness or report speaker-bootstrap intervals.",
+    "known_limits": [
+      "Verse-held-out only; both diarization labels overlap train and are highly imbalanced.",
+      "Read scripture with narrow vocabulary, not spontaneous conversation.",
+      "Automatic speaker labels may be wrong and model pretraining overlap is unknown.",
+      "The split was previously evaluated for candidate 0008; results are new only for candidate 0064."
+    ]
+  },
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate_id": "0064-larger-data-joiner-output-bias",
+    "candidate_patch": "artifacts/candidates/0064-joiner-output-bias.pt",
+    "candidate_patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+    "candidate_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+    "frozen": true,
+    "no_training_or_tuning_on_test": true
+  },
+  "comparison": {
+    "arms": ["immutable parent checkpoint", "same parent plus frozen 0064 patch"],
+    "primary_metric": "Complete-split CER delta, candidate minus parent.",
+    "secondary_metrics": ["complete-split WER", "S/D/I counts", "changed hypotheses"],
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "decoder": "PyTorch FP32 CUDA greedy search; identical preprocessing and settings",
+    "parent_run_reuse": {
+      "experiment": "0044 verified parent run over the same manifest and inference entrypoint",
+      "local_output_sha256": "01f83ff5fb68aed165f057d5f228dd5978bd889f9f95d0f6f2dc719193285b15"
+    },
+    "uncertainty": "Full-split point estimates only. Do not bootstrap two highly imbalanced diarization labels that both occur in train."
+  },
+  "interpretation": "Narrow scripture-domain verse-held-out diagnostic only. It cannot establish speaker-independent, conversational, dialect, or broad model superiority and cannot change candidate selection. Parent remains default; candidate 0064 remains provisional regardless of outcome.",
+  "data_handling": "Use the exact already-local 0044 manifest and audio under CC BY-SA 4.0 attribution. Publish only code, preregistration, hashes, and aggregate metrics. Keep audio, transcript text, filenames, speaker IDs, and item-level hypotheses local.",
+  "scripts_sha256": {
+    "scripts/evaluate_pytorch_fleurs.py": "327c39c7e315b7eff02ea22f1ed25f9d167581076b0647dde382f9dd2f2c40f8",
+    "vendor/gipformer/infer_pytorch.py": "6287bccce31232a1d7d72a347bfd60b945facf6acb4dd9cc3c1a34741a7ca5dc",
+    "scripts/analyze_openbible_0072.py": "0a18a85e1a48c7453fe47ddb4840534afaec2b18c616151ea550798e229db9c4"
+  },
+  "artifacts_to_publish": [
+    "experiments/0072-preregistration-frozen-0064-openbible-vietnamese-test.json",
+    "scripts/analyze_openbible_0072.py",
+    "experiments/0072-frozen-0064-openbible-vietnamese-results.json",
+    "reports/openbible-0072-aggregate.json"
+  ]
+}
