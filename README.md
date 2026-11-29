@@ -40,3 +40,5 @@ No third-party audio, transcripts, or per-item outputs are included. FLEURS, VIV
 ## License
 
 Model and project license: MIT, see [`LICENSE`](LICENSE). The vendored inference entry point comes from [ggroup-ai-lab/gipformer](https://github.com/ggroup-ai-lab/gipformer); see [`vendor/gipformer/UPSTREAM-README.md`](vendor/gipformer/UPSTREAM-README.md). Dataset terms remain separate.
+
+Experiment 0068 adds a preregistered FOSD v4 diagnostic for frozen candidate 0064 across the full 25,921-item release. Candidate-minus-parent point deltas were −0.0309 pp WER and −0.1078 pp CER. FOSD has no documented held-out split or speaker IDs, so this does not establish broad generalization; the parent remains the default and 0064 provisional. See [`experiments/0068-frozen-0064-fosd-results.json`](experiments/0068-frozen-0064-fosd-results.json) and [`reports/fosd-0068-aggregate.json`](reports/fosd-0068-aggregate.json).

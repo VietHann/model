@@ -1,0 +1,47 @@
+{
+  "experiment_id": "0068-frozen-candidate-0064-fosd-v4-full-release-diagnostic",
+  "dataset": "FPT Open Speech Dataset (FOSD), official Mendeley version 4",
+  "record_doi": "10.17632/k9sxg2twv4.4",
+  "license": "CC BY 4.0 as listed by the official Mendeley record; cite FPT Corporation and the DOI",
+  "scope": "Complete official v4 release; all rows, no sampling or outcome-based filtering",
+  "source_integrity": {
+    "archive_sha256": "38daac2f6032c94841a75d40b99cd0071df6a3e2dcd2832f004cb73982f12706",
+    "manifest_sha256": "6ab02cecf5238a644d0fdb7d89ffb8fe250c9d673edd67846dd9cedbd6f3ec16",
+    "utterances": 25921,
+    "audio_seconds": 108668.556
+  },
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "inference": "PyTorch FP32 greedy search on CUDA, unchanged tokenizer and decoding settings",
+  "parent": {
+    "WER": 0.09492368293067853,
+    "CER": 0.0609290443303964,
+    "substitutions": 18228,
+    "deletions": 9063,
+    "insertions": 2181
+  },
+  "candidate_0064": {
+    "WER": 0.09461448526640921,
+    "CER": 0.05985066760632263,
+    "substitutions": 18601,
+    "deletions": 8348,
+    "insertions": 2427
+  },
+  "delta_candidate_minus_parent": {
+    "WER": -0.0003091976642693173,
+    "CER": -0.001078376724073772
+  },
+  "changed_hypotheses": 1902,
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate_patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+    "candidate_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff"
+  },
+  "limitations": [
+    "This complete mixed-source release is not a held-out test split and has no documented speaker IDs.",
+    "Report complete-corpus point estimates only; no utterance bootstrap is used as a substitute for speaker-level uncertainty.",
+    "This release was previously evaluated once for candidate 0008; it is a new comparison only for frozen candidate 0064.",
+    "Audio-source and model pretraining overlap are unknown.",
+    "This is a one-time diagnostic only; do not tune, select, threshold, or promote candidate 0064 from this result."
+  ],
+  "retention": "Aggregate metrics and integrity hashes only; no source audio, transcripts, filenames, per-item hypotheses, or item-level scores are published."
+}
