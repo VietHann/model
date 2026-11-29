@@ -1,0 +1,116 @@
+{
+  "experiment_id": "0065-frozen-candidate-0064-cross-domain-confirmation",
+  "registered_utc_date": "2026-11-29",
+  "status": "preregistered_before_any_candidate-0064_inference_on_these_external_cohorts",
+  "question": "Does frozen candidate 0064 retain its CER/WER behavior on already-held local non-FLEURS Vietnamese speech cohorts, compared with the immutable parent checkpoint?",
+  "motivation": "Candidate 0064 met its preregistered CER-focused retention gate on fresh FLEURS speakers. This one-time, fixed external evaluation estimates transfer without changing the patch. These splits were previously evaluated for candidate 0008; they are new only for candidate 0064, not untouched by the wider research program.",
+  "candidate": {
+    "id": "0064-larger-data-joiner-output-bias",
+    "patch": "artifacts/candidates/0064-joiner-output-bias.pt",
+    "patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a",
+    "trainable_tensor": "joiner.output_linear.bias only",
+    "frozen": true,
+    "no_training_tuning_thresholding_or_candidate_selection_on_these_results": true
+  },
+  "baseline": {
+    "id": "gipformer-1.5-68M-rnnt-parent",
+    "checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "frozen": true
+  },
+  "datasets": [
+    {
+      "id": "vivos_official_test",
+      "source": "AILAB/HCMUS VIVOS v1.0 via duymanh1606/vietnamese_asr",
+      "split": "complete official test, all rows, no reselection",
+      "rows": 760,
+      "speaker_clusters": 19,
+      "license": "CC-BY-NC-SA-4.0; academic/non-commercial only",
+      "manifest": "datasets/manifests/vivos-official-test-0008.jsonl",
+      "manifest_sha256": "76633db848d85ec797e380579423f321e2c78e5a0602d6683ba59222f49d5ecf",
+      "limitations": [
+        "quiet prepared read speech",
+        "model pretraining overlap unknown; model card reports VIVOS"
+      ]
+    },
+    {
+      "id": "vietmed_test",
+      "source": "leduckhai/VietMed current release",
+      "split": "complete current test split, all rows, no reselection",
+      "rows": 3437,
+      "speaker_clusters": 27,
+      "license": "MIT as dataset card declares; source-provenance caveat",
+      "manifest": "datasets/manifests/vietmed-test-0008.jsonl",
+      "manifest_sha256": "8b5dfc9770def2ae59fa8385dddaa1b11ec26a5fb1b0ee3e8e838170386b2130",
+      "limitations": [
+        "medical speech; not a clinical use or safety evaluation",
+        "current HF release reflects October 2026 mismatch fix; provenance remains a caveat"
+      ]
+    },
+    {
+      "id": "dnu_vispeech_test",
+      "source": "TrangLe2108/DNU-ViSpeech DNU-ASR-v1.1",
+      "split": "complete test split, all rows, no reselection",
+      "rows": 3345,
+      "speaker_clusters": 4,
+      "license": "CC-BY-NC-4.0; non-commercial research only",
+      "manifest": "datasets/manifests/dnu-vispeech-test-final-0008.jsonl",
+      "manifest_sha256": "ed02a8bfa8225c2f2d275b657a88ea935677f68b5182cfbd4f9db1e81e0a3efd",
+      "scoring": "dataset normalize_text_v11; paired speaker-cluster bootstrap (low resolution with 4 clusters)",
+      "limitations": [
+        "only four speakers",
+        "unseen-speaker and recording-configuration shift are confounded"
+      ]
+    },
+    {
+      "id": "vimd_test_sample",
+      "source": "nguyendv02/ViMD_Dataset revision 3a5b30157034e7eadd5c75fae1a820c6f9383398",
+      "split": "frozen previously selected sample from test, 120 utterances / 60 speakers; reuse same rows without reselection",
+      "rows": 120,
+      "speaker_clusters": 60,
+      "license": "CC-BY-NC-ND-4.0; non-commercial; do not redistribute source data",
+      "manifest": "datasets/manifests/vimd-test-0039.jsonl",
+      "manifest_sha256": "e90cd64111a9d74e52e43a51eeb2a720b9e7bdb3a3821d24a4e04da5f6bc4f68",
+      "scoring": "existing region-stratified speaker-cluster bootstrap; preserve three macro-regions",
+      "limitations": [
+        "broadcast speech, not spontaneous conversation",
+        "sample balanced by region and not population prevalence",
+        "same published test sample was already evaluated once with candidate 0008; no ViMD tuning or selection for 0064"
+      ]
+    }
+  ],
+  "inference": {
+    "script": "scripts/evaluate_pytorch_fleurs.py",
+    "implementation": "vendor/gipformer/infer_pytorch.py",
+    "precision": "PyTorch FP32",
+    "decoder": "greedy_search",
+    "device": "CUDA",
+    "rows": "All rows in each pinned manifest, in manifest order; decode parent and candidate 0064 on identical rows",
+    "metrics": [
+      "normalized micro WER",
+      "normalized CER",
+      "S/D/I",
+      "changed hypotheses",
+      "speaker-cluster paired bootstrap; ViMD retains region stratification"
+    ],
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved except DNU uses its official normalize_text_v11",
+    "bootstrap": "20,000 replicates; seed 20261129; percentile 95% intervals",
+    "publication": "Aggregate-only scores, intervals, cohort counts, hashes, and limitations; do not publish audio, transcripts, IDs, manifests, hypotheses, or per-item scores"
+  },
+  "analysis_and_decision": "Report each dataset separately. Do not pool across datasets or choose a winner using these tests. A positive result cannot establish broad ASR superiority. A negative or mixed result is reported as-is; no patch retuning, candidate selection, or repeat evaluation on these cohorts. Candidate 0064 remains provisional and parent remains the default unless later independent evidence and a separately registered decision support a change.",
+  "failure_rule": "If audio/hash integrity, manifest pairing, or required scorer fails, stop that dataset and record the failure; do not modify the frozen cohort or normalization to obtain a score.",
+  "data_handling": "Only use already-local data previously acquired under each source’s stated terms. Do not accept any new gated agreements or contact a provider. Process locally; publish aggregate-only results.",
+  "script_sha256": {
+    "scripts/evaluate_pytorch_fleurs.py": "327c39c7e315b7eff02ea22f1ed25f9d167581076b0647dde382f9dd2f2c40f8",
+    "scripts/paired_bootstrap.py": "0595d7c33a772fc8bd54678d8d384cdba91ab63cc0b7c61b3fb3a52abe174894",
+    "scripts/analyze_dnu_v11_pair.py": "0982799dc837b6979dd8e78e45def33274262b609feef424c946c130ffe3f604",
+    "scripts/analyze_vietmed_pair.py": "21dcf15a65c9202ccd3e5e8fe356740ba3cc8864a8694ee622afb7043afeb7a2",
+    "scripts/analyze_vimd_0039.py": "44fe76c8ed5386541990da2701b173ed3089f8f895a93832a71ac8d4071d7434",
+    "vendor/gipformer/infer_pytorch.py": "6287bccce31232a1d7d72a347bfd60b945facf6acb4dd9cc3c1a34741a7ca5dc"
+  },
+  "artifacts_to_publish": [
+    "experiments/0065-preregistration-frozen-0064-external.json",
+    "scripts/0065-external-eval-notes.md",
+    "experiments/0065-frozen-0064-external-results.json",
+    "reports/0065-external-aggregate.json"
+  ]
+}
