@@ -5,6 +5,7 @@
 - Source: [Google FLEURS dataset card](https://huggingface.co/datasets/google/fleurs); it lists CC-BY-4.0 and the dataset paper. Local `train.tsv` has 2,994 rows; official dev evaluation has 361 utterances from 149 speaker IDs. Every dev row is labeled male in the metadata.
 - The workspace uses 59 train utterances for fitting, 20 for discovery, and two speaker-disjoint confirmation groups (79 and 77 utterances). The manifests were built to avoid speaker overlap across these subsets.
 - The complete official test split was used once in frozen-candidate experiment 0040 (857 utterances, 347 speakers); it is now spent and must not be used for tuning. Audio and transcript-bearing files remain local. FLEURS is read speech and does not cover telephone audio, noise, spontaneous conversation, or a balanced regional-accent panel. The Gipformer model card reports FLEURS results, so pretraining overlap is possible and unknown.
+- Experiment 0052 used 60 additional vi_vn train utterances from 30 previously unused speakers, excluding prior FLEURS filenames and normalized references for a read-only parent activation trace. This is discovery-only descriptive analysis; no candidate was evaluated and no audio, labels, IDs, or item traces are in the repository. The official dev and test splits were not accessed for 0052.
 
 ## VIVOS (`vietnamese_asr` HF mirror of AILAB/HCMUS VIVOS)
 

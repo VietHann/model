@@ -1,0 +1,205 @@
+{
+  "experiment_id": "0052-fleurs-fresh-encoder-layer-trace",
+  "status": "completed_exploratory_parent_only_no_candidate_tuning",
+  "dataset": "google/fleurs vi_vn train; CC-BY-4.0",
+  "examples": 60,
+  "speaker_clusters": 30,
+  "exact_utterances": 23,
+  "non_exact_utterances": 37,
+  "WER": 0.11339600470035252,
+  "CER": 0.08858898984500267,
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "manifest_sha256_local_only": "c669bfc751ea0e04dc415cbd64ffacf5d053d7d83c867d8d1e3ceab17474e1a4",
+  "inference_entrypoint_sha256": "6287bccce31232a1d7d72a347bfd60b945facf6acb4dd9cc3c1a34741a7ca5dc",
+  "icefall_revision": "380850824ac01049cedcc6cd667fdbc6fd372496",
+  "torch_version": "2.11.0+cu130",
+  "cuda_version": "13.0",
+  "gpu": "Tesla T4",
+  "decoder": "PyTorch FP32 greedy",
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "encoder_layer_rms_error_profile": {
+    "stack_0_layer_0": {
+      "exact_mean_rms": 0.4003325247246286,
+      "non_exact_mean_rms": 0.40096446307929784,
+      "non_exact_minus_exact_mean_rms": 0.000631938354669237,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        -0.00802423769253353,
+        0.010199242601880716
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_0_layer_1": {
+      "exact_mean_rms": 0.4580245873202448,
+      "non_exact_mean_rms": 0.4564555351798599,
+      "non_exact_minus_exact_mean_rms": -0.0015690521403849411,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        -0.009903483028627622,
+        0.006889271863406487
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_1_layer_0": {
+      "exact_mean_rms": 0.3753442401471345,
+      "non_exact_mean_rms": 0.3754500505086538,
+      "non_exact_minus_exact_mean_rms": 0.00010581036151929846,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        -0.005129120460049,
+        0.0053394238977918385
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_1_layer_1": {
+      "exact_mean_rms": 0.43034058550129767,
+      "non_exact_mean_rms": 0.4288704653044005,
+      "non_exact_minus_exact_mean_rms": -0.0014701201968971844,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        -0.007565178968686503,
+        0.004790863950527932
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_2_layer_0": {
+      "exact_mean_rms": 0.31954077922779583,
+      "non_exact_mean_rms": 0.3208718227373587,
+      "non_exact_minus_exact_mean_rms": 0.001331043509562868,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        -0.001711977288727344,
+        0.004460777970726396
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_2_layer_1": {
+      "exact_mean_rms": 0.33204918711081793,
+      "non_exact_mean_rms": 0.33256955726726634,
+      "non_exact_minus_exact_mean_rms": 0.000520370156448402,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        -0.0022956505777402434,
+        0.0033045333270963814
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_2_layer_2": {
+      "exact_mean_rms": 0.36795499791269715,
+      "non_exact_mean_rms": 0.37196175713796875,
+      "non_exact_minus_exact_mean_rms": 0.0040067592252716056,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        -0.0013329639923684812,
+        0.009474400020957547
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_3_layer_0": {
+      "exact_mean_rms": 0.24760187320087268,
+      "non_exact_mean_rms": 0.2496975889882526,
+      "non_exact_minus_exact_mean_rms": 0.0020957157873799093,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        0.0007627891116498406,
+        0.0034548992388387092
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_3_layer_1": {
+      "exact_mean_rms": 0.22240870348785235,
+      "non_exact_mean_rms": 0.2236401015842283,
+      "non_exact_minus_exact_mean_rms": 0.0012313980963759574,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        0.00017810148031762105,
+        0.0022515033605075914
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_3_layer_2": {
+      "exact_mean_rms": 0.19798710942268372,
+      "non_exact_mean_rms": 0.19863320887088776,
+      "non_exact_minus_exact_mean_rms": 0.0006460994482040405,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        -0.0009693892798794644,
+        0.0023563807943102135
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_3_layer_3": {
+      "exact_mean_rms": 0.16857594575570978,
+      "non_exact_mean_rms": 0.17199088109506144,
+      "non_exact_minus_exact_mean_rms": 0.0034149353393516657,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        7.183922876912164e-05,
+        0.006904158274310207
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_4_layer_0": {
+      "exact_mean_rms": 0.2315982716239017,
+      "non_exact_mean_rms": 0.23545914606468096,
+      "non_exact_minus_exact_mean_rms": 0.0038608744407792606,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        0.0020022230044292053,
+        0.005700170163153871
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_4_layer_1": {
+      "exact_mean_rms": 0.2300685676543609,
+      "non_exact_mean_rms": 0.23416859193428144,
+      "non_exact_minus_exact_mean_rms": 0.004100024279920539,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        0.0012940127610789978,
+        0.006806459107352526
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_4_layer_2": {
+      "exact_mean_rms": 0.24656312621158102,
+      "non_exact_mean_rms": 0.2517396288143622,
+      "non_exact_minus_exact_mean_rms": 0.005176502602781158,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        0.0004005473918680621,
+        0.009837522831693004
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_5_layer_0": {
+      "exact_mean_rms": 0.276053830333378,
+      "non_exact_mean_rms": 0.2812752892842164,
+      "non_exact_minus_exact_mean_rms": 0.00522145895083842,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        0.00033230523584908,
+        0.010110128733019055
+      ],
+      "valid_bootstrap_replicates": 20000
+    },
+    "stack_5_layer_1": {
+      "exact_mean_rms": 0.3254285480665124,
+      "non_exact_mean_rms": 0.3313458674662822,
+      "non_exact_minus_exact_mean_rms": 0.005917319399769805,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        -0.0034414363933049073,
+        0.015030548051713066
+      ],
+      "valid_bootstrap_replicates": 20000
+    }
+  },
+  "predictor_rms_error_profile": {
+    "predictor_output": {
+      "exact_mean_rms": 1.0433823932968662,
+      "non_exact_mean_rms": 0.9569011006684892,
+      "non_exact_minus_exact_mean_rms": -0.086481292628377,
+      "speaker_cluster_bootstrap_95pct_ci": [
+        -0.12367936651684164,
+        -0.05057348571558689
+      ],
+      "valid_bootstrap_replicates": 20000
+    }
+  },
+  "interpretation": "Descriptive activation/error association only. No causal claim, candidate comparison, tuning, or deployment claim.",
+  "retention": "Audio, references, speaker IDs, item hypotheses, and per-item traces remain local; this report contains aggregate summaries only.",
+  "preparation_script_sha256": "56f375974d313e5f4d7d4b357cfcd4ec1c2a70177db1515b7bb002d6595f5627",
+  "evaluation_script_sha256": "43d40497b840ed5e1bd305dc8b8180ada5128caf1c00f58d66a750e43485558b",
+  "measurement_limits": [
+    "Per-layer 95% intervals are reported descriptively for a complete profile; no multiplicity correction or layer selection was performed.",
+    "Exact vs non-exact groups were not matched or adjusted for transcript length, duration, phonetic content, or error type.",
+    "The associations are not causal and may reflect sample composition; FLEURS is read speech and possible pretraining overlap is unknown."
+  ],
+  "source_train_tsv_sha256": "c714df11001942e0d1b3a00c0928828b30beb2e6331786032f7bf75d8ff88563",
+  "source_archive_sha256": "016a568afc1909cfaf9efb1a2fc2f1d3311e646d9b52d05dc2e84ac0c17c34ce"
+}

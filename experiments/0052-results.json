@@ -1,0 +1,116 @@
+{
+  "experiment_id": "0052-fleurs-fresh-encoder-layer-trace",
+  "status": "completed_exploratory_parent_only_no_candidate_tuning",
+  "preregistration": "experiments/0052-preregistration-fleurs-encoder-layer-trace.json",
+  "aggregate_report": "reports/fleurs-0052-aggregate.json",
+  "preparation_script": "scripts/prepare_fleurs_encoder_trace_0052.py",
+  "evaluation_script": "scripts/evaluate_fleurs_encoder_trace_0052.py",
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "manifest_sha256_local_only": "c669bfc751ea0e04dc415cbd64ffacf5d053d7d83c867d8d1e3ceab17474e1a4",
+  "source_archive_sha256": "016a568afc1909cfaf9efb1a2fc2f1d3311e646d9b52d05dc2e84ac0c17c34ce",
+  "examples": 60,
+  "speaker_clusters": 30,
+  "exact_utterances": 23,
+  "non_exact_utterances": 37,
+  "WER": 0.11339600470035252,
+  "CER": 0.08858898984500267,
+  "predictor_rms_non_exact_minus_exact": -0.086481292628377,
+  "predictor_rms_speaker_cluster_95pct_ci": [
+    -0.12367936651684164,
+    -0.05057348571558689
+  ],
+  "encoder_layer_rms_non_exact_minus_exact": {
+    "stack_0_layer_0": 0.000631938354669237,
+    "stack_0_layer_1": -0.0015690521403849411,
+    "stack_1_layer_0": 0.00010581036151929846,
+    "stack_1_layer_1": -0.0014701201968971844,
+    "stack_2_layer_0": 0.001331043509562868,
+    "stack_2_layer_1": 0.000520370156448402,
+    "stack_2_layer_2": 0.0040067592252716056,
+    "stack_3_layer_0": 0.0020957157873799093,
+    "stack_3_layer_1": 0.0012313980963759574,
+    "stack_3_layer_2": 0.0006460994482040405,
+    "stack_3_layer_3": 0.0034149353393516657,
+    "stack_4_layer_0": 0.0038608744407792606,
+    "stack_4_layer_1": 0.004100024279920539,
+    "stack_4_layer_2": 0.005176502602781158,
+    "stack_5_layer_0": 0.00522145895083842,
+    "stack_5_layer_1": 0.005917319399769805
+  },
+  "encoder_layer_speaker_cluster_95pct_ci": {
+    "stack_0_layer_0": [
+      -0.00802423769253353,
+      0.010199242601880716
+    ],
+    "stack_0_layer_1": [
+      -0.009903483028627622,
+      0.006889271863406487
+    ],
+    "stack_1_layer_0": [
+      -0.005129120460049,
+      0.0053394238977918385
+    ],
+    "stack_1_layer_1": [
+      -0.007565178968686503,
+      0.004790863950527932
+    ],
+    "stack_2_layer_0": [
+      -0.001711977288727344,
+      0.004460777970726396
+    ],
+    "stack_2_layer_1": [
+      -0.0022956505777402434,
+      0.0033045333270963814
+    ],
+    "stack_2_layer_2": [
+      -0.0013329639923684812,
+      0.009474400020957547
+    ],
+    "stack_3_layer_0": [
+      0.0007627891116498406,
+      0.0034548992388387092
+    ],
+    "stack_3_layer_1": [
+      0.00017810148031762105,
+      0.0022515033605075914
+    ],
+    "stack_3_layer_2": [
+      -0.0009693892798794644,
+      0.0023563807943102135
+    ],
+    "stack_3_layer_3": [
+      7.183922876912164e-05,
+      0.006904158274310207
+    ],
+    "stack_4_layer_0": [
+      0.0020022230044292053,
+      0.005700170163153871
+    ],
+    "stack_4_layer_1": [
+      0.0012940127610789978,
+      0.006806459107352526
+    ],
+    "stack_4_layer_2": [
+      0.0004005473918680621,
+      0.009837522831693004
+    ],
+    "stack_5_layer_0": [
+      0.00033230523584908,
+      0.010110128733019055
+    ],
+    "stack_5_layer_1": [
+      -0.0034414363933049073,
+      0.015030548051713066
+    ]
+  },
+  "interpretation": "On this exploratory FLEURS read-speech cohort, predictor RMS is lower for non-exact outputs; later encoder blocks generally show modestly higher RMS. These are unadjusted associations, not causal evidence or candidate effects.",
+  "limitations": [
+    "Per-layer 95% intervals are reported descriptively for a complete profile; no multiplicity correction or layer selection was performed.",
+    "Exact vs non-exact groups were not matched or adjusted for transcript length, duration, phonetic content, or error type.",
+    "The associations are not causal and may reflect sample composition; FLEURS is read speech and possible pretraining overlap is unknown."
+  ],
+  "retention": "Audio, references, speaker IDs, item hypotheses, and per-item traces remain local; this report contains aggregate summaries only.",
+  "source_train_tsv_sha256": "c714df11001942e0d1b3a00c0928828b30beb2e6331786032f7bf75d8ff88563",
+  "preparation_script_sha256": "56f375974d313e5f4d7d4b357cfcd4ec1c2a70177db1515b7bb002d6595f5627",
+  "evaluation_script_sha256": "43d40497b840ed5e1bd305dc8b8180ada5128caf1c00f58d66a750e43485558b"
+}
