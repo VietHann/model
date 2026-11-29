@@ -41,7 +41,7 @@ Experiment 0009 allowed the full joiner output projection (1.026M parameters) to
 
 ## Data boundaries and limitations
 
-- FLEURS official dev is validation/regression data; official test files were not downloaded or accessed.
+- FLEURS official dev is validation/regression data. The official test split was evaluated once in preregistered experiment 0040; it is spent and must not be used for tuning.
 - Train examples were streamed selectively from the public train archive. Speaker IDs were used to form disjoint fit, discovery, and confirmation manifests; the manifest-generation script outputs remain local.
 - All dev examples in this FLEURS config are labeled male in the metadata. This does not test accent, gender, noise, telephone audio, or spontaneous conversation robustness.
 - Whether Gipformer’s original training data overlaps FLEURS is unknown. Treat these results as diagnostic, not a final claim about generalization.
@@ -138,3 +138,8 @@ The preregistered sample used 120 clips from 60 test speakers, balanced at 20 sp
 ## Fresh FLEURS speaker and fit-text-disjoint replication of frozen 0008 (0038)
 
 A preregistered cohort of 120 FLEURS vi_vn train clips from 60 speakers was selected after excluding prior FLEURS train speakers/files and exact normalized references present in 0008's 59-utterance fit set. Audio hashes, 16 kHz sample rate, and metadata durations were verified for all clips. Against the parent, frozen 0008 changed 10 hypotheses. WER moved from 5.480% to 5.418% (−0.062 pp; 95% speaker-bootstrap CI [−0.235, +0.064] pp); CER moved from 3.820% to 3.700% (−0.120 pp; CI [−0.334, +0.029] pp). Both intervals include zero. Deletions fell by 3, substitutions rose by 1, and insertions were unchanged. This is another same-source read-speech signal with favorable point estimates, not an independent-domain confirmation or a basis for promotion. The candidate remains provisional. See experiment 0038 and `reports/fleurs-fresh-0038-aggregate.json`.
+
+
+## Complete official FLEURS test evaluation of frozen 0008 (0040)
+
+The preregistered evaluation covered all 857 official vi_vn test utterances from 347 speaker IDs. Source assets were pinned to revision `70bb2e84b976b7e960aa89f1c648e09c59f894dd`; archive SHA-256, metadata SHA-256, and a collection digest for the extracted audio are recorded in the aggregate report. Against the immutable parent, candidate 0008 reduced CER from 6.008% to 5.884% (−0.124 pp; 95% speaker-cluster bootstrap CI [−0.190, −0.058] pp) while WER rose from 8.829% to 8.879% (+0.050 pp; CI [−0.053, +0.162] pp). It changed 143/857 hypotheses. This supports a CER-focused tradeoff on FLEURS read speech, not general improvement: it is the same corpus as earlier experiments, pretraining overlap is unknown, and the split is now spent. Candidate 0008 remains provisional; do not tune or promote it from this result. Per-item outputs, transcripts, metadata, and audio remain local. See experiment 0040 and `reports/fleurs-test-0040-aggregate.json`.

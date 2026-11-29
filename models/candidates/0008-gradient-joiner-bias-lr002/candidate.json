@@ -189,5 +189,25 @@
       0.6227159468438532
     ],
     "interpretation": "Point estimates are slightly worse on equal-region macro WER and CER; both primary intervals include zero. South WER is an unadjusted secondary caution signal. Candidate remains provisional and this split is spent."
+  },
+  "external_fleurs_official_test_0040": {
+    "examples": 857,
+    "speakers": 347,
+    "parent_WER": 0.08828981924918894,
+    "candidate_WER": 0.08879190483547042,
+    "WER_delta_percentage_points": 0.0502085586281481,
+    "WER_95pct_speaker_cluster_CI_percentage_points": [
+      -0.05339513130222823,
+      0.16209333088313835
+    ],
+    "parent_CER": 0.06007745176708649,
+    "candidate_CER": 0.05883892125737013,
+    "CER_delta_percentage_points": -0.1238530509716361,
+    "CER_95pct_speaker_cluster_CI_percentage_points": [
+      -0.1903518307939523,
+      -0.05758881567947837
+    ],
+    "changed_hypotheses": 143,
+    "interpretation": "Full official FLEURS test used once; candidate reduced CER but slightly increased WER. Same-source read-speech tradeoff; split spent, no tuning or promotion; candidate remains provisional."
   }
 }

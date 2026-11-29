@@ -4,7 +4,7 @@
 
 - Source: [Google FLEURS dataset card](https://huggingface.co/datasets/google/fleurs); it lists CC-BY-4.0 and the dataset paper. Local `train.tsv` has 2,994 rows; official dev evaluation has 361 utterances from 149 speaker IDs. Every dev row is labeled male in the metadata.
 - The workspace uses 59 train utterances for fitting, 20 for discovery, and two speaker-disjoint confirmation groups (79 and 77 utterances). The manifests were built to avoid speaker overlap across these subsets.
-- Official FLEURS test data were not downloaded or accessed. FLEURS is read speech and does not cover telephone audio, noise, spontaneous conversation, or a balanced regional-accent panel. The Gipformer model card reports FLEURS results, so pretraining overlap is possible and unknown.
+- The complete official test split was used once in frozen-candidate experiment 0040 (857 utterances, 347 speakers); it is now spent and must not be used for tuning. Audio and transcript-bearing files remain local. FLEURS is read speech and does not cover telephone audio, noise, spontaneous conversation, or a balanced regional-accent panel. The Gipformer model card reports FLEURS results, so pretraining overlap is possible and unknown.
 
 ## VIVOS (`vietnamese_asr` HF mirror of AILAB/HCMUS VIVOS)
 
@@ -15,7 +15,7 @@
 
 ## Privacy and evaluation rules
 
-All audio is processed locally. No audio or transcripts from these corpora are sent to an external LLM. The official FLEURS test split remains absent. The VIVOS official test split was used once in experiment 0036; it must not be reused for tuning. The DNU-ViSpeech and VietMed test splits were each used once for preregistered frozen-candidate evaluation. The VIVOS license is non-commercial/share-alike; use this dataset only for academic research under its stated terms.
+All audio is processed locally. No audio or transcripts from these corpora are sent to an external LLM. The official FLEURS test split was evaluated once in experiment 0040 and must not be reused for tuning. The VIVOS official test split was used once in experiment 0036; it must not be reused for tuning. The DNU-ViSpeech and VietMed test splits were each used once for preregistered frozen-candidate evaluation. The VIVOS license is non-commercial/share-alike; use this dataset only for academic research under its stated terms.
 
 
 - Experiment 0031 preregistered checking shard 00000 for additional fresh speakers. It contained 3,887 rows across 15 speakers, all represented in prior manifests; no new speaker cohort was selected. The temporary shard download was deleted without extracting audio.
@@ -51,3 +51,6 @@ All audio is processed locally. No audio or transcripts from these corpora are s
 
 
 - Experiment 0038 used a further FLEURS vi_vn train cohort from 60 speakers, excluding speakers/files in prior FLEURS train manifests and exact normalized texts in candidate 0008's fit manifest. The cohort and its labels were used only for the registered frozen comparison; no audio, transcript, or per-item output is in the public release. See experiment 0038.
+
+
+- Experiment 0040 pinned revision `70bb2e84b976b7e960aa89f1c648e09c59f894dd` and evaluated all 857 official vi_vn test utterances from 347 speaker IDs. The source archive matched its SHA-256; only aggregate metrics and integrity hashes are published. Audio, metadata, transcript-bearing manifests, and per-item hypotheses remain local. The split is spent for candidate 0008.

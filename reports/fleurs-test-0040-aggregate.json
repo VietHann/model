@@ -1,0 +1,60 @@
+{
+  "experiment_id": "0040-frozen-0008-fleurs-official-test",
+  "dataset": "google/fleurs vi_vn official test",
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "license": "CC-BY-4.0",
+  "source_integrity": {
+    "test_tsv_sha256": "eb744c2be5f677b49c35527d428a4f647294bd0f67abd790c296e91efaaffb93",
+    "archive_sha256": "b359261216ef14b8eea159abce794e270c2a0be903218cf1e1e8f7c7c1565b5c",
+    "audio_files": 857,
+    "audio_collection_sha256_sorted_filename_and_file_sha256": "9248ceb3bfe4aa074907ea22a40cc5d2a9b4ac1df37c6293f7b5ac908ead7786",
+    "local_manifest_sha256": "df7ad0ca502cf7b17cd2a73e249e9e3f3ef431246ba20c7ff30d59d45decdc18"
+  },
+  "sample": {
+    "utterances": 857,
+    "speaker_clusters": 347,
+    "audio_seconds": 10813.68
+  },
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "parent": {
+    "WER": 0.08828981924918894,
+    "CER": 0.06007745176708649,
+    "substitutions": 1341,
+    "deletions": 124,
+    "insertions": 821
+  },
+  "candidate_0008": {
+    "WER": 0.08879190483547042,
+    "CER": 0.05883892125737013,
+    "substitutions": 1351,
+    "deletions": 94,
+    "insertions": 854
+  },
+  "delta_candidate_minus_parent": {
+    "WER": 0.000502085586281481,
+    "WER_95pct_speaker_cluster_CI": [
+      -0.0005339513130222823,
+      0.0016209333088313834
+    ],
+    "CER": -0.001238530509716361,
+    "CER_95pct_speaker_cluster_CI": [
+      -0.0019035183079395231,
+      -0.0005758881567947837
+    ],
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 20261129
+  },
+  "changed_hypotheses": 143,
+  "limitations": [
+    "Complete official FLEURS test used once; do not tune on this split.",
+    "This is the same read-speech source as prior FLEURS experiments, not new-domain evidence.",
+    "Pretraining overlap is unknown.",
+    "WER point estimate is slightly worse while CER improves; candidate remains provisional."
+  ],
+  "retention": "Audio, TSV, transcript-bearing manifest, and per-item hypotheses remain local; only this aggregate report and source hashes are released.",
+  "frozen_models": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate_checkpoint_sha256": "ec58032507e20ead3a0c80ee9337d5d98eb2ee8d42ce9e64eff09c8074416937",
+    "patch_sha256": "b4c6f93509e4f6984b8c035345098890e32c7ffbd8a3c0be95e9ceb55299f194"
+  }
+}
