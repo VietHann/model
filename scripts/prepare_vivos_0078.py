@@ -107,7 +107,7 @@ def main() -> None:
             download_verified(filename, parquet_path)
             parquet = pq.ParquetFile(parquet_path)
             columns = set(parquet.schema.names)
-            required = {"speaker_id", "path", "sentence", "audio"}
+            required = {"speaker_id", "path", "sentence", "bytes"}
             if not required <= columns:
                 raise RuntimeError(f"unexpected VIVOS schema in {filename}: {sorted(columns)}")
             metadata = parquet.read(columns=["speaker_id", "path", "sentence"]).to_pylist()
@@ -138,13 +138,15 @@ def main() -> None:
                     if index in selected
                 ]
                 if local_rows:
-                    audio_rows = parquet.read_row_group(row_group, columns=["audio"])
-                    values = audio_rows.column("audio").to_pylist()
+                    audio_rows = parquet.read_row_group(row_group, columns=["bytes"])
+                    values = audio_rows.column("bytes").to_pylist()
                     for index in local_rows:
                         payload = values[index - row_base]
-                        if not payload or not payload.get("bytes"):
+                        if isinstance(payload, dict):
+                            payload = payload.get("bytes")
+                        if not payload:
                             raise RuntimeError(f"missing audio payload at {filename} row {index}")
-                        audio_blobs[(filename, index)] = payload["bytes"]
+                        audio_blobs[(filename, index)] = payload
                 row_base += row_count
 
         if len(audio_blobs) != len(candidates):

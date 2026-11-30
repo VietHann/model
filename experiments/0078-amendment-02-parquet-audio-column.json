@@ -1,0 +1,9 @@
+{
+  "experiment_id": "0078-frozen-0064-vivos-previously-unseen-train-speakers",
+  "amendment": "02-parquet-audio-column-adaptation",
+  "recorded_utc_date": "2026-11-30",
+  "status": "recorded before reading any selected-speaker row values or extracting audio",
+  "reason": "After both full-file hashes and byte lengths matched amendment 01, the preparation script inspected Parquet schema metadata and found the pinned mirror stores audio as a top-level binary `bytes` column alongside `speaker_id`, `path`, and `sentence`, rather than an `audio` struct. It stopped at the schema check before reading any row values or audio payloads.",
+  "implementation_change": "Update `scripts/prepare_vivos_0078.py` to require the observed top-level `bytes` column, read only `bytes` values for preregistered selected rows, and continue verifying each extracted WAV SHA-256 and format.",
+  "design_impact": "No source revision, shard hashes, fixed speakers, all-rows selection rule, model artifact, decoding, metrics, bootstrap, or interpretation changed. No Parquet row values or audio were read before this amendment. The official test shard was not accessed."
+}
