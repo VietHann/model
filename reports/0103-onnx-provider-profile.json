@@ -1,0 +1,532 @@
+{
+  "experiment": "0103",
+  "preregistration": "experiments/0103-onnx-provider-profile-preregistration.json",
+  "runtime": {
+    "onnxruntime": "1.28.0",
+    "device": "GPU",
+    "available_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "synthetic_inputs_only": true,
+  "graphs": {
+    "encoder_fp32": {
+      "path_sha256": "96b3c83c9c39afc4421f8fd2914d26b53ae837e56788a7bd5aece61580937c36",
+      "selected_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "warmup_runs": 1,
+      "profiled_runs": 10,
+      "providers": {
+        "CUDAExecutionProvider": {
+          "node_events": 34067,
+          "unique_nodes": 3097,
+          "profiled_node_duration_us": 1319099.0,
+          "mean_node_duration_us_per_run": 131909.9,
+          "top_ops_by_profiled_duration": [
+            {
+              "op": "Conv",
+              "events": 418,
+              "duration_us": 648275.0
+            },
+            {
+              "op": "MatMul",
+              "events": 4070,
+              "duration_us": 161833.0
+            },
+            {
+              "op": "Add",
+              "events": 6171,
+              "duration_us": 87148.0
+            },
+            {
+              "op": "Sub",
+              "events": 3421,
+              "duration_us": 84255.0
+            },
+            {
+              "op": "Transpose",
+              "events": 2497,
+              "duration_us": 42609.0
+            },
+            {
+              "op": "Slice",
+              "events": 2211,
+              "duration_us": 39335.0
+            },
+            {
+              "op": "Mul",
+              "events": 2475,
+              "duration_us": 35477.0
+            },
+            {
+              "op": "Where",
+              "events": 1408,
+              "duration_us": 29878.0
+            },
+            {
+              "op": "Reshape",
+              "events": 2420,
+              "duration_us": 21216.0
+            },
+            {
+              "op": "Shape",
+              "events": 2783,
+              "duration_us": 20049.0
+            }
+          ]
+        },
+        "CPUExecutionProvider": {
+          "node_events": 15873,
+          "unique_nodes": 1443,
+          "profiled_node_duration_us": 123930.0,
+          "mean_node_duration_us_per_run": 12393.0,
+          "top_ops_by_profiled_duration": [
+            {
+              "op": "Gather",
+              "events": 4708,
+              "duration_us": 36236.0
+            },
+            {
+              "op": "Unsqueeze",
+              "events": 4411,
+              "duration_us": 31314.0
+            },
+            {
+              "op": "Concat",
+              "events": 2585,
+              "duration_us": 23910.0
+            },
+            {
+              "op": "Mul",
+              "events": 1606,
+              "duration_us": 12508.0
+            },
+            {
+              "op": "Add",
+              "events": 726,
+              "duration_us": 5476.0
+            },
+            {
+              "op": "Sub",
+              "events": 715,
+              "duration_us": 5126.0
+            },
+            {
+              "op": "Div",
+              "events": 660,
+              "duration_us": 4996.0
+            },
+            {
+              "op": "Where",
+              "events": 132,
+              "duration_us": 1808.0
+            },
+            {
+              "op": "Equal",
+              "events": 132,
+              "duration_us": 1067.0
+            },
+            {
+              "op": "Reshape",
+              "events": 132,
+              "duration_us": 893.0
+            }
+          ]
+        }
+      }
+    },
+    "decoder_fp32": {
+      "path_sha256": "ea584ee86d6f74191f934f8b950013adcb2c33483785aa8b1b44fff3a7b30069",
+      "selected_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "warmup_runs": 1,
+      "profiled_runs": 10,
+      "providers": {
+        "CUDAExecutionProvider": {
+          "node_events": 132,
+          "unique_nodes": 12,
+          "profiled_node_duration_us": 21105.0,
+          "mean_node_duration_us_per_run": 2110.5,
+          "top_ops_by_profiled_duration": [
+            {
+              "op": "Gemm",
+              "events": 11,
+              "duration_us": 16974.0
+            },
+            {
+              "op": "Conv",
+              "events": 11,
+              "duration_us": 1360.0
+            },
+            {
+              "op": "Gather",
+              "events": 11,
+              "duration_us": 643.0
+            },
+            {
+              "op": "Clip",
+              "events": 11,
+              "duration_us": 620.0
+            },
+            {
+              "op": "Transpose",
+              "events": 22,
+              "duration_us": 467.0
+            },
+            {
+              "op": "GreaterOrEqual",
+              "events": 11,
+              "duration_us": 244.0
+            },
+            {
+              "op": "Cast",
+              "events": 11,
+              "duration_us": 243.0
+            },
+            {
+              "op": "Relu",
+              "events": 11,
+              "duration_us": 171.0
+            },
+            {
+              "op": "Mul",
+              "events": 11,
+              "duration_us": 161.0
+            },
+            {
+              "op": "Squeeze",
+              "events": 11,
+              "duration_us": 119.0
+            }
+          ]
+        }
+      }
+    },
+    "joiner_fp32": {
+      "path_sha256": "d146a1cff4a0060d7031e5eb91295773661bc52c356c952dd1e2759e60ffa94d",
+      "selected_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "warmup_runs": 1,
+      "profiled_runs": 10,
+      "providers": {
+        "CUDAExecutionProvider": {
+          "node_events": 33,
+          "unique_nodes": 3,
+          "profiled_node_duration_us": 9794.0,
+          "mean_node_duration_us_per_run": 979.4,
+          "top_ops_by_profiled_duration": [
+            {
+              "op": "Gemm",
+              "events": 11,
+              "duration_us": 9441.0
+            },
+            {
+              "op": "Add",
+              "events": 11,
+              "duration_us": 213.0
+            },
+            {
+              "op": "Tanh",
+              "events": 11,
+              "duration_us": 140.0
+            }
+          ]
+        }
+      }
+    },
+    "encoder_int8": {
+      "path_sha256": "b528768939c7711a889be81a718ea7f2ee50d0d2d384d53f399e15b44bd9408c",
+      "selected_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "warmup_runs": 1,
+      "profiled_runs": 10,
+      "providers": {
+        "CUDAExecutionProvider": {
+          "node_events": 49445,
+          "unique_nodes": 4495,
+          "profiled_node_duration_us": 945885.0,
+          "mean_node_duration_us_per_run": 94588.5,
+          "top_ops_by_profiled_duration": [
+            {
+              "op": "Mul",
+              "events": 8855,
+              "duration_us": 158265.0
+            },
+            {
+              "op": "MemcpyFromHost",
+              "events": 6094,
+              "duration_us": 125025.0
+            },
+            {
+              "op": "Add",
+              "events": 6171,
+              "duration_us": 115202.0
+            },
+            {
+              "op": "Cast",
+              "events": 3201,
+              "duration_us": 62402.0
+            },
+            {
+              "op": "Sub",
+              "events": 3421,
+              "duration_us": 59313.0
+            },
+            {
+              "op": "MemcpyToHost",
+              "events": 2904,
+              "duration_us": 50761.0
+            },
+            {
+              "op": "Transpose",
+              "events": 2497,
+              "duration_us": 49569.0
+            },
+            {
+              "op": "Slice",
+              "events": 2211,
+              "duration_us": 47157.0
+            },
+            {
+              "op": "Conv",
+              "events": 418,
+              "duration_us": 38770.0
+            },
+            {
+              "op": "MatMul",
+              "events": 880,
+              "duration_us": 35906.0
+            }
+          ]
+        },
+        "CPUExecutionProvider": {
+          "node_events": 21967,
+          "unique_nodes": 1997,
+          "profiled_node_duration_us": 393725.0,
+          "mean_node_duration_us_per_run": 39372.5,
+          "top_ops_by_profiled_duration": [
+            {
+              "op": "MatMulInteger",
+              "events": 3190,
+              "duration_us": 178299.0
+            },
+            {
+              "op": "DynamicQuantizeLinear",
+              "events": 2904,
+              "duration_us": 52759.0
+            },
+            {
+              "op": "Gather",
+              "events": 4708,
+              "duration_us": 48777.0
+            },
+            {
+              "op": "Unsqueeze",
+              "events": 4411,
+              "duration_us": 39283.0
+            },
+            {
+              "op": "Concat",
+              "events": 2585,
+              "duration_us": 31137.0
+            },
+            {
+              "op": "Mul",
+              "events": 1606,
+              "duration_us": 16353.0
+            },
+            {
+              "op": "Add",
+              "events": 726,
+              "duration_us": 7969.0
+            },
+            {
+              "op": "Sub",
+              "events": 715,
+              "duration_us": 6834.0
+            },
+            {
+              "op": "Div",
+              "events": 660,
+              "duration_us": 6422.0
+            },
+            {
+              "op": "Where",
+              "events": 132,
+              "duration_us": 2244.0
+            }
+          ]
+        }
+      }
+    },
+    "decoder_int8": {
+      "path_sha256": "e0a156b5454722a524230f9e35d5d928cfcdd3723437b418e5bd5e04f1c3a101",
+      "selected_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "warmup_runs": 1,
+      "profiled_runs": 10,
+      "providers": {
+        "CUDAExecutionProvider": {
+          "node_events": 209,
+          "unique_nodes": 19,
+          "profiled_node_duration_us": 6232.0,
+          "mean_node_duration_us_per_run": 623.2,
+          "top_ops_by_profiled_duration": [
+            {
+              "op": "DequantizeLinear",
+              "events": 11,
+              "duration_us": 1873.0
+            },
+            {
+              "op": "Conv",
+              "events": 11,
+              "duration_us": 1318.0
+            },
+            {
+              "op": "Mul",
+              "events": 33,
+              "duration_us": 518.0
+            },
+            {
+              "op": "Transpose",
+              "events": 22,
+              "duration_us": 402.0
+            },
+            {
+              "op": "Cast",
+              "events": 22,
+              "duration_us": 397.0
+            },
+            {
+              "op": "MemcpyFromHost",
+              "events": 22,
+              "duration_us": 322.0
+            },
+            {
+              "op": "Add",
+              "events": 11,
+              "duration_us": 251.0
+            },
+            {
+              "op": "GreaterOrEqual",
+              "events": 11,
+              "duration_us": 246.0
+            },
+            {
+              "op": "Gather",
+              "events": 11,
+              "duration_us": 213.0
+            },
+            {
+              "op": "MemcpyToHost",
+              "events": 11,
+              "duration_us": 192.0
+            }
+          ]
+        },
+        "CPUExecutionProvider": {
+          "node_events": 22,
+          "unique_nodes": 2,
+          "profiled_node_duration_us": 431.0,
+          "mean_node_duration_us_per_run": 43.1,
+          "top_ops_by_profiled_duration": [
+            {
+              "op": "MatMulInteger",
+              "events": 11,
+              "duration_us": 291.0
+            },
+            {
+              "op": "DynamicQuantizeLinear",
+              "events": 11,
+              "duration_us": 140.0
+            }
+          ]
+        }
+      }
+    },
+    "joiner_int8": {
+      "path_sha256": "12636559d135315f002a1e1b477077d415e888477378db0fd450aee5b21ac551",
+      "selected_providers": [
+        "CUDAExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "warmup_runs": 1,
+      "profiled_runs": 10,
+      "providers": {
+        "CUDAExecutionProvider": {
+          "node_events": 99,
+          "unique_nodes": 9,
+          "profiled_node_duration_us": 1797.0,
+          "mean_node_duration_us_per_run": 179.7,
+          "top_ops_by_profiled_duration": [
+            {
+              "op": "Add",
+              "events": 22,
+              "duration_us": 471.0
+            },
+            {
+              "op": "Mul",
+              "events": 22,
+              "duration_us": 406.0
+            },
+            {
+              "op": "MemcpyFromHost",
+              "events": 22,
+              "duration_us": 320.0
+            },
+            {
+              "op": "Tanh",
+              "events": 11,
+              "duration_us": 226.0
+            },
+            {
+              "op": "MemcpyToHost",
+              "events": 11,
+              "duration_us": 190.0
+            },
+            {
+              "op": "Cast",
+              "events": 11,
+              "duration_us": 184.0
+            }
+          ]
+        },
+        "CPUExecutionProvider": {
+          "node_events": 22,
+          "unique_nodes": 2,
+          "profiled_node_duration_us": 584.0,
+          "mean_node_duration_us_per_run": 58.4,
+          "top_ops_by_profiled_duration": [
+            {
+              "op": "MatMulInteger",
+              "events": 11,
+              "duration_us": 427.0
+            },
+            {
+              "op": "DynamicQuantizeLinear",
+              "events": 11,
+              "duration_us": 157.0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "ORT Python 1.28.0 was used because 1.28.2 is not available from the configured package index; Sherpa uses 1.28.2. Provider placement may differ slightly across this patch-version change.",
+    "Synthetic single-call profiling diagnoses node placement and host-side node duration; it is not an end-to-end ASR latency measurement.",
+    "No audio, references, or hypotheses were read or retained."
+  ]
+}
