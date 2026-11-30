@@ -318,6 +318,8 @@ def main():
         parser.error("--ilme-scale requires --decoding-method fast_beam_search")
     if not math.isfinite(args.ilme_scale):
         parser.error("--ilme-scale must be finite")
+    if not math.isfinite(args.fast_beam):
+        parser.error("--fast-beam must be finite")
     if args.decoding_method == "fast_beam_search" and min(args.fast_beam, args.max_contexts, args.max_states) <= 0:
         parser.error("fast_beam_search requires positive --fast-beam, --max-contexts, and --max-states")
 
@@ -534,6 +536,15 @@ def main():
     opts.mel_opts.high_freq = -400
     fbank = kaldifeat.Fbank(opts)
 
+    fast_beam_search_one_best = None
+    decoding_graph = None
+    if args.decoding_method == "fast_beam_search":
+        from pruned_transducer_stateless2.beam_search import (
+            fast_beam_search_one_best,
+        )
+
+        decoding_graph = k2.trivial_graph(params.vocab_size - 1, device=device)
+
     # Transcribe each audio file
     with torch.no_grad():
         for audio_path in args.audio:
@@ -577,11 +588,6 @@ def main():
                     beam=args.beam_size,
                 )
             else:
-                from pruned_transducer_stateless2.beam_search import (
-                    fast_beam_search_one_best,
-                )
-
-                decoding_graph = k2.trivial_graph(params.vocab_size - 1, device=device)
                 hyp_tokens = fast_beam_search_one_best(
                     model=model,
                     decoding_graph=decoding_graph,

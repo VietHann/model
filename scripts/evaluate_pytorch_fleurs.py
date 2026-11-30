@@ -31,6 +31,8 @@ def main():
         p.error('--ilme-scale requires --decoding-method fast_beam_search')
     if not math.isfinite(a.ilme_scale):
         p.error('--ilme-scale must be finite')
+    if not math.isfinite(a.fast_beam):
+        p.error('--fast-beam must be finite')
     if a.decoding_method == 'fast_beam_search' and min(a.fast_beam,a.max_contexts,a.max_states) <= 0:
         p.error('fast_beam_search requires positive --fast-beam, --max-contexts, and --max-states')
     entries=[]
