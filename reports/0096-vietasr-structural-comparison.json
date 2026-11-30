@@ -1,0 +1,32 @@
+{
+  "parent_checkpoint": {
+    "parameter_count": 69651511,
+    "path_basename": "model.pt",
+    "sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "tensor_count": 745
+  },
+  "reference": "zzasdf/viet_iter3_pseudo_label",
+  "reference_checkpoint": {
+    "parameter_count": 68625511,
+    "path_basename": "vietasr-e827-epoch-12-avg-8.pt",
+    "sha256": "b81cf36432463fed2b3615dfec955fa54f64eed45981729c35d8ccde98ddeef2",
+    "tensor_count": 743
+  },
+  "reference_revision": "e827965a37aab92a4455566fac49c0e80a23afef",
+  "scope": "Structural comparison only; no audio, transcripts, decoding, or benchmark metrics were used.",
+  "tensor_structure": {
+    "parent_only_names": [
+      "ctc_output.1.bias",
+      "ctc_output.1.weight"
+    ],
+    "reference_only_names": [],
+    "shape_mismatches": [],
+    "shared_names_with_identical_shapes": 743,
+    "shared_tensor_names": 743
+  },
+  "tokenizer": {
+    "identical_files": true,
+    "parent_tokens_sha256": "f536d03c2e95ebd2930cf0abec88e823bd17d3c1933da7ae6a82db3b80605e15",
+    "reference_tokens_sha256": "f536d03c2e95ebd2930cf0abec88e823bd17d3c1933da7ae6a82db3b80605e15"
+  }
+}

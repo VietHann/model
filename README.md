@@ -21,6 +21,7 @@ The full candidate 0064 evidence summary includes its later FOSD, Speech-MASSIVE
 - `scripts/`: research and evaluation code.
 - `vendor/gipformer/`: upstream PyTorch inference entry point and upstream project README.
 - `docs/`: baseline, data provenance, findings, roadmap, and methods.
+- `docs/MODEL_AUDIT_0096_VIETASR.md`: structural comparison of the public VietASR Iteration 3 checkpoint with the local inference model.
 
 ## Reproduce the candidate checkpoint
 
