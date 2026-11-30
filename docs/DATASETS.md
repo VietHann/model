@@ -105,3 +105,7 @@ The author MultiMed card and ACL 2025 statistics list 3,437 Vietnamese test item
 ## Additional source candidate screened in audit 0090
 
 - **ViVoice-34:** The Hugging Face card advertises CC BY 4.0 and shows a 381-row metadata/audio preview with speaker and province fields. Its Croissant metadata instead declares Apache-2.0 and says the combined package includes VoxVietnam (CC BY-NC 4.0), ViMD (CC BY-NC-ND 4.0), ViSEC, VietMed, custom recordings, and 500 synthetic speakers. The 29.5 GB package was not accessed. The conflicting license declarations, unclear file-level lineage/rights, and mixed human/web/TTS content mean this is not cleared for evaluation. See [audit 0090](DATASET_AUDIT_0090.md).
+
+## PhoASR source audit (0091)
+
+- **PhoASR:** The 2026 paper reports a 502.67-hour aggregate with a 15.37-hour test assembled from eleven existing Vietnamese corpora under mixed terms. Most transcript filtering compares supplied references to ASR output; only 20 examples per source were manually checked in the paper. The official Qualcomm repository publishes the processing pipeline, not the merged test audio/manifest. Its test mixture includes VIVOS, FOSD, and VietMed-L, sources used in other project evaluations, but exact item overlap has not been checked. Do not treat the aggregate as an independent test; assess any original source and split separately. See [audit 0091](DATASET_AUDIT_0091.md).
