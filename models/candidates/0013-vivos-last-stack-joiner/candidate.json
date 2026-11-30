@@ -1,0 +1,24 @@
+{
+  "candidate_id": "0013-vivos-last-stack-joiner",
+  "status": "experimental, unvalidated; not recommended as default",
+  "model_type": "Gipformer 1.5 68M Vietnamese RNN-T",
+  "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+  "checkpoint_sha256": "2d16eef65669ee4beaa899f6268ccb24c93d8165f3bfc69ccc083b88389a5c26",
+  "config": "config.json",
+  "tokenizer": "bpe.model",
+  "tokens": "tokens.txt",
+  "training_source": "VIVOS train split, subset of 3,000 utterances from 12 speakers",
+  "training_data_license": "CC BY-NC-SA 4.0; academic-purpose use only",
+  "training_method": {
+    "scope": "last encoder stack and joiner",
+    "trainable_parameters": 5377076,
+    "epochs": 1,
+    "optimizer": "AdamW",
+    "learning_rate": 0.00003,
+    "weight_decay": 0.00001,
+    "seed": 20261130,
+    "loss": "token-normalized simple RNN-T + 0.1 * pruned RNN-T; prune_range=5"
+  },
+  "evaluation": "No ASR evaluation of this checkpoint is recorded. Do not infer quality from training loss or from evaluations of other candidates.",
+  "usage": "Non-commercial research only; see README.md for VIVOS attribution and terms."
+}

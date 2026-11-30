@@ -15,6 +15,7 @@ The full candidate 0064 evidence summary includes its later FOSD, Speech-MASSIVE
 ## Contents
 
 - `models/candidates/0008-gradient-joiner-bias-lr002/`: full PyTorch checkpoint, tokenizer, config, and candidate metadata.
+- `models/candidates/0013-vivos-last-stack-joiner/`: experimental VIVOS fine-tune with checkpoint metadata and separate CC BY-NC-SA 4.0 terms; it has no ASR evaluation and is not recommended as default.
 - `patches/` and `artifacts/candidates/`: compact candidate patches and research variants.
 - `experiments/`: preregistrations and aggregate experiment records. These do not include source audio, transcripts, or per-utterance hypotheses.
 - `reports/`: selected aggregate-only diagnostics and paired analysis.
@@ -62,7 +63,7 @@ The verifier checks the recorded checkpoint hash and confirms that only `joiner.
 
 ## Data and usage notes
 
-No third-party audio, transcripts, or per-item outputs are included. FLEURS, VIVOS, DNU-ViSpeech, VietMed, VietSuperSpeech, and Speech-MASSIVE retain their own terms and limitations; read [`docs/DATASETS.md`](docs/DATASETS.md). The DNU-ViSpeech metadata review (0076) found too little verified validation coverage to support checkpoint selection, so no DNU adaptation was run. VietSuperSpeech comparison is against model-generated pseudo-labels, with non-commercial and provenance caveats. Speech-MASSIVE experiment 0048 is preregistered on its public validation split under CC-BY-NC-SA-4.0; its separate test split will not be accessed. Dataset access and use must follow each source's terms.
+No third-party audio, transcripts, or per-item outputs are included. FLEURS, VIVOS, DNU-ViSpeech, VietMed, VietSuperSpeech, and Speech-MASSIVE retain their own terms and limitations; read [`docs/DATASETS.md`](docs/DATASETS.md). Candidate 0013 was fine-tuned using VIVOS and is separately distributed for non-commercial academic research under CC BY-NC-SA 4.0; its model card documents attribution and limitations. The DNU-ViSpeech metadata review (0076) found too little verified validation coverage to support checkpoint selection, so no DNU adaptation was run. VietSuperSpeech comparison is against model-generated pseudo-labels, with non-commercial and provenance caveats. Speech-MASSIVE experiment 0048 is preregistered on its public validation split under CC-BY-NC-SA-4.0; its separate test split will not be accessed. Dataset access and use must follow each source's terms.
 
 ## License
 
@@ -78,6 +79,8 @@ Read-only analysis 0073 found that the centered 0008 and 0064 bias patches have 
 
 Experiment 0074 independently re-materialized candidate 0064 from the parent and patch: the checkpoint SHA-256 matched the registered hash and only the intended bias tensor changed. This verifies the released artifact, not its accuracy. See [`reports/0074-materialization-verification.json`](reports/0074-materialization-verification.json).
 
+Candidate 0013 is now included as an experimental VIVOS fine-tune. It used 3,000 utterances from 12 training speakers for one epoch, but has no ASR evaluation; do not treat it as a validated candidate or replace the parent. Its artifact has separate CC BY-NC-SA 4.0 terms because it was trained on VIVOS. See [`models/candidates/0013-vivos-last-stack-joiner/README.md`](models/candidates/0013-vivos-last-stack-joiner/README.md).
+
 Experiment 0075 compared frozen 0064 with the parent on all 857 utterances in the official FLEURS vi_vn test split. CER decreased by 0.117 pp (95% paired speaker-cluster CI [−0.180, −0.054]); WER increased by 0.054 pp (CI [−0.046, +0.160]). The rerun parent metrics exactly matched 0040. This split was already evaluated for 0008, so 0075 is a reused-corpus diagnostic rather than an untouched replication. Keep the parent default and 0064 provisional. See the [reproduction notes](scripts/0075-eval-notes.md), [`experiments/0075-frozen-0064-fleurs-test-results.json`](experiments/0075-frozen-0064-fleurs-test-results.json), [`reports/fleurs-0075-aggregate.json`](reports/fleurs-0075-aggregate.json), and the [execution provenance amendment](experiments/0075-amendment-02-execution-provenance.json).
 
 Experiment 0078 compared frozen candidate 0064 with the parent on all 2,579 utterances from 11 previously unused VIVOS train speakers. CER changed by −0.0053 percentage points (95% speaker-cluster CI [−0.0261, +0.0113]); WER changed by +0.0076 pp (CI [−0.0198, +0.0326]). Both intervals include zero. This is a small, mixed diagnostic on prepared read speech within a corpus already studied, not an untouched replication. No test data were accessed; the parent remains the default and 0064 provisional. See the [0078 preregistration](experiments/0078-preregistration-frozen-0064-vivos-fresh-speakers.json), [results](experiments/0078-frozen-0064-vivos-fresh-speakers-results.json), and [aggregate report](reports/vivos-0078-aggregate.json).
@@ -87,3 +90,5 @@ Dataset audit 0079 reviewed new conversational/noisy Vietnamese sources. VLSP AS
 Follow-up dataset audit 0080 found VinBigdata announced a community release of 100 hours, including about 80 hours of spontaneous speech with manual transcripts. The owner announcement does not state a specific license or evaluation rights, and third-party mirrors show conflicting license tags. No data were downloaded; do not use it until the owner terms are clear. See [`docs/DATASET_AUDIT_0080.md`](docs/DATASET_AUDIT_0080.md).
 
 Dataset audit 0081 reviewed DataHive conversational audio and IARPA Babel Vietnamese. DataHive’s CC BY sample has no reference transcripts; Babel is technically suitable but access is controlled by LDC license agreements and fees. Neither was accessed. See [`docs/DATASET_AUDIT_0081.md`](docs/DATASET_AUDIT_0081.md).
+
+Dataset audit 0105 reviewed Shaip's Vietnamese catalog metadata. Public pages conflict on aggregate inventory (577.9 h / 803+ speakers versus 7,700 h), and one general-conversation listing calls the telephonic dialogue “synthetic.” No independent held-out test clusters, transcript QA, or aggregate-score publication terms are documented. It is not eligible on current public evidence; no samples or recordings were accessed. See [`docs/DATASET_AUDIT_0105.md`](docs/DATASET_AUDIT_0105.md).

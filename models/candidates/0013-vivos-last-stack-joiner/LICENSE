@@ -1,0 +1,5 @@
+This candidate checkpoint is distributed for non-commercial research under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International license (CC BY-NC-SA 4.0):
+
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Attribution: VIVOS Vietnamese Speech Corpus for ASR, by Hieu-Thi Luong and Hai-Quan Vu (HCMUS / AILAB), https://zenodo.org/records/7068130. The checkpoint is a fine-tuned model based on the MIT-licensed Gipformer 1.5 68M checkpoint; see the repository's top-level LICENSE and the candidate README.
