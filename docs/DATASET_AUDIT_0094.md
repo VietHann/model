@@ -11,6 +11,10 @@ The Hub lists CC BY 4.0 in dataset metadata, but its card says the source materi
 
 The paper reports a two-annotator review of 500 utterances, with Cohen's kappa of 0.65 for the reviewed transcription/code-switch labels. It also reports manual alignment checks. This is useful quality evidence, but it does not establish uniformly verified references for every test row. The card's field list includes transcript, topic, source video, and segment times, but no stable speaker ID. The paper says its ordinary splits preserve speaker and topic diversity, but does not say speakers or source videos are disjoint across train, validation, and test. The dedicated hard split is designed for rare code-switched terms, not unseen speakers.
 
+### Follow-up: benchmark exposure
+
+The paper's test results expose the 1,615-utterance Test split and 658-utterance Hard split, reporting WER, CER, code-switched-term WER, and non-code-switched WER for seven ASR systems. It also reports multiple fine-tuning and contextualization results on those same splits. The published test and hard references are therefore already used for model comparison and adaptation research, and should not be treated as untouched evidence in this project. This reinforces audit 0094's existing exclusion; it does not change the source-rights or split-independence questions.
+
 This project already spent the official VietMed test split in experiment 0035. ViMedCSS is also built from online medical video, and the retained VietMed manifest does not contain original video IDs. Exact source overlap therefore cannot currently be ruled out. ViMedCSS is medical/code-switch speech; its card does not establish that examples are multi-party conversation, so it does not fill the project's conversational-speech gap.
 
 ## Decision
