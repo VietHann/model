@@ -1,0 +1,16 @@
+{
+  "amendment_id": "0089-amendment-02",
+  "date": "2026-11-30",
+  "status": "preflight_completed_before_cohort_materialization",
+  "finding": "The corrected decoder had not yet been executed when the first preregistration was written. A required non-study public-dev preflight has now confirmed strict checkpoint loading, a matching 2,000-piece token-table/SentencePiece/model vocabulary with blank ID 0, k2 graph construction, successful fast-beam decoding at ILME scale 0, and exact output parity with the pre-amendment wrapper at scale 0. Parity was confirmed on CPU and GPU; the registered PyTorch FLEURS runner also completed one GPU dev item and matched the prior wrapper.",
+  "scope_and_limits": "This was implementation verification only on two public FLEURS vi_vn dev items. No nonzero ILME scale was run, no WER/CER result is retained or used, and no registered discovery/confirmation sample was selected, materialized, or scored. The checkpoint, registered scales, cohorts, selection rule, metrics, uncertainty procedure, and interpretation are unchanged.",
+  "runtime_note": "The GPU preflight used a temporary kaldifeat build from source for the installed Python 3.13 / PyTorch 2.11 / CUDA 13 stack because the published CUDA wheel list did not include this combination. It used a clean extraction of the already-pinned Icefall commit because the available external workspace checkout was missing a tracked symlink. No repository runtime files or checkpoint weights were modified.",
+  "evidence": "reports/0089-nonstudy-scale-zero-preflight.json",
+  "references": {
+    "corrected_decoder_wrapper_sha256": "d7e96a31ec29ce91db6c9b6a9a762769c991b92811b5f8467cfc37b57a9da5ec",
+    "pre_amendment_decoder_wrapper_sha256": "03f895ef966900850cac63f283dd8abaa8e5662f5fe84b0472a56cb61737fd6c",
+    "inference_runner_sha256": "d72b176563101ad5e9dd1bf22c213b3ea7f92395b8a01ee1e03560a7bd041b0a",
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "icefall_revision": "380850824ac01049cedcc6cd667fdbc6fd372496"
+  }
+}

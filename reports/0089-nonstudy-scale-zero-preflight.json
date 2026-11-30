@@ -1,0 +1,55 @@
+{
+  "preflight_id": "0089-amendment-02",
+  "date": "2026-11-30",
+  "status": "passed_before_cohort_materialization",
+  "purpose": "Implementation-only fast-beam scale-zero preflight on public FLEURS vi_vn dev audio. This is not part of either registered train cohort and is not an accuracy result.",
+  "checks": {
+    "checkpoint_strict_load": true,
+    "k2_graph_construction_and_decode": true,
+    "blank_id_zero_and_vocab_match_across_token_table_sentencepiece_and_model_config": true,
+    "nonempty_hypothesis": true,
+    "corrected_vs_pre_amendment_wrapper_scale_zero_parity": true,
+    "cpu_vs_gpu_output_parity": true,
+    "registered_evaluation_runner_scale_zero": true
+  },
+  "sample_evidence": [
+    {
+      "audio_sha256": "78515e2900ce5e7aed546f649cf8a6baf2b181045d29c7ed558ba51b0262eaab",
+      "hypothesis_sha256": "278d71b6df35586a8bad15e6902eed28a99933837a903ffcf06aa35e9d0fe030",
+      "parity": "Corrected and pre-amendment wrappers returned the same scale-zero hypothesis on CPU and GPU; corrected CPU and GPU outputs also matched."
+    },
+    {
+      "audio_sha256": "f916557fbb8c5a06bb98d33dbad47fa4dd6f9a05cadfb5243f3c592694ceeb1e",
+      "hypothesis_sha256": "e41116ee17ecccd9bcad5c50ccd662aa8f0a9bb409fc319ca41f82f568957c61",
+      "parity": "The registered PyTorch FLEURS runner and the pre-amendment wrapper returned the same scale-zero hypothesis on GPU."
+    }
+  ],
+  "frozen_artifacts": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "corrected_decoder_wrapper_sha256": "d7e96a31ec29ce91db6c9b6a9a762769c991b92811b5f8467cfc37b57a9da5ec",
+    "pre_amendment_decoder_wrapper_sha256": "03f895ef966900850cac63f283dd8abaa8e5662f5fe84b0472a56cb61737fd6c",
+    "inference_runner_sha256": "d72b176563101ad5e9dd1bf22c213b3ea7f92395b8a01ee1e03560a7bd041b0a",
+    "icefall_revision": "380850824ac01049cedcc6cd667fdbc6fd372496",
+    "token_table_sha256": "f536d03c2e95ebd2930cf0abec88e823bd17d3c1933da7ae6a82db3b80605e15",
+    "sentencepiece_model_sha256": "289dbb44527c13c419ae3a4d8ce6a349f01a97f8777e69934a77e3692d2f10db",
+    "model_config_sha256": "c14c8b1b7f54c329eb7a96f0729f4c4ae3687b91b65a4816b7386e34fc6192c2"
+  },
+  "runtime": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "torchaudio": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "k2": "1.24.4.dev20261124+cuda13.0.torch2.11.0",
+    "kaldifeat": "1.25.5.dev20261130+cuda13.0.torch2.11.0",
+    "kaldifeat_source_commit": "d4820ddf5f8e850b1a3da8f8042a94be5461882a",
+    "kaldifeat_wheel_sha256": "57fd712317d11e288da2fa4086175ab53d92732da56d879274cfff5258c59f0c",
+    "sentencepiece": "0.2.2"
+  },
+  "boundaries": [
+    "Only scale 0 was decoded; nonzero ILME scoring and any accuracy benefit remain unverified.",
+    "No discovery or confirmation cohort was selected or materialized, and no registered-scale inference was run.",
+    "No transcript, audio, per-item metric, or hypothesis was retained in this report; the hashes are for parity verification only.",
+    "The workspace Icefall checkout lacked a tracked symlink, so the preflight used a clean temporary extraction of the exact pinned Icefall revision without modifying the workspace checkout."
+  ]
+}

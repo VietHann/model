@@ -54,6 +54,9 @@
     "uncertainty": "20,000 paired bootstrap replicates resampling speaker clusters with replacement; seed 20261130; percentile 95% confidence intervals.",
     "interpretation": "Confirmation is a single same-source FLEURS read-speech comparison. Pretraining overlap is unknown. No claim about conversational, noisy, regional, or general Vietnamese speech. Keep the official FLEURS test untouched."
   },
-  "amendments": ["experiments/0089-amendment-01-nonblank-ilme-correction.json"],
+  "amendments": [
+    "experiments/0089-amendment-01-nonblank-ilme-correction.json",
+    "experiments/0089-amendment-02-nonstudy-scale-zero-preflight.json"
+  ],
   "retention": "Keep audio, transcript-bearing manifests, references, hypotheses, and per-item outputs local under FLEURS CC-BY-4.0 attribution requirements. Publish protocol, selection/inference/analysis code, pinned hashes, and aggregate-only results."
 }
