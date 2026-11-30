@@ -26,6 +26,10 @@ INT8 greedy vs modified beam changes normalized WER by only +0.010 percentage po
 
 ## Reproducibility artifacts
 
+### Matched runtime-only rerun (experiment 0102)
+
+The corrected matched-device timing run measured the three greedy paths over two passes of the same 361 FLEURS dev clips. ONNX FP32 had 143 ms median latency and 0.0126 aggregate RTF; PyTorch FP32 had 172 ms and 0.0151; ONNX INT8 had 378 ms and 0.0332. The INT8 path was 2.64× slower than ONNX FP32 in this T4 setup. All ONNX runs explicitly selected CUDA, but operator-level profiling was not done, so the cause is unknown. This adds runtime evidence only; no hypotheses were saved and no accuracy metric was computed. See [experiment 0102](INFERENCE_LATENCY_0102.md) and its [aggregate report](../reports/0102-inference-latency.json).
+
 - `reports/fleurs-dev-fp32-greedy-cuda.json`
 - `reports/fleurs-dev-int8-greedy-cuda.json`
 - `reports/fleurs-dev-int8-beam.json`

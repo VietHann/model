@@ -1,0 +1,76 @@
+{
+  "experiment": "0102",
+  "preregistration": "experiments/0102-inference-latency-preregistration.json",
+  "amendment": "experiments/0102-amendment-01-icefall-runtime-path.json",
+  "attempt_history": {
+    "pre_amendment_onnx_passes_discarded": 2,
+    "pre_amendment_outputs_saved": false,
+    "reported_passes_per_arm": 2
+  },
+  "dataset": {
+    "id": "google/fleurs",
+    "config": "vi_vn",
+    "split": "dev",
+    "rows": 361,
+    "speakers": 149,
+    "audio_seconds": 4299.54,
+    "tsv_sha256": "c9bc17cede9765b1c75cb7a608f7066cb6bb6f8245cc75d721a5217a5dffb414",
+    "archive_sha256": "8821a394c99069409b3ce7bb5cd14b10b709f2ee2fea16f42b4701e1cc9ef673",
+    "sorted_filename_list_sha256": "86265b7f3c25b5ebbd37ddc06038164bbeb86bc8f6df4d8a58838998053f4301",
+    "hypotheses_saved": false,
+    "accuracy_computed": false
+  },
+  "checkpoint_hashes_verified": true,
+  "icefall": {
+    "revision": "380850824ac01049cedcc6cd667fdbc6fd372496",
+    "scaling_py_sha256": "57fb71f4f29fb3321a2eaa72642fcfb0caab95c810bc68337f6bbbfceb766e1d"
+  },
+  "runtime": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "torch_cuda": "13.0",
+    "sherpa_onnx": "2.0.3+cuda13.cudnn9.onnxruntime1.28.2",
+    "gpu": "Tesla T4",
+    "gpu_index": 0,
+    "driver": "580.178.04",
+    "onnx_provider": "cuda"
+  },
+  "arms": {
+    "onnx_fp32": {
+      "items_per_arm": 722,
+      "total_audio_seconds_per_arm": 8599.08,
+      "mean_latency_seconds": 0.1499303872340614,
+      "median_latency_seconds": 0.14327054650038917,
+      "p90_latency_seconds": 0.20073224470015702,
+      "p95_latency_seconds": 0.23154427265144428,
+      "aggregate_rtf": 0.01258852570077175,
+      "median_item_rtf": 0.012787511322414135
+    },
+    "onnx_int8": {
+      "items_per_arm": 722,
+      "total_audio_seconds_per_arm": 8599.08,
+      "mean_latency_seconds": 0.39535808714545384,
+      "median_latency_seconds": 0.3776060435002364,
+      "p90_latency_seconds": 0.5523932326987051,
+      "p95_latency_seconds": 0.63605782495124,
+      "aggregate_rtf": 0.03319524169085736,
+      "median_item_rtf": 0.03356319776700693
+    },
+    "pytorch_fp32": {
+      "items_per_arm": 722,
+      "total_audio_seconds_per_arm": 8599.08,
+      "mean_latency_seconds": 0.1798164381467747,
+      "median_latency_seconds": 0.17217922799954977,
+      "p90_latency_seconds": 0.23382908240018876,
+      "p95_latency_seconds": 0.2597709051496167,
+      "aggregate_rtf": 0.015097832366017217,
+      "median_item_rtf": 0.015452263711987956
+    }
+  },
+  "limitations": [
+    "Runtime-only measurement; hypotheses were discarded and no accuracy metric was computed.",
+    "Uses an already familiar public dev split; it provides no new quality or generalization evidence.",
+    "Single-machine timing is descriptive and excludes model/process startup.",
+    "CUDA was explicitly selected for ONNX, but per-operator provider profiling was not performed; the INT8 slowdown's cause is undetermined."
+  ]
+}

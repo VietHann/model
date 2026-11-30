@@ -233,6 +233,12 @@ def main() -> None:
     summary = {
         "experiment": "0102",
         "preregistration": "experiments/0102-inference-latency-preregistration.json",
+        "amendment": "experiments/0102-amendment-01-icefall-runtime-path.json",
+        "attempt_history": {
+            "pre_amendment_onnx_passes_discarded": 2,
+            "pre_amendment_outputs_saved": False,
+            "reported_passes_per_arm": 2,
+        },
         "dataset": {"id": expected["id"], "config": expected["config"], "split": expected["split"],
                     "rows": len(paths), "speakers": expected["speakers"], "audio_seconds": sum(durations),
                     "tsv_sha256": sha256_file(tsv), "archive_sha256": sha256_file(archive),
