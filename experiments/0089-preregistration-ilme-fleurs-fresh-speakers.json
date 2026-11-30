@@ -1,0 +1,52 @@
+{
+  "experiment_id": "0089-ilme-fleurs-fresh-speaker-discovery-confirmation",
+  "registered_utc_date": "2026-11-30",
+  "status": "preregistered_before_sample_selection_and_inference",
+  "question": "Can zero-encoder internal-LM subtraction at a frozen scale improve character error rate over uncorrected fast beam search on fresh FLEURS vi_vn train speakers?",
+  "hypothesis": "A modest positive ILME scale may reduce CER by correcting text-prior effects, with uncertain WER impact. This tests only a same-source read-speech cohort and cannot establish cross-domain robustness.",
+  "source": {
+    "dataset": "google/fleurs vi_vn train",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "license": "CC-BY-4.0",
+    "metadata_path": "data/vi_vn/train.tsv",
+    "metadata_sha256": "c714df11001942e0d3b1a00c0928828b30beb2e6331786032f7bf75d8ff88563",
+    "audio_archive_bytes": 1607278457,
+    "audio_archive_sha256": "016a568afc1909cfaf9efb1a2fc2f1d3311e646d9b52d05dc2e84ac0c17c34ce"
+  },
+  "frozen_model": {
+    "checkpoint": "parent checkpoint; no candidate patches",
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "precision": "FP32",
+    "runtime": "repository's pinned Gipformer/Icefall inference setup; record exact runtime revision and dependency inventory before inference"
+  },
+  "decoding": {
+    "method": "fast_beam_search",
+    "beam": 20,
+    "max_contexts": 8,
+    "max_states": 64,
+    "temperature": 1.0,
+    "blank_penalty": 0.0,
+    "ilme_scales": [0.0, 0.05, 0.1, 0.2, 0.4],
+    "controls": "Same checkpoint, audio preprocessing, graph, beam limits, normalization, and runtime for every scale; scale 0 is the paired baseline. No external language model. Confirm graph/token IDs and scale-zero behavior on a non-study public dev sample before opening these cohorts. If implementation checks fail, stop without changing this protocol."
+  },
+  "sample_selection": {
+    "cohorts": {
+      "discovery": {"speakers": 200, "utterances": 400, "utterances_per_speaker": 2},
+      "confirmation": {"speakers": 200, "utterances": 400, "utterances_per_speaker": 2}
+    },
+    "eligibility": "FLEURS vi_vn train only. Exclude every speaker ID, filename, and normalized reference found in any of the ten pinned prior FLEURS train manifests in prepare_ilme_0089.py. Do not inspect audio or model output during selection. The two cohorts must also be mutually disjoint on speakers, filenames, and normalized references.",
+    "selection_seed": "20261130-ilme-0089-v1",
+    "speaker_order": "Sort eligible speakers by SHA256 of UTF-8 string 0089|20261130-ilme-0089-v1|speaker_id. Select first 200 for discovery and next 200 for confirmation.",
+    "utterance_order": "Within each selected speaker sort by SHA256 of UTF-8 string 0089|20261130-ilme-0089-v1|cohort|utterance|filename; choose first two.",
+    "failure_rule": "Stop before extracting audio or inference if either cohort cannot be filled or any cross-cohort/prior overlap is found. Do not relax exclusions or reduce targets."
+  },
+  "analysis": {
+    "discovery_selection_rule": "For each nonzero scale compute paired speaker-cluster bootstrap 95% percentile CI for WER delta (scale minus 0). Eligible scales must have upper CI <= +0.10 absolute WER percentage points. Among eligible scales choose lowest point-estimate CER; tie-break toward the smaller scale. If none qualify, freeze scale 0. No other scale/threshold selection.",
+    "confirmation": "Run scale 0 and the single frozen selected scale once on the confirmation cohort. No further tuning or replacement selection.",
+    "primary_metric": "CER delta in percentage points, selected scale minus scale 0, using lowercase, punctuation stripped, whitespace collapsed, digits preserved.",
+    "secondary_metrics": ["WER delta (Vietnamese whitespace-token WER approximates syllable error rate)", "S/D/I counts", "changed hypotheses", "real-time factor"],
+    "uncertainty": "20,000 paired bootstrap replicates resampling speaker clusters with replacement; seed 20261130; percentile 95% confidence intervals.",
+    "interpretation": "Confirmation is a single same-source FLEURS read-speech comparison. Pretraining overlap is unknown. No claim about conversational, noisy, regional, or general Vietnamese speech. Keep the official FLEURS test untouched."
+  },
+  "retention": "Keep audio, transcript-bearing manifests, references, hypotheses, and per-item outputs local under FLEURS CC-BY-4.0 attribution requirements. Publish protocol, selection/inference/analysis code, pinned hashes, and aggregate-only results."
+}

@@ -48,6 +48,12 @@ python scripts/evaluate_pytorch_fleurs.py \
 
 This runner defaults to the FLEURS dev split. It is suitable for implementation checks only; it does not by itself provide fresh or independent evidence, and spent evaluation splits must remain excluded from tuning.
 
+## Experiment 0089 preregistration
+
+Experiment 0089 preregisters a scale sweep on two FLEURS vi_vn train cohorts: discovery and confirmation, each 400 utterances from 200 speakers, with two utterances per speaker. Selection excludes speaker IDs, filenames, and normalized references from ten hash-pinned prior FLEURS train manifests, and the cohorts must also be mutually disjoint. The selector pins the source metadata and audio archive hashes. Its metadata-only precursor inventory found enough eligible speakers, but the new seed's sample has not been materialized or inspected.
+
+The parent checkpoint remains frozen. The preregistered comparison uses fast beam search (beam 20, max contexts 8, max states 64) and ILME scales 0, 0.05, 0.1, 0.2, and 0.4. Scale selection is limited to discovery under the registered WER guardrail; the single selected scale is compared with scale zero once on confirmation. Before materializing or scoring either cohort, implementation checks on a non-study public dev sample must establish graph/token compatibility and scale-zero behavior. No audio has been extracted and no scores exist. This is only a same-source read-speech study plan; pretraining overlap is unknown, and the official FLEURS test remains excluded. See [`experiments/0089-preregistration-ilme-fleurs-fresh-speakers.json`](../experiments/0089-preregistration-ilme-fleurs-fresh-speakers.json) and [`scripts/prepare_ilme_0089.py`](../scripts/prepare_ilme_0089.py).
+
 ## References
 
 - Zhou, Zheng, Schlüter, and Ney. 2021. [On Language Model Integration for RNN Transducer based Speech Recognition](https://arxiv.org/abs/2110.06841).
