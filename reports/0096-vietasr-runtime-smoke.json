@@ -1,0 +1,45 @@
+{
+  "audio": {
+    "channels": 1,
+    "frames": 16000,
+    "generation": "1.0 s, 220 Hz sine (amplitude 0.08) plus seeded Gaussian noise (seed 20261130, amplitude 0.01); not corpus audio",
+    "sample_rate": 16000,
+    "sha256": "06387c5c12ef92811078909d8207386b0e3f5503c79fedbd6e4af509966639fb",
+    "subtype": "PCM_16"
+  },
+  "audio_generator": {
+    "path": "scripts/make_synthetic_smoke_audio_0096.py",
+    "sha256": "bbe040f574aa496b4b6f205621205d3e22c37aa3c9d83a16687c888802fc7a7c"
+  },
+  "experiment": "0096 synthetic runtime smoke",
+  "inference_code_sha256": "e6ebbe73b0afdc9f05950c3b5c563951d88223162ae5f6c5eb86dbf2eb77410a",
+  "interpretation": "Runtime compatibility only. Synthetic output and timing do not measure Vietnamese ASR accuracy or model performance.",
+  "runs": [
+    {
+      "checkpoint_sha256": "b81cf36432463fed2b3615dfec955fa54f64eed45981729c35d8ccde98ddeef2",
+      "greedy_decode": "passed",
+      "name": "VietASR Iteration 3",
+      "reference_revision": "e827965a37aab92a4455566fac49c0e80a23afef",
+      "strict_load": "passed",
+      "unused_ctc_tensors": "absent",
+      "wall_seconds": 1.657
+    },
+    {
+      "checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+      "greedy_decode": "passed",
+      "name": "Gipformer 1.5 parent",
+      "strict_load": "passed; two unused CTC tensors excluded",
+      "unused_ctc_tensors": "both present",
+      "wall_seconds": 1.759
+    }
+  ],
+  "runtime": {
+    "device": "cpu",
+    "icefall_commit": "380850824ac01049cedcc6cd667fdbc6fd372496",
+    "k2": "1.24.4.dev20261124+cuda13.0.torch2.11.0",
+    "kaldifeat": "1.25.5.dev20260626+cpu.torch2.11.0",
+    "python": "3.13",
+    "torch": "2.11.0+cu130"
+  },
+  "scope": "Strict checkpoint loading and a single greedy decode of a locally generated synthetic signal; no corpus audio, references, or accuracy metric."
+}

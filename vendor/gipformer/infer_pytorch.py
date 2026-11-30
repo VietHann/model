@@ -461,11 +461,22 @@ def main():
     )
     checkpoint_state = checkpoint["model"] if isinstance(checkpoint, dict) and "model" in checkpoint else checkpoint
     unused_auxiliary_keys = {"ctc_output.1.weight", "ctc_output.1.bias"}
-    removed_auxiliary = {k: checkpoint_state.pop(k) for k in list(checkpoint_state) if k in unused_auxiliary_keys}
-    if set(removed_auxiliary) != unused_auxiliary_keys:
-        raise RuntimeError(f"Expected the known unused auxiliary CTC tensors, found {sorted(removed_auxiliary)}")
+    present_auxiliary_keys = set(checkpoint_state) & unused_auxiliary_keys
+    if present_auxiliary_keys not in (set(), unused_auxiliary_keys):
+        raise RuntimeError(
+            "Expected either both or neither unused auxiliary CTC tensors; "
+            f"found {sorted(present_auxiliary_keys)}"
+        )
+    removed_auxiliary = {
+        k: checkpoint_state.pop(k)
+        for k in list(checkpoint_state)
+        if k in unused_auxiliary_keys
+    }
     incompat = model.load_state_dict(checkpoint_state, strict=True)
-    print(f"Strict state-dict load passed; explicitly excluded unused auxiliary CTC tensors: {sorted(removed_auxiliary)}")
+    print(
+        "Strict state-dict load passed; unused auxiliary CTC tensors present: "
+        f"{sorted(removed_auxiliary)}"
+    )
     if args.joiner_bias_patch:
         patch = torch.load(args.joiner_bias_patch, map_location="cpu", weights_only=True)
         bias = model.joiner.output_linear.bias
