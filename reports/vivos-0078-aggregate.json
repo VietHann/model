@@ -1,0 +1,60 @@
+{
+  "experiment_id": "0078-frozen-0064-vivos-previously-unseen-train-speakers",
+  "status": "diagnostic; no promotion or default change",
+  "dataset": "VIVOS v1.0 train; preregistered 11-speaker cohort",
+  "utterances": 2579,
+  "speaker_clusters": 11,
+  "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+  "parent": {
+    "WER": 0.03146012084019925,
+    "CER": 0.018892904899974843,
+    "substitutions": 1001,
+    "deletions": 382,
+    "insertions": 278
+  },
+  "candidate_0064": {
+    "WER": 0.03153588272060912,
+    "CER": 0.018839946512028173,
+    "substitutions": 1015,
+    "deletions": 363,
+    "insertions": 287
+  },
+  "candidate_minus_parent": {
+    "WER": 7.576188040987059e-05,
+    "WER_95pct_CI": [
+      -0.00019802993879606648,
+      0.0003261212577439992
+    ],
+    "CER": -5.29583879466701e-05,
+    "CER_95pct_CI": [
+      -0.00026071481712893927,
+      0.00011329142922412748
+    ],
+    "probability_candidate_lower_WER": 0.2529
+  },
+  "changed_hypotheses": 70,
+  "speaker_CER_direction_counts": {
+    "candidate_lower_CER": 5,
+    "equal_CER": 1,
+    "candidate_higher_CER": 5
+  },
+  "bootstrap": {
+    "unit": "speaker cluster",
+    "replicates": 20000,
+    "seed": 20261130,
+    "delta_candidate_minus_parent": {
+      "WER": 7.576188040987059e-05,
+      "WER_95pct_CI": [
+        -0.00019802993879606648,
+        0.0003261212577439992
+      ],
+      "CER": -5.29583879466701e-05,
+      "CER_95pct_CI": [
+        -0.00026071481712893927,
+        0.00011329142922412748
+      ],
+      "probability_candidate_lower_WER": 0.2529
+    }
+  },
+  "privacy_scope": "aggregate only; no utterance IDs, speaker IDs, references, or hypotheses"
+}

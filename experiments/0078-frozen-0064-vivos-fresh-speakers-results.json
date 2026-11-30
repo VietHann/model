@@ -1,0 +1,88 @@
+{
+  "experiment_id": "0078-frozen-0064-vivos-previously-unseen-train-speakers",
+  "status": "completed preregistered diagnostic; parent remains default; no candidate promotion or tuning",
+  "preregistration": "experiments/0078-preregistration-frozen-0064-vivos-fresh-speakers.json",
+  "amendments": [
+    "experiments/0078-amendment-01-source-sha256-correction.json",
+    "experiments/0078-amendment-02-parquet-audio-column.json",
+    "experiments/0078-amendment-03-nested-arrow-schema.json"
+  ],
+  "source": {
+    "dataset": "AILAB/HCMUS VIVOS v1.0 via Hugging Face mirror duymanh1606/vietnamese_asr",
+    "revision": "851c7ed399625a22da0ddf4037c76fed830c30fe",
+    "split": "train only; shards 00001 and 00002",
+    "shards": [
+      {
+        "path": "data/train-00001-of-00003.parquet",
+        "bytes": 616772234,
+        "sha256": "f38a20005797e566b2a21730be4e0de8be7cce0417d9830bb04a8a00ccc3a891"
+      },
+      {
+        "path": "data/train-00002-of-00003.parquet",
+        "bytes": 656491530,
+        "sha256": "77c7dd6dabaaf7e07700feafe6c14971ab925dd6026968d71af7b291d85c05ac"
+      }
+    ],
+    "utterances": 2579,
+    "speaker_clusters": 11,
+    "speaker_utterance_counts": [110, 300, 244, 153, 214, 220, 300, 262, 292, 184, 300],
+    "manifest_sha256": "fa3c8f045c245648d5920aa4ea6fde54a389efd4ce5cc4190ac82dc740a81bb3",
+    "test_shard_accessed": false,
+    "audio_retention": "Audio, transcript-bearing manifest, and item-level inference JSON were kept local under /tmp and are not included in this repository."
+  },
+  "artifacts": {
+    "parent_checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "candidate_0064_checkpoint_sha256": "6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff",
+    "candidate_0064_patch": "artifacts/candidates/0064-joiner-output-bias.pt",
+    "candidate_0064_patch_sha256": "8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a"
+  },
+  "execution": {
+    "decoder": "PyTorch FP32 greedy search",
+    "device": "Tesla T4",
+    "python": "3.13.16",
+    "pytorch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "parent_inference_seconds": 390.9150800704956,
+    "candidate_inference_seconds": 369.19323801994324,
+    "preparation_script_sha256": "6ef3c71e35682afc58325e05b934d9261e20fd302ccfd1885eab268b45915e02",
+    "evaluation_wrapper_sha256": "054c10cc834118466c93746c3e6e109c34b55cbe462871f8290a41227486c693",
+    "upstream_inference_script_sha256": "9e8c92bfa6bcf024f01d143a3dc10221523949c5a62d54134b7375dd6dc9e457",
+    "aggregate_analyzer_sha256": "0b49053b1c656ad1c7e5a6a22c90f4ba7ed2f0b882bc4206f979e8fd1ac46315"
+  },
+  "metrics": {
+    "normalization": "lowercase; remove ASCII and registered Unicode punctuation; collapse whitespace; preserve digits",
+    "parent": {
+      "WER": 0.03146012084019925,
+      "CER": 0.018892904899974843,
+      "substitutions": 1001,
+      "deletions": 382,
+      "insertions": 278
+    },
+    "candidate_0064": {
+      "WER": 0.03153588272060912,
+      "CER": 0.018839946512028173,
+      "substitutions": 1015,
+      "deletions": 363,
+      "insertions": 287
+    },
+    "candidate_minus_parent_percentage_points": {
+      "CER": -0.00529583879466701,
+      "CER_95pct_speaker_cluster_CI": [-0.02607148171289394, 0.011329142922412748],
+      "WER": 0.007576188040987059,
+      "WER_95pct_speaker_cluster_CI": [-0.019802993879606648, 0.03261212577439992]
+    },
+    "changed_hypotheses": 70,
+    "speakers_with_lower_equal_higher_candidate_CER": [5, 1, 5],
+    "bootstrap": {
+      "unit": "speaker cluster",
+      "speaker_clusters": 11,
+      "replicates": 20000,
+      "seed": 20261130,
+      "probability_candidate_lower_WER": 0.2529
+    }
+  },
+  "interpretation": "Both 95% intervals include zero. The candidate's CER point estimate is lower by 0.0053 percentage points and WER is higher by 0.0076 percentage points; these small mixed estimates do not resolve a difference. This is a new-speaker cohort within an already studied, prepared-read-speech corpus, not an untouched corpus replication. Pretraining overlap is unknown. Do not use it for tuning or promotion; the immutable parent remains the default.",
+  "aggregate_report": "reports/vivos-0078-aggregate.json",
+  "analysis_script": "scripts/analyze_vivos_0078.py",
+  "preparation_script": "scripts/prepare_vivos_0078.py"
+}
