@@ -653,7 +653,11 @@ def main():
             trace_buffers["activations"] = {}
             trace_buffers["predictor_states"] = []
             encoder_layer_trace_buffer = {"layers": {}, "predictor_rms": []}
-            start = time.time()
+            # CUDA operations are asynchronous; synchronize on both sides of
+            # the timer so per-file latency includes completed device work.
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+            start = time.perf_counter()
 
             # Load audio, resample if needed
             wave, sr = torchaudio.load(audio_path)
@@ -707,7 +711,9 @@ def main():
             # Convert tokens to text
             text = sp.decode(hyp_tokens[0])
 
-            elapsed = time.time() - start
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+            elapsed = time.perf_counter() - start
             rtf = elapsed / audio_duration if audio_duration > 0 else 0
 
             print(f"\n  File: {audio_path}")

@@ -1,0 +1,46 @@
+{
+  "experiment": "0102",
+  "title": "Matched-device descriptive inference latency: Gipformer PyTorch FP32 vs ONNX FP32/INT8",
+  "status": "preregistered before measurement; do not interpret as an accuracy or generalization evaluation",
+  "date_utc": "2026-11-30",
+  "question": "On the same GPU and the same local audio files, how do per-utterance end-to-end latency and real-time factor compare for the native PyTorch FP32 path, ONNX FP32, and ONNX INT8?",
+  "dataset": {
+    "id": "google/fleurs",
+    "config": "vi_vn",
+    "split": "dev",
+    "license": "CC-BY-4.0",
+    "rows": 361,
+    "speakers": 149,
+    "tsv_sha256": "c9bc17cede9765b1c75cb7a608f7066cb6bb6f8245cc75d721a5217a5dffb414",
+    "audio_archive_sha256": "8821a394c99069409b3ce7bb5cd14b10b709f2ee2fea16f42b4701e1cc9ef673",
+    "sorted_filename_list_sha256": "86265b7f3c25b5ebbd37ddc06038164bbeb86bc8f6df4d8a58838998053f4301",
+    "use_constraint": "Runtime only. Do not read references, store hypotheses, compute accuracy, or use outcomes for candidate selection. Official test split is not accessed."
+  },
+  "checkpoint": {
+    "model": "G-Group AI Lab Gipformer 1.5 68M RNN-T",
+    "pytorch_model_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "onnx_encoder_fp32_sha256": "96b3c83c9c39afc4421f8fd2914d26b53ae837e56788a7bd5aece61580937c36",
+    "onnx_decoder_fp32_sha256": "ea584ee86d6f74191f934f8b950013adcb2c33483785aa8b1b44fff3a7b30069",
+    "onnx_joiner_fp32_sha256": "d146a1cff4a0060d7031e5eb91295773661bc52c356c952dd1e2759e60ffa94d",
+    "onnx_encoder_int8_sha256": "b528768939c7711a889be81a718ea7f2ee50d0d2d384d53f399e15b44bd9408c",
+    "onnx_decoder_int8_sha256": "e0a156b5454722a524230f9e35d5d928cfcdd3723437b418e5bd5e04f1c3a101",
+    "onnx_joiner_int8_sha256": "12636559d135315f002a1e1b477077d415e888477378db0fd450aee5b21ac551",
+    "bpe_model_sha256": "289dbb44527c13c419ae3a4d8ce6a349f01a97f8777e69934a77e3692d2f10db",
+    "tokens_sha256": "f536d03c2e95ebd2930cf0abec88e823bd17d3c1933da7ae6a82db3b80605e15"
+  },
+  "arms": [
+    {"name": "pytorch_fp32", "device": "cuda:0", "decoder": "greedy_search"},
+    {"name": "onnx_fp32", "provider": "cuda", "num_threads": 1, "decoder": "greedy_search"},
+    {"name": "onnx_int8", "provider": "cuda", "num_threads": 1, "decoder": "greedy_search"}
+  ],
+  "protocol": {
+    "measured_passes_per_arm": 2,
+    "arm_order": ["onnx_fp32", "onnx_int8", "pytorch_fp32", "pytorch_fp32", "onnx_int8", "onnx_fp32"],
+    "warmup_files": 10,
+    "warmup_handling": "Before each measured pass, instantiate a fresh recognizer/model and decode the first ten fixed files; discard warmup timings. Then measure all 361 files in sorted filename order.",
+    "latency_scope": "Per-file end to end: audio-file read, feature extraction, encoder and greedy decoding; excludes process/model startup. Synchronize CUDA immediately before and after PyTorch timed regions; ONNX result retrieval completes decoding before the timer stops.",
+    "metrics": ["median per-file latency", "p90 per-file latency", "p95 per-file latency", "mean per-file latency", "aggregate RTF", "median per-file RTF"],
+    "reporting": "Pool the two measured passes per arm. Store only aggregate statistics and run environment metadata; do not persist per-file timings, paths, references, or hypotheses.",
+    "interpretation": "Descriptive runtime on a single Tesla T4 only. No accuracy comparison, optimization, or broad deployment claim. If any arm cannot use the declared CUDA provider, abort and record the failure; do not substitute a CPU result."
+  }
+}
