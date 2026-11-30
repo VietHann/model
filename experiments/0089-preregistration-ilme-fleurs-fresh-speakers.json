@@ -27,7 +27,7 @@
     "temperature": 1.0,
     "blank_penalty": 0.0,
     "ilme_scales": [0.0, 0.05, 0.1, 0.2, 0.4],
-    "controls": "Same checkpoint, audio preprocessing, graph, beam limits, normalization, and runtime for every scale; scale 0 is the paired baseline. No external language model. Confirm graph/token IDs and scale-zero behavior on a non-study public dev sample before opening these cohorts. If implementation checks fail, stop without changing this protocol."
+    "controls": "Same checkpoint, audio preprocessing, graph, beam limits, normalization, and runtime for every scale; scale 0 is the paired baseline. No external language model. ILM probabilities are normalized over nonblank labels only; subtract scaled ILM log-probabilities from nonblank RNN-T scores only and leave blank scores unchanged, matching the nonblank-only ILM correction in the registered method. Confirm graph/token IDs and scale-zero behavior on a non-study public dev sample before opening these cohorts. If implementation checks fail, stop without changing this protocol."
   },
   "sample_selection": {
     "cohorts": {
@@ -44,7 +44,7 @@
     "selector": {"path": "scripts/prepare_ilme_0089.py", "sha256": "61b9baffce78aec59d1f3869f3f15d9f51cf3374c56c0fbc66c2173f9e95da9d"},
     "analysis": {"path": "scripts/analyze_ilme_0089.py", "sha256": "09bb37c820f4d44fda44440cf69d917fd7fc1c2f331a0cd0bbe5ffd31c342fe9"},
     "inference_runner": {"path": "scripts/evaluate_pytorch_fleurs.py", "sha256": "d72b176563101ad5e9dd1bf22c213b3ea7f92395b8a01ee1e03560a7bd041b0a"},
-    "decoder_wrapper": {"path": "vendor/gipformer/infer_pytorch.py", "sha256": "03f895ef966900850cac63f283dd8abaa8e5662f5fe84b0472a56cb61737fd6c"}
+    "decoder_wrapper": {"path": "vendor/gipformer/infer_pytorch.py", "sha256": "d7e96a31ec29ce91db6c9b6a9a762769c991b92811b5f8467cfc37b57a9da5ec"}
   },
   "analysis": {
     "discovery_selection_rule": "For each nonzero scale compute paired speaker-cluster bootstrap 95% percentile CI for WER delta (scale minus 0). Eligible scales must have upper CI <= +0.10 absolute WER percentage points. Among eligible scales choose lowest point-estimate CER; tie-break toward the smaller scale. If none qualify, freeze scale 0. No other scale/threshold selection.",
@@ -54,5 +54,6 @@
     "uncertainty": "20,000 paired bootstrap replicates resampling speaker clusters with replacement; seed 20261130; percentile 95% confidence intervals.",
     "interpretation": "Confirmation is a single same-source FLEURS read-speech comparison. Pretraining overlap is unknown. No claim about conversational, noisy, regional, or general Vietnamese speech. Keep the official FLEURS test untouched."
   },
+  "amendments": ["experiments/0089-amendment-01-nonblank-ilme-correction.json"],
   "retention": "Keep audio, transcript-bearing manifests, references, hypotheses, and per-item outputs local under FLEURS CC-BY-4.0 attribution requirements. Publish protocol, selection/inference/analysis code, pinned hashes, and aggregate-only results."
 }

@@ -1,0 +1,14 @@
+{
+  "amendment_id": "0089-amendment-01",
+  "date": "2026-11-30",
+  "status": "recorded_before_cohort_materialization_or_inference",
+  "finding": "A static audit found that the referenced Icefall fast_beam_search implementation computes a full-vocabulary ILM softmax and subtracts its log probabilities from all RNN-T symbols, including blank. Zhou et al. (2021), equations 5-7, define the ILM over nonblank labels and apply the LM/ILM ratio only at label emissions; the factor for blank is 1. The full-vocabulary subtraction changes blank scores and does not implement that formulation.",
+  "change": "The repository inference wrapper now uses a project-local fast-beam routine that retains the full-vocabulary RNN-T posterior, normalizes ILM logits over nonblank labels only, subtracts scaled ILM log probabilities from nonblank scores only, and leaves blank scores unchanged. The registered scales, cohorts, checkpoint, beam limits, selection rule, metrics, and uncertainty procedure are unchanged. Runtime compatibility and scale-zero behavior remain mandatory preflight checks on non-study public dev audio.",
+  "unaffected_status": "No cohort was selected or materialized, and no inference or scores were produced before this correction.",
+  "superseded_decoder_wrapper_sha256": "03f895ef966900850cac63f283dd8abaa8e5662f5fe84b0472a56cb61737fd6c",
+  "corrected_decoder_wrapper": {
+    "path": "vendor/gipformer/infer_pytorch.py",
+    "sha256": "d7e96a31ec29ce91db6c9b6a9a762769c991b92811b5f8467cfc37b57a9da5ec"
+  },
+  "reference": "Zhou, Zheng, Schlüter, and Ney. 2021. On Language Model Integration for RNN Transducer based Speech Recognition. https://arxiv.org/abs/2110.06841"
+}

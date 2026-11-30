@@ -192,6 +192,96 @@ def load_model_files(version: str = DEFAULT_VERSION, model_dir: str = None) -> d
     return paths
 
 
+# The k2 stream/lattice routine below is adapted from Icefall's
+# pruned_transducer_stateless2/beam_search.py (Copyright 2021 Xiaomi Corp.);
+# see ICEFALL-LICENSE-APACHE-2.0.txt. The ILM score correction follows the
+# nonblank-only formulation in Zhou et al. (2021), rather than Icefall's
+# full-vocabulary subtraction.
+def fast_beam_search_one_best_nonblank_ilme(
+    model,
+    decoding_graph,
+    encoder_out,
+    encoder_out_lens,
+    beam,
+    max_states,
+    max_contexts,
+    k2,
+    torch,
+    one_best_decoding,
+    get_texts,
+    temperature=1.0,
+    ilme_scale=0.0,
+    blank_penalty=0.0,
+):
+    """Fast RNN-T beam search with ILM correction on labels only.
+
+    The RNN-T posterior is over labels plus blank, while the ILM is normalized
+    over nonblank labels. The correction therefore leaves blank scores intact.
+    The lattice/stream operations follow Icefall's fast beam search API.
+    """
+    if model.decoder.blank_id != 0:
+        raise ValueError(
+            f"k2 RNN-T fast search expects blank ID 0; got {model.decoder.blank_id}"
+        )
+    if not math.isfinite(ilme_scale) or ilme_scale < 0:
+        raise ValueError("ILME scale must be finite and non-negative")
+    if not math.isfinite(temperature) or temperature <= 0:
+        raise ValueError("temperature must be finite and positive")
+    if not math.isfinite(blank_penalty):
+        raise ValueError("blank penalty must be finite")
+
+    context_size = model.decoder.context_size
+    vocab_size = model.decoder.vocab_size
+    batch_size, num_frames, _ = encoder_out.shape
+    config = k2.RnntDecodingConfig(
+        vocab_size=vocab_size,
+        decoder_history_len=context_size,
+        beam=beam,
+        max_contexts=max_contexts,
+        max_states=max_states,
+    )
+    streams = k2.RnntDecodingStreams(
+        [k2.RnntDecodingStream(decoding_graph) for _ in range(batch_size)], config
+    )
+    projected_encoder = model.joiner.encoder_proj(encoder_out)
+    nonblank = torch.arange(vocab_size, device=encoder_out.device) != 0
+
+    for frame in range(num_frames):
+        shape, contexts = streams.get_contexts()
+        contexts = contexts.to(torch.int64)
+        decoder_out = model.decoder(contexts, need_pad=False)
+        decoder_out = model.joiner.decoder_proj(decoder_out)
+        current_encoder = torch.index_select(
+            projected_encoder[:, frame:frame + 1, :],
+            0,
+            shape.row_ids(1).to(torch.int64),
+        )
+        logits = model.joiner(
+            current_encoder.unsqueeze(2), decoder_out.unsqueeze(1), project_input=False
+        ).squeeze(1).squeeze(1)
+        if blank_penalty != 0:
+            logits[:, 0] -= blank_penalty
+        log_probs = (logits / temperature).log_softmax(dim=-1)
+
+        if ilme_scale != 0:
+            ilme_logits = model.joiner(
+                torch.zeros_like(current_encoder).unsqueeze(2),
+                decoder_out.unsqueeze(1),
+                project_input=False,
+            ).squeeze(1).squeeze(1)
+            ilme_label_log_probs = (
+                ilme_logits[:, nonblank] / temperature
+            ).log_softmax(dim=-1)
+            log_probs[:, nonblank] -= ilme_scale * ilme_label_log_probs
+
+        streams.advance(log_probs)
+
+    streams.terminate_and_flush_to_streams()
+    lattice = streams.format_output(encoder_out_lens.tolist())
+    best_path = one_best_decoding(lattice)
+    return get_texts(best_path)
+
+
 # ── Main ─────────────────────────────────────────────────────────────────────
 
 
@@ -212,10 +302,11 @@ def main():
     import torch
     import torchaudio
     from pruned_transducer_stateless2.beam_search import (
-        fast_beam_search_one_best,
         greedy_search_batch,
         modified_beam_search,
     )
+    from icefall.decode import one_best_decoding
+    from icefall.utils import get_texts
     from torch.nn.utils.rnn import pad_sequence
     from train import add_model_arguments, get_model, get_params
 
@@ -587,7 +678,7 @@ def main():
                     beam=args.beam_size,
                 )
             else:
-                hyp_tokens = fast_beam_search_one_best(
+                hyp_tokens = fast_beam_search_one_best_nonblank_ilme(
                     model=model,
                     decoding_graph=decoding_graph,
                     encoder_out=encoder_out,
@@ -595,6 +686,10 @@ def main():
                     beam=args.fast_beam,
                     max_contexts=args.max_contexts,
                     max_states=args.max_states,
+                    k2=k2,
+                    torch=torch,
+                    one_best_decoding=one_best_decoding,
+                    get_texts=get_texts,
                     ilme_scale=args.ilme_scale,
                 )
 
