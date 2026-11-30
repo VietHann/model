@@ -1,6 +1,6 @@
 # Evidence summary for candidate 0064
 
-**As of:** 2026-11-29
+**As of:** 2026-11-30
 
 **Candidate:** frozen `0064-larger-data-joiner-output-bias`
 
@@ -51,9 +51,11 @@ Two further frozen comparisons used cohorts previously evaluated for candidate 0
 
 Experiment 0068 also scored the complete FOSD v4 release: 25,921 mixed-source items, WER delta −0.031 pp and CER delta −0.108 pp. This corpus has no documented held-out split or speaker IDs and reports only full-corpus point estimates; audio-source and model-pretraining overlap are unknown.
 
+Experiment 0078 compared frozen 0064 on all 2,579 utterances from 11 VIVOS train speakers absent from earlier project manifests. WER delta was +0.0076 pp (95% speaker-cluster CI [−0.0198, +0.0326]); CER delta was −0.0053 pp (CI [−0.0261, +0.0113]). Both intervals include zero. This is new-speaker evidence within a corpus already studied for 0008, not an untouched corpus replication; the sample is prepared read speech and pretraining overlap is unknown. Do not use this result to tune or promote 0064.
+
 ## Reading these results
 
-Candidate 0064 has a repeated CER-favorable signal on FLEURS and smaller CER-favorable point estimates on VietMed, Speech-MASSIVE, OpenBibleTTS, and FOSD. CER is uncertain on VIVOS, DNU, and ViMD. WER is mixed: the FLEURS, VietMed, VIVOS, Speech-MASSIVE, OpenBibleTTS, and ViMD point estimates are unfavorable; DNU and FOSD are favorable, with their own important limitations. The South-region ViMD result is a narrow warning signal, not a population estimate.
+Candidate 0064 has a repeated CER-favorable signal on FLEURS and smaller CER-favorable point estimates on VietMed, Speech-MASSIVE, OpenBibleTTS, and FOSD. The new-speaker VIVOS 0078 result is close to zero for both metrics, with both intervals crossing zero; CER is also uncertain on the other VIVOS, DNU, and ViMD checks. WER is mixed: the FLEURS, VietMed, VIVOS, Speech-MASSIVE, OpenBibleTTS, and ViMD point estimates are unfavorable; DNU and FOSD are favorable, with their own important limitations. The South-region ViMD result is a narrow warning signal, not a population estimate.
 
 These corpora differ in domain, split quality, annotation, normalization, cluster count, and whether they were previously used for candidate 0008. Do not pool them or count favorable point estimates as independent votes. The evidence supports keeping 0064 as a provisional CER-focused option; it does not show that 0064 is a generally better model. Preserve the original parent as the default. Do not tune or select 0064 using any cohort listed here.
 
@@ -67,3 +69,4 @@ These corpora differ in domain, split quality, annotation, normalization, cluste
 - Patch geometry: read-only experiment 0073 in `reports/0073-bias-geometry.json`, reproducible with `scripts/analyze_bias_geometry_0064.py`; no audio, references, or evaluation outputs were used.
 - Materialization integrity: experiment 0074 in `reports/0074-materialization-verification.json`, reproducible with `scripts/verify_materialized_candidate.py` when the parent checkpoint and released patch are available.
 - Previously used official FLEURS test: experiment 0075 preregistrations, execution amendments, aggregate-only report, and `scripts/0075-eval-notes.md`.
+- New-speaker VIVOS diagnostic: experiment 0078 preregistration, amendments, `experiments/0078-frozen-0064-vivos-fresh-speakers-results.json`, and `reports/vivos-0078-aggregate.json`.
