@@ -1,0 +1,9 @@
+{
+  "experiment_id": "0078-frozen-0064-vivos-previously-unseen-train-speakers",
+  "amendment": "03-nested-arrow-schema-adaptation",
+  "recorded_utc_date": "2026-11-30",
+  "status": "recorded before rerunning preparation or reading selected-speaker payloads",
+  "reason": "The preparation attempt failed because the script treated the flattened Parquet leaf name `bytes` as a top-level Arrow column. To debug this implementation mismatch, one row group's `bytes` projection was materialized solely to inspect its Arrow schema. The projected table was empty because the field is nested; payload values were not iterated, written, decoded, or played, and no inference was run. The schema inspection established that `audio` is a top-level struct containing `bytes` and `path`.",
+  "implementation_change": "Use `schema_arrow.names` to validate top-level columns and read the selected row group's `audio` struct; extract its nested `bytes` payload for the already fixed selected row indices.",
+  "design_impact": "No source revision, shard hashes, speaker IDs, row-selection rule, model artifact, decoding, metrics, bootstrap, or interpretation changed. No selected audio payload was inspected or used in inference. The official test shard was not accessed. Amendment 02's description of a top-level bytes field is superseded by this schema finding."
+}

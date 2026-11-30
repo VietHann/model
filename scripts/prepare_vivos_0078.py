@@ -106,8 +106,10 @@ def main() -> None:
             parquet_path = temp / filename
             download_verified(filename, parquet_path)
             parquet = pq.ParquetFile(parquet_path)
-            columns = set(parquet.schema.names)
-            required = {"speaker_id", "path", "sentence", "bytes"}
+            # Use Arrow's top-level names: Parquet's flattened schema.names
+            # exposes the nested audio.bytes leaf as if it were top-level.
+            columns = set(parquet.schema_arrow.names)
+            required = {"speaker_id", "path", "sentence", "audio"}
             if not required <= columns:
                 raise RuntimeError(f"unexpected VIVOS schema in {filename}: {sorted(columns)}")
             metadata = parquet.read(columns=["speaker_id", "path", "sentence"]).to_pylist()
@@ -138,8 +140,8 @@ def main() -> None:
                     if index in selected
                 ]
                 if local_rows:
-                    audio_rows = parquet.read_row_group(row_group, columns=["bytes"])
-                    values = audio_rows.column("bytes").to_pylist()
+                    audio_rows = parquet.read_row_group(row_group, columns=["audio"])
+                    values = audio_rows.column("audio").to_pylist()
                     for index in local_rows:
                         payload = values[index - row_base]
                         if isinstance(payload, dict):
