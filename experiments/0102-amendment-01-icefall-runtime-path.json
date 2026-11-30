@@ -1,0 +1,21 @@
+{
+  "experiment": "0102",
+  "amendment": "0102-01",
+  "date_utc": "2026-11-30",
+  "status": "applied before restarting the full measurement sequence",
+  "reason": "The first PyTorch pass failed during Icefall import because the supplied runtime checkout was sparse and lacked icefall/transformer_lm/scaling.py. The failure occurred before the first utterance was decoded. The two preceding ONNX passes produced no saved output and are invalidated; all six passes will be rerun in the original registered order.",
+  "change": {
+    "icefall_source": "existing complete local source snapshot previously used for strict-load smoke inference",
+    "upstream_revision": "380850824ac01049cedcc6cd667fdbc6fd372496",
+    "scaling_py_sha256": "57fb71f4f29fb3321a2eaa72642fcfb0caab95c810bc68337f6bbbfceb766e1d",
+    "runtime_path": "/tmp/icefall-vietasr-smoke",
+    "rule": "Use this complete source snapshot for every PyTorch pass; retain all registered models, audio, device, decoder, warmups, metrics, and arm order unchanged."
+  },
+  "prior_attempt": {
+    "onnx_fp32_passes_completed": 1,
+    "onnx_int8_passes_completed": 1,
+    "pytorch_passes_completed": 0,
+    "outputs_saved": false,
+    "status": "discarded and excluded from experiment 0102 results"
+  }
+}

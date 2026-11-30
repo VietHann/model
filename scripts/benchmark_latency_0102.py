@@ -16,6 +16,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 PREREG = ROOT / "experiments" / "0102-inference-latency-preregistration.json"
+AMENDMENT = ROOT / "experiments" / "0102-amendment-01-icefall-runtime-path.json"
 
 
 def sha256_file(path: Path) -> str:
@@ -193,6 +194,11 @@ def main() -> None:
             raise ValueError(f"Model artifact hash mismatch for {key}")
 
     env = build_env(research_root)
+    amendment = json.loads(AMENDMENT.read_text(encoding="utf-8"))
+    scaling_path = icefall_dir / "icefall" / "transformer_lm" / "scaling.py"
+    scaling_hash = sha256_file(scaling_path)
+    if scaling_hash != amendment["change"]["scaling_py_sha256"]:
+        raise ValueError("Icefall scaler source hash mismatch against registered amendment")
     sherpa_site = research_root / "upstream" / "gipformer" / ".venv" / "lib" / "python3.13" / "site-packages"
     sys.path.insert(0, str(sherpa_site))
     import torch
@@ -233,6 +239,8 @@ def main() -> None:
                     "sorted_filename_list_sha256": list_hash, "hypotheses_saved": False,
                     "accuracy_computed": False},
         "checkpoint_hashes_verified": True,
+        "icefall": {"revision": amendment["change"]["upstream_revision"],
+                    "scaling_py_sha256": scaling_hash},
         "runtime": {"python": platform.python_version(), "torch": torch.__version__,
                     "torch_cuda": torch.version.cuda, "sherpa_onnx": sherpa_onnx.__version__,
                     "gpu": gpu_name, "gpu_index": 0, "driver": driver, "onnx_provider": "cuda"},
