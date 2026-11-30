@@ -9,7 +9,7 @@
     "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
     "license": "CC-BY-4.0",
     "metadata_path": "data/vi_vn/train.tsv",
-    "metadata_sha256": "c714df11001942e0d3b1a00c0928828b30beb2e6331786032f7bf75d8ff88563",
+    "metadata_sha256": "c714df11001942e0d1b3a00c0928828b30beb2e6331786032f7bf75d8ff88563",
     "audio_archive_bytes": 1607278457,
     "audio_archive_sha256": "016a568afc1909cfaf9efb1a2fc2f1d3311e646d9b52d05dc2e84ac0c17c34ce"
   },
@@ -41,7 +41,7 @@
     "failure_rule": "Stop before extracting audio or inference if either cohort cannot be filled or any cross-cohort/prior overlap is found. Do not relax exclusions or reduce targets."
   },
   "implementation_code": {
-    "selector": {"path": "scripts/prepare_ilme_0089.py", "sha256": "61b9baffce78aec59d1f3869f3f15d9f51cf3374c56c0fbc66c2173f9e95da9d"},
+    "selector": {"path": "scripts/prepare_ilme_0089.py", "sha256": "30846914459adeba853cbff1bf870ab2b7781392eaf6cdf03ad6c703a8396f60"},
     "analysis": {"path": "scripts/analyze_ilme_0089.py", "sha256": "09bb37c820f4d44fda44440cf69d917fd7fc1c2f331a0cd0bbe5ffd31c342fe9"},
     "inference_runner": {"path": "scripts/evaluate_pytorch_fleurs.py", "sha256": "d72b176563101ad5e9dd1bf22c213b3ea7f92395b8a01ee1e03560a7bd041b0a"},
     "decoder_wrapper": {"path": "vendor/gipformer/infer_pytorch.py", "sha256": "d7e96a31ec29ce91db6c9b6a9a762769c991b92811b5f8467cfc37b57a9da5ec"}
@@ -56,7 +56,8 @@
   },
   "amendments": [
     "experiments/0089-amendment-01-nonblank-ilme-correction.json",
-    "experiments/0089-amendment-02-nonstudy-scale-zero-preflight.json"
+    "experiments/0089-amendment-02-nonstudy-scale-zero-preflight.json",
+    "experiments/0089-amendment-03-correct-metadata-hash.json"
   ],
   "retention": "Keep audio, transcript-bearing manifests, references, hypotheses, and per-item outputs local under FLEURS CC-BY-4.0 attribution requirements. Publish protocol, selection/inference/analysis code, pinned hashes, and aggregate-only results."
 }
