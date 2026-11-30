@@ -53,6 +53,10 @@ All audio is processed locally. No audio or transcripts from these corpora are s
 
 - The [LREC 2026 paper](https://arxiv.org/abs/2602.12911) and [Hub card](https://huggingface.co/datasets/tensorxt/ViMedCSS) describe 15,818 audio/text rows across train, validation, test, and hard splits, with medical English/Vietnamese code-switching. The Hub sets a CC BY 4.0 metadata tag, while the card/paper describe YouTube-sourced content for research use and ask users to verify rights; the repository listing has no separate license file. The listed schema has no stable speaker ID, and standard splits are not documented as speaker- or video-disjoint. This project already spent the separate VietMed test, so possible source overlap also remains unknown. Do not use ViMedCSS as independent conversational evidence until rights, speaker/video grouping, split independence, and the 32.64 h vs 34.57 h count difference are resolved. See [audit 0094](DATASET_AUDIT_0094.md).
 
+## SEA-Spoof multilingual anti-spoofing corpus
+
+- The [paper](https://arxiv.org/abs/2509.19865) identifies VIVOS as its Vietnamese bona-fide source and pairs real speech from seven upstream corpora with synthetic spoof speech. This project already used VIVOS cohorts and its official test, so SEA-Spoof is not a fresh independent Vietnamese ASR cohort; its task is deepfake detection and some transcript rows are WhisperX backfilled. The [Hub card](https://huggingface.co/datasets/Jack-ppkdczgx/SEA-Spoof) requires author approval for non-commercial academic research, disallows redistribution/commercial use, and notes no non-infringement warranty. No request or download was made. See [audit 0095](DATASET_AUDIT_0095.md).
+
 
 - Experiment 0036 evaluated the complete official VIVOS test shard: 760 utterances, 19 speakers, 40 utterances per speaker, with zero speaker overlap against existing train manifests. Audio hashes are recorded in the manifest. The split is now spent for candidate 0008; it is not a future tuning set.
 
