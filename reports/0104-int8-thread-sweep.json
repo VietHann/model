@@ -79,5 +79,13 @@
     "Descriptive repeated latency on one Tesla T4 and one familiar public dev split.",
     "Thread setting changes multiple CPU scheduling costs and does not isolate individual operators.",
     "Hypotheses were discarded; no accuracy comparison or production recommendation is made."
-  ]
+  ],
+  "post_run_environment_audit": {
+    "collection_timing": "Read-only inspection after the sweep completed, in the same persistent container; these limits were not captured inside each timed pass.",
+    "logical_cpus_visible_to_process": 4,
+    "cpu_affinity": "0-3",
+    "cgroup_cpu_max": "400000 100000",
+    "derived_cgroup_cpu_quota_cores": 4.0,
+    "interpretation": "The 4-thread setting used the full visible CPU quota and the 8-thread setting oversubscribed it. This is relevant context, not proof that quota or oversubscription caused the measured slowdown."
+  }
 }

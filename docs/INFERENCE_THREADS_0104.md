@@ -13,6 +13,8 @@ Status: completed; runtime-only. The preregistered sweep ran two complete measur
 
 Two threads had the lowest pooled median and p95, approximately 5% and 8% below one thread. Four threads were about 50% slower at the median, and eight threads about 223% slower. This does not show that two threads are reliably better: there are only two passes per setting, and the report intentionally retains pooled aggregates rather than pass-level or per-utterance timings. Higher thread counts clearly did not improve latency in this one environment.
 
+A read-only check after the sweep, in the same persistent container, found four visible CPUs (`nproc=4`, affinity `0-3`, cgroup quota `400000/100000`, or 4 CPU cores). Thus eight threads exceeded the available CPU quota, and four threads used all of it. This is relevant context for the slow 4/8-thread measurements, but the limits were not sampled during each pass and do not prove the cause; the aggregate report records when this audit was collected.
+
 The setting is Sherpa's inference-thread count (`num_threads` in its offline model configuration; see [Sherpa-ONNX Offline ASR configuration](https://k2-fsa.github.io/sherpa/onnx/c-api/html/offline_asr.html)). This changes scheduling for all applicable runtime work, so the sweep does not isolate the CPU quantized operators identified in experiment 0103. The 0103 profile makes CPU work a reason to investigate thread count, but it does not establish that those operators alone caused the differences here.
 
 ## Limits and reproducibility
