@@ -14,7 +14,9 @@ Zeyer et al. likewise report ILM prior correction for an RNN-T transducer, but t
 
 ## Fit to this repository
 
-An ILM-correction prototype could reuse frozen Gipformer parameters and make no checkpoint change, which would cleanly separate decoding calibration from experiments 0008/0064. The viable first step is a read-only API feasibility check: confirm that the local Icefall/Gipformer decoder exposes per-token non-blank scores and a reliable way to evaluate the prediction/joiner network without acoustic context. Do not approximate the correction by subtracting the existing learned joiner bias; that is not an ILM estimate.
+The workspace's Icefall checkout (`runtime/icefall`, revision `380850824c...`) contains `pruned_transducer_stateless2/beam_search.py::fast_beam_search_one_best`, which accepts `ilme_scale` and forwards it to `fast_beam_search`. That implementation estimates ILM logits by calling the same joiner with a zero encoder vector and the current decoder output, then subtracts scaled ILM log-probabilities before advancing the RNN-T decoding streams. This is a concrete compatibility lead for the project's standard blank-inclusive joiner; it explicitly operates on the full vocabulary distribution, including blank.
+
+The vendored `vendor/gipformer/infer_pytorch.py` wrapper does not expose that helper: it imports only `greedy_search_batch` and `modified_beam_search`, and its CLI currently offers just those methods. The Icefall helper also requires an explicit decoding graph plus beam/state/context limits. A wrapper-level implementation could keep the checkpoint fixed and expose an ILME scale, but first verify the exact model/vocabulary contract and graph construction used for this Gipformer checkpoint. Do not approximate the correction by subtracting the existing learned joiner bias; that is not an ILM estimate.
 
 If the API supports it, a small preregistered development sweep would need to:
 
@@ -26,7 +28,7 @@ If the API supports it, a small preregistered development sweep would need to:
 
 ## Go/no-go
 
-This is a research direction, not an experimental result. The literature supports the mechanism for RNN-T LM integration in other languages/domains, but does not establish that Gipformer's current encoder/prediction/joiner implementation permits a faithful ILM estimate, nor that a suitable untouched target-domain corpus is available. Next code action should be a read-only decoder API inspection only; implement no score changes until the blank handling, LM source, data split, and preregistered comparison are specified.
+This is a research direction with a plausible implementation path, not an experimental result. The Icefall helper establishes that a zero-encoder ILM calculation exists in the local RNN-T runtime, but does not prove the wrapper's model-specific graph/vocabulary compatibility or accuracy benefit. Next code action should be a small decoder integration behind an explicit non-default flag, first checked for scale-zero parity and finite score behavior on a known public dev sample. Only after that should a preregistered scale sweep proceed, and it still needs an untouched speaker cohort; existing spent test splits remain excluded.
 
 ## References
 
@@ -34,3 +36,5 @@ This is a research direction, not an experimental result. The literature support
 - Zeyer, Merboldt, Michel, Schlüter, and Ney. 2021. [Librispeech Transducer Model with Internal Language Model Prior Correction](https://www.isca-archive.org/interspeech_2021/zeyer21_interspeech.html), Interspeech 2021, doi:10.21437/Interspeech.2021-1510.
 - Unni, Mittal, Jyothi, and Sarawagi. 2023. [Improving RNN-Transducers with Acoustic LookAhead](https://www.isca-archive.org/interspeech_2023/unni23_interspeech.html), Interspeech 2023.
 - Project history: [`docs/ROADMAP.md`](ROADMAP.md), experiments 0008, 0009, 0010, 0012, 0052, 0064 and analysis 0073.
+- Local implementation evidence: `runtime/icefall/egs/librispeech/ASR/pruned_transducer_stateless2/beam_search.py` (`fast_beam_search_one_best`, `fast_beam_search`; workspace checkout revision `380850824c01049cedcc6cd667fdbc6fd372496`).
+- Current model inference wrapper: `vendor/gipformer/infer_pytorch.py` (`from beam_search import greedy_search_batch, modified_beam_search`).
