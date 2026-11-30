@@ -84,8 +84,9 @@ def paired_summary(reference: list[dict], candidate: list[dict]) -> dict:
     total = counts.sum(axis=0)
 
     def deltas(sampled: np.ndarray) -> tuple[float, float]:
-        wer_delta = sampled[:, 4].sum(axis=1) / sampled[:, 5].sum(axis=1) - sampled[:, 0].sum(axis=1) / sampled[:, 1].sum(axis=1)
-        cer_delta = sampled[:, 6].sum(axis=1) / sampled[:, 7].sum(axis=1) - sampled[:, 2].sum(axis=1) / sampled[:, 3].sum(axis=1)
+        aggregate = sampled.sum(axis=1)
+        wer_delta = aggregate[:, 4] / aggregate[:, 5] - aggregate[:, 0] / aggregate[:, 1]
+        cer_delta = aggregate[:, 6] / aggregate[:, 7] - aggregate[:, 2] / aggregate[:, 3]
         return wer_delta, cer_delta
 
     rng = np.random.default_rng(BOOTSTRAP_SEED)

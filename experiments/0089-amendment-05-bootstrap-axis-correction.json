@@ -1,0 +1,13 @@
+{
+  "amendment_id": "0089-amendment-05",
+  "date": "2026-11-30",
+  "status": "recorded_after_discovery_runs_before_scale_selection_and_confirmation_inference",
+  "finding": "The first amendment to the analysis routine corrected the point-estimate input dimensions but left a second axis error: the paired-summary function selected indices along the speaker axis instead of the metric-count axis. The second analysis invocation stopped before writing a selection result or running a valid bootstrap. No confirmation inference has been run.",
+  "change": "For each bootstrap resample, sum the sampled speaker clusters along the speaker axis, then read the eight registered paired metric counts from the metric axis. Apply the same reduction to aggregate totals. This implements the already registered speaker-cluster bootstrap and paired WER/CER deltas; it does not change normalization, error-count definitions, replicate count, seed, confidence interval, WER guardrail, or selection tie-break.",
+  "updated_analysis": {
+    "path": "scripts/analyze_ilme_0089.py",
+    "sha256": "a4d2ecc123be1d63d03aedc9a7a5e9fd19f294205614b73ea63c8b3bf3fdc4e3"
+  },
+  "discovery_runs": "All five registered scales remain complete on the same selected cohort; per-item outputs remain local.",
+  "confirmation_status": "not run"
+}
