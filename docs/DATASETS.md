@@ -101,3 +101,7 @@ Four small test-only releases cover technology (508 items), education (495), fin
 ## MultiMed Vietnamese test and VietMed overlap (source audit 0067)
 
 The author MultiMed card and ACL 2025 statistics list 3,437 Vietnamese test items over 6.02 hours. The current VietMed test already used in experiment 0065 has 3,437 items and 21,680 seconds (6.02 hours). This exact count/duration match and shared author project strongly suggest the same or overlapping test split; row-level audio hashes were not checked. Do not treat MultiMed's Vietnamese test as new independent evidence or rescore it for 0064. See [`docs/DATASET_AUDIT_0067.md`](DATASET_AUDIT_0067.md).
+
+## Additional source candidate screened in audit 0090
+
+- **ViVoice-34:** The Hugging Face card advertises CC BY 4.0 and shows a 381-row metadata/audio preview with speaker and province fields. Its Croissant metadata instead declares Apache-2.0 and says the combined package includes VoxVietnam (CC BY-NC 4.0), ViMD (CC BY-NC-ND 4.0), ViSEC, VietMed, custom recordings, and 500 synthetic speakers. The 29.5 GB package was not accessed. The conflicting license declarations, unclear file-level lineage/rights, and mixed human/web/TTS content mean this is not cleared for evaluation. See [audit 0090](DATASET_AUDIT_0090.md).
