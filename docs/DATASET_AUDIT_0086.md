@@ -10,7 +10,7 @@ Do newly surfaced conversational ASR datasets provide a sufficiently sized and d
 
 The current Hugging Face dataset card declares CC BY 4.0 and describes natural, non-scripted, manually transcribed conversation with regional Vietnamese variants. The viewer currently exposes 242 total rows across four languages, all in one `train` split. Its preview shows three Vietnamese entries (`viet_1.wav` through `viet_3.wav`), all labeled `multi-speaker`. This is materially narrower than the card's broad description: the currently visible Vietnamese sample is too small to support a meaningful WER/CER comparison, and a train-only release is not evidence of a held-out test protocol.
 
-The card describes 10–30 minute recordings and collection in Vietnam, but the visible preview does not provide stable speaker identities, source/session groups, a Vietnamese duration/inventory, or source-level recording provenance. The card asserts CC BY 4.0; this audit records that publisher-declared license but does not independently verify underlying contributor/source rights. The dataset is a lead for contacting the publisher, not a cleared evaluation set at its currently visible size. Ask for a full Vietnamese manifest, speaker/source grouping, release provenance, and confirmation that the published license covers all included recordings before considering use.
+The card describes 10–30 minute recordings and collection in Vietnam, but the visible preview does not provide stable speaker identities, source/session groups, a Vietnamese duration/inventory, or source-level recording provenance. A metadata-only request to the Hugging Face Dataset Viewer `rows` API (first 100 rows) returned HTTP 422 because its Parquet scan attempted 1,664,568,365 bytes, above the service's 300 MB limit. This confirms that the public viewer cannot currently establish the full Vietnamese row count without accessing the underlying shards; the three preview rows must not be mistaken for an exhaustive inventory. The card asserts CC BY 4.0; this audit records that publisher-declared license but does not independently verify underlying contributor/source rights. The dataset is a lead for contacting the publisher, not a cleared evaluation set. Ask for a full Vietnamese manifest, speaker/source grouping, release provenance, and confirmation that the published license covers all included recordings before considering use.
 
 ## OmniDistil
 
@@ -23,5 +23,6 @@ Neither lead is ready for candidate selection. Humyn is worth a metadata/provena
 ## Sources checked
 
 - Humyn Labs dataset card and viewer: https://huggingface.co/datasets/humyn-labs/Asian-High-Fidelity-ASR-Dataset
+- Hugging Face Dataset Viewer API (metadata-only query; currently fails the parquet scan limit): https://datasets-server.huggingface.co/rows?dataset=humyn-labs%2FAsian-High-Fidelity-ASR-Dataset&config=default&split=train&offset=0&length=100
 - OmniDistil dataset card and viewer: https://huggingface.co/datasets/ShiniChien/OmniDistil
 - Earlier Humyn metadata audit: [`DATASET_AUDIT_0083.md`](DATASET_AUDIT_0083.md)
