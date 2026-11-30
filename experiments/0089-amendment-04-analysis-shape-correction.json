@@ -1,0 +1,16 @@
+{
+  "amendment_id": "0089-amendment-04",
+  "date": "2026-11-30",
+  "status": "recorded_after_discovery_runs_before_scale_selection_and_confirmation_inference",
+  "finding": "After all five registered discovery-scale runs completed, the first analysis invocation stopped before writing any selection result because the aggregate point-estimate array had one fewer dimension than the paired-summary routine expected. The cluster bootstrap and scale selection did not execute, and the confirmation cohort has not been run.",
+  "change": "Correct the aggregate point-estimate input shape and pin the revised analysis script hash. This only aligns the aggregate totals with the existing vectorized paired-delta function; it does not change normalization, error counts, speaker-cluster resampling, 20,000 replicates, seed, confidence interval, WER guardrail, or tie-break rule.",
+  "failed_analysis_artifact": null,
+  "updated_analysis": {
+    "path": "scripts/analyze_ilme_0089.py",
+    "sha256": "818cb20cc34aee27e180b3e8ed7e1fb39d7c0b8adf5387d10337fb174c35d9da"
+  },
+  "cohort_status": {
+    "discovery": "all five registered scales completed on the selected 400-utterance/200-speaker cohort; outputs remain local",
+    "confirmation": "not opened for inference"
+  }
+}

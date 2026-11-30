@@ -97,7 +97,7 @@ def paired_summary(reference: list[dict], candidate: list[dict]) -> dict:
         wer, cer = deltas(counts[indices])
         wer_samples[start:stop] = wer
         cer_samples[start:stop] = cer
-    point_wer, point_cer = deltas(total[np.newaxis, :])
+    point_wer, point_cer = deltas(total[np.newaxis, np.newaxis, :])
 
     def ci(values: np.ndarray) -> list[float]:
         return [float(value * 100) for value in np.quantile(values, [0.025, 0.975])]

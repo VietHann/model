@@ -42,7 +42,7 @@
   },
   "implementation_code": {
     "selector": {"path": "scripts/prepare_ilme_0089.py", "sha256": "30846914459adeba853cbff1bf870ab2b7781392eaf6cdf03ad6c703a8396f60"},
-    "analysis": {"path": "scripts/analyze_ilme_0089.py", "sha256": "09bb37c820f4d44fda44440cf69d917fd7fc1c2f331a0cd0bbe5ffd31c342fe9"},
+    "analysis": {"path": "scripts/analyze_ilme_0089.py", "sha256": "818cb20cc34aee27e180b3e8ed7e1fb39d7c0b8adf5387d10337fb174c35d9da"},
     "inference_runner": {"path": "scripts/evaluate_pytorch_fleurs.py", "sha256": "d72b176563101ad5e9dd1bf22c213b3ea7f92395b8a01ee1e03560a7bd041b0a"},
     "decoder_wrapper": {"path": "vendor/gipformer/infer_pytorch.py", "sha256": "d7e96a31ec29ce91db6c9b6a9a762769c991b92811b5f8467cfc37b57a9da5ec"}
   },
@@ -57,7 +57,8 @@
   "amendments": [
     "experiments/0089-amendment-01-nonblank-ilme-correction.json",
     "experiments/0089-amendment-02-nonstudy-scale-zero-preflight.json",
-    "experiments/0089-amendment-03-correct-metadata-hash.json"
+    "experiments/0089-amendment-03-correct-metadata-hash.json",
+    "experiments/0089-amendment-04-analysis-shape-correction.json"
   ],
   "retention": "Keep audio, transcript-bearing manifests, references, hypotheses, and per-item outputs local under FLEURS CC-BY-4.0 attribution requirements. Publish protocol, selection/inference/analysis code, pinned hashes, and aggregate-only results."
 }
