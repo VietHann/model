@@ -1,0 +1,162 @@
+{
+  "analysis": "parameter-space geometry; no model inference or dataset data used",
+  "compared_tensor_names": 743,
+  "encoder_layers": {
+    "stack_0_layer_0": {
+      "aggregate_cosine_similarity": 0.9590181046901658,
+      "median_tensor_cosine_similarity": 0.9656051993370056,
+      "p10_tensor_cosine_similarity": 0.8978526592254639,
+      "parameter_count": 1029153,
+      "reference_to_parent_norm_ratio": 1.064384188674469,
+      "relative_l2_delta_to_parent": 0.3023016482433892,
+      "tensor_count": 44
+    },
+    "stack_0_layer_1": {
+      "aggregate_cosine_similarity": 0.9504312319779478,
+      "median_tensor_cosine_similarity": 0.968241810798645,
+      "p10_tensor_cosine_similarity": 0.8829495906829834,
+      "parameter_count": 1029153,
+      "reference_to_parent_norm_ratio": 1.1429882823584856,
+      "relative_l2_delta_to_parent": 0.36573035276298005,
+      "tensor_count": 44
+    }
+  },
+  "encoder_stacks": {
+    "0": {
+      "aggregate_cosine_similarity": 0.9567807967658628,
+      "median_tensor_cosine_similarity": 0.9664813280105591,
+      "p10_tensor_cosine_similarity": 0.8878834843635559,
+      "parameter_count": 2058306,
+      "reference_to_parent_norm_ratio": 1.0806755625866913,
+      "relative_l2_delta_to_parent": 0.31610191384722836,
+      "tensor_count": 88
+    },
+    "1": {
+      "aggregate_cosine_similarity": 0.9437628376196237,
+      "median_tensor_cosine_similarity": 0.9647715091705322,
+      "p10_tensor_cosine_similarity": 0.8892209529876709,
+      "parameter_count": 3825764,
+      "reference_to_parent_norm_ratio": 1.2881956446932157,
+      "relative_l2_delta_to_parent": 0.47743655590742895,
+      "tensor_count": 90
+    },
+    "2": {
+      "aggregate_cosine_similarity": 0.9344053638843278,
+      "median_tensor_cosine_similarity": 0.9585469961166382,
+      "p10_tensor_cosine_similarity": 0.881736695766449,
+      "parameter_count": 11664631,
+      "reference_to_parent_norm_ratio": 1.7083524420895506,
+      "relative_l2_delta_to_parent": 0.8519863237203886,
+      "tensor_count": 134
+    },
+    "3": {
+      "aggregate_cosine_similarity": 0.9365317843726322,
+      "median_tensor_cosine_similarity": 0.9634021520614624,
+      "p10_tensor_cosine_similarity": 0.9351763725280762,
+      "parameter_count": 30343052,
+      "reference_to_parent_norm_ratio": 1.5660742872425584,
+      "relative_l2_delta_to_parent": 0.720577532108458,
+      "tensor_count": 178
+    },
+    "4": {
+      "aggregate_cosine_similarity": 0.9370214258573616,
+      "median_tensor_cosine_similarity": 0.9528106451034546,
+      "p10_tensor_cosine_similarity": 0.8808763027191162,
+      "parameter_count": 11664631,
+      "reference_to_parent_norm_ratio": 1.0383378271583574,
+      "relative_l2_delta_to_parent": 0.3636699886666629,
+      "tensor_count": 134
+    },
+    "5": {
+      "aggregate_cosine_similarity": 0.8732547176818882,
+      "median_tensor_cosine_similarity": 0.9318075180053711,
+      "p10_tensor_cosine_similarity": 0.8578844666481018,
+      "parameter_count": 3825764,
+      "reference_to_parent_norm_ratio": 1.6348379730749818,
+      "relative_l2_delta_to_parent": 0.9041212600870877,
+      "tensor_count": 90
+    }
+  },
+  "excluded_parent_keys": [
+    "ctc_output.1.bias",
+    "ctc_output.1.weight"
+  ],
+  "interpretation_boundary": "Parameter similarity is descriptive only. It does not establish compatible function, accuracy, or benefit from checkpoint averaging/interpolation.",
+  "modules": {
+    "decoder": {
+      "aggregate_cosine_similarity": 0.8497579480570814,
+      "median_tensor_cosine_similarity": 0.7238469123840332,
+      "p10_tensor_cosine_similarity": 0.6228916049003601,
+      "parameter_count": 1028096,
+      "reference_to_parent_norm_ratio": 1.0516908927459898,
+      "relative_l2_delta_to_parent": 0.5645248832996815,
+      "tensor_count": 2
+    },
+    "encoder": {
+      "aggregate_cosine_similarity": 0.9216623185131928,
+      "median_tensor_cosine_similarity": 0.959452748298645,
+      "p10_tensor_cosine_similarity": 0.8805065751075745,
+      "parameter_count": 63382150,
+      "reference_to_parent_norm_ratio": 1.5073058968110562,
+      "relative_l2_delta_to_parent": 0.7025076308727087,
+      "tensor_count": 715
+    },
+    "encoder_embed": {
+      "aggregate_cosine_similarity": 0.9672610818654688,
+      "median_tensor_cosine_similarity": 0.9826366901397705,
+      "p10_tensor_cosine_similarity": 0.9607961773872375,
+      "parameter_count": 611953,
+      "reference_to_parent_norm_ratio": 1.0267934811527388,
+      "relative_l2_delta_to_parent": 0.260672411415827,
+      "tensor_count": 16
+    },
+    "joiner": {
+      "aggregate_cosine_similarity": 0.4378643899131154,
+      "median_tensor_cosine_similarity": 0.8375976085662842,
+      "p10_tensor_cosine_similarity": 0.632121741771698,
+      "parameter_count": 1551312,
+      "reference_to_parent_norm_ratio": 0.18120985121459973,
+      "relative_l2_delta_to_parent": 0.9349579286152679,
+      "tensor_count": 6
+    },
+    "simple_am_proj": {
+      "aggregate_cosine_similarity": 0.7170524604612788,
+      "median_tensor_cosine_similarity": 0.5789185762405396,
+      "p10_tensor_cosine_similarity": 0.45587602257728577,
+      "parameter_count": 1026000,
+      "reference_to_parent_norm_ratio": 1.2311162906997817,
+      "relative_l2_delta_to_parent": 0.8660816303939668,
+      "tensor_count": 2
+    },
+    "simple_lm_proj": {
+      "aggregate_cosine_similarity": 0.598188647284393,
+      "median_tensor_cosine_similarity": 0.21910244226455688,
+      "p10_tensor_cosine_similarity": -0.18341286480426788,
+      "parameter_count": 1026000,
+      "reference_to_parent_norm_ratio": 0.08062262495440196,
+      "relative_l2_delta_to_parent": 0.9539627507038945,
+      "tensor_count": 2
+    }
+  },
+  "overall": {
+    "aggregate_cosine_similarity": 0.579483351164369,
+    "median_tensor_cosine_similarity": 0.9596297740936279,
+    "p10_tensor_cosine_similarity": 0.8475279211997986,
+    "parameter_count": 68625511,
+    "reference_to_parent_norm_ratio": 0.842900491965014,
+    "relative_l2_delta_to_parent": 0.8564973063535462,
+    "tensor_count": 743
+  },
+  "parent_checkpoint": {
+    "path_basename": "model.pt",
+    "sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "tensor_count_including_unused_ctc": 745
+  },
+  "reference_checkpoint": {
+    "path_basename": "vietasr-e827-epoch-12-avg-8.pt",
+    "reference": "zzasdf/viet_iter3_pseudo_label",
+    "revision": "e827965a37aab92a4455566fac49c0e80a23afef",
+    "sha256": "b81cf36432463fed2b3615dfec955fa54f64eed45981729c35d8ccde98ddeef2",
+    "tensor_count": 743
+  }
+}
