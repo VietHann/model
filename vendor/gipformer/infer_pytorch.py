@@ -211,7 +211,11 @@ def main():
     import sentencepiece as spm
     import torch
     import torchaudio
-    from beam_search import greedy_search_batch, modified_beam_search
+    from pruned_transducer_stateless2.beam_search import (
+        fast_beam_search_one_best,
+        greedy_search_batch,
+        modified_beam_search,
+    )
     from torch.nn.utils.rnn import pad_sequence
     from train import add_model_arguments, get_model, get_params
 
@@ -536,13 +540,8 @@ def main():
     opts.mel_opts.high_freq = -400
     fbank = kaldifeat.Fbank(opts)
 
-    fast_beam_search_one_best = None
     decoding_graph = None
     if args.decoding_method == "fast_beam_search":
-        from pruned_transducer_stateless2.beam_search import (
-            fast_beam_search_one_best,
-        )
-
         decoding_graph = k2.trivial_graph(params.vocab_size - 1, device=device)
 
     # Transcribe each audio file
