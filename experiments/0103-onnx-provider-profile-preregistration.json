@@ -1,0 +1,38 @@
+{
+  "experiment": "0103",
+  "title": "ONNX CUDA/CPU node placement profile for Gipformer FP32 and INT8 graphs",
+  "status": "preregistered before profile collection",
+  "date_utc": "2026-11-30",
+  "question": "For the Gipformer 1.5 FP32 and INT8 encoder, decoder, and joiner graphs, which optimized ONNX Runtime nodes execute on CUDA vs CPU, and what host-side node durations does the profiler report?",
+  "scope": "Diagnostic only. Does not measure end-to-end ASR accuracy, use audio, or change runtime/model settings.",
+  "runtime": {
+    "profiler": "onnxruntime-gpu 1.28.0",
+    "cuda": "13.0",
+    "cudnn": "9.x",
+    "device": "Tesla T4, device_id 0",
+    "execution_provider_order": ["CUDAExecutionProvider", "CPUExecutionProvider"],
+    "relation_to_production_runtime": "The Sherpa bundle used for experiment 0102 reports ONNX Runtime 1.28.2+CUDA 13/cuDNN 9. Profile findings are diagnostic and may differ slightly across the 1.28.0 vs 1.28.2 patch versions."
+  },
+  "graphs": {
+    "encoder_fp32_sha256": "96b3c83c9c39afc4421f8fd2914d26b53ae837e56788a7bd5aece61580937c36",
+    "decoder_fp32_sha256": "ea584ee86d6f74191f934f8b950013adcb2c33483785aa8b1b44fff3a7b30069",
+    "joiner_fp32_sha256": "d146a1cff4a0060d7031e5eb91295773661bc52c356c952dd1e2759e60ffa94d",
+    "encoder_int8_sha256": "b528768939c7711a889be81a718ea7f2ee50d0d2d384d53f399e15b44bd9408c",
+    "decoder_int8_sha256": "e0a156b5454722a524230f9e35d5d928cfcdd3723437b418e5bd5e04f1c3a101",
+    "joiner_int8_sha256": "12636559d135315f002a1e1b477077d415e888477378db0fd450aee5b21ac551"
+  },
+  "inputs": {
+    "encoder": {"x": "float32 normal(0, 0.1), shape [1,100,80], seed 20261130", "x_lens": "int64 [100]"},
+    "decoder": {"y": "int64 [[0,0]]"},
+    "joiner": {"encoder_out": "float32 normal(0, 0.1), shape [1,512]", "decoder_out": "float32 normal(0, 0.1), shape [1,512]"},
+    "note": "Synthetic tensors only; no dataset audio or transcript is read."
+  },
+  "protocol": {
+    "graphs": ["encoder", "decoder", "joiner"],
+    "precisions": ["fp32", "int8"],
+    "warmup_runs_per_graph": 1,
+    "profiled_runs_per_graph": 10,
+    "profile_method": "Enable ONNX Runtime in-code profiling on each session. Summarize Node events by args.provider and op_name; save aggregate event counts, unique nodes, and durations only. Delete raw profile traces.",
+    "reporting": "Record provider partition counts and node durations for all six graphs, plus any session/provider warnings. Do not infer end-to-end latency solely from one-node synthetic calls."
+  }
+}
