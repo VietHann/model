@@ -223,6 +223,7 @@ def main():
         "  python infer_pytorch.py --audio data/audio1.wav\n"
         "  python infer_pytorch.py --audio data/audio1.wav --device cuda\n"
         "  python infer_pytorch.py --audio data/audio1.wav --version 1\n"
+        "  python infer_pytorch.py --audio data/audio1.wav --decoding-method fast_beam_search --ilme-scale 0.2\n"
         "  python infer_pytorch.py --audio data/audio1.wav --model-dir ./local/model\n"
         "  python infer_pytorch.py --audio f1.wav f2.wav\n",
     )
@@ -263,7 +264,7 @@ def main():
     parser.add_argument(
         "--decoding-method",
         type=str,
-        choices=["greedy_search", "modified_beam_search"],
+        choices=["greedy_search", "modified_beam_search", "fast_beam_search"],
         default="modified_beam_search",
         help="Decoding method (default: modified_beam_search)",
     )
@@ -272,6 +273,30 @@ def main():
         type=int,
         default=4,
         help="Beam size for modified_beam_search (default: 4)",
+    )
+    parser.add_argument(
+        "--ilme-scale",
+        type=float,
+        default=0.0,
+        help="Internal-LM subtraction scale for fast_beam_search only (default: 0; no correction)",
+    )
+    parser.add_argument(
+        "--fast-beam",
+        type=float,
+        default=20.0,
+        help="Search beam for fast_beam_search (default: 20)",
+    )
+    parser.add_argument(
+        "--max-contexts",
+        type=int,
+        default=8,
+        help="Maximum contexts per frame for fast_beam_search (default: 8)",
+    )
+    parser.add_argument(
+        "--max-states",
+        type=int,
+        default=64,
+        help="Maximum states per frame for fast_beam_search (default: 64)",
     )
     parser.add_argument(
         "--context-size",
@@ -288,6 +313,13 @@ def main():
 
     add_model_arguments(parser)
     args = parser.parse_args()
+
+    if args.ilme_scale != 0 and args.decoding_method != "fast_beam_search":
+        parser.error("--ilme-scale requires --decoding-method fast_beam_search")
+    if not math.isfinite(args.ilme_scale):
+        parser.error("--ilme-scale must be finite")
+    if args.decoding_method == "fast_beam_search" and min(args.fast_beam, args.max_contexts, args.max_states) <= 0:
+        parser.error("fast_beam_search requires positive --fast-beam, --max-contexts, and --max-states")
 
     # Build params (temporarily point GIT_DIR to icefall to avoid git warnings)
     old_git_dir = os.environ.get("GIT_DIR")
@@ -537,12 +569,28 @@ def main():
                     encoder_out=encoder_out,
                     encoder_out_lens=encoder_out_lens,
                 )
-            else:
+            elif args.decoding_method == "modified_beam_search":
                 hyp_tokens = modified_beam_search(
                     model=model,
                     encoder_out=encoder_out,
                     encoder_out_lens=encoder_out_lens,
                     beam=args.beam_size,
+                )
+            else:
+                from pruned_transducer_stateless2.beam_search import (
+                    fast_beam_search_one_best,
+                )
+
+                decoding_graph = k2.trivial_graph(params.vocab_size - 1, device=device)
+                hyp_tokens = fast_beam_search_one_best(
+                    model=model,
+                    decoding_graph=decoding_graph,
+                    encoder_out=encoder_out,
+                    encoder_out_lens=encoder_out_lens,
+                    beam=args.fast_beam,
+                    max_contexts=args.max_contexts,
+                    max_states=args.max_states,
+                    ilme_scale=args.ilme_scale,
                 )
 
             # Convert tokens to text

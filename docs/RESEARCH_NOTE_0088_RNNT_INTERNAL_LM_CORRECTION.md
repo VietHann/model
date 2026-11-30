@@ -30,6 +30,10 @@ If the API supports it, a small preregistered development sweep would need to:
 
 This is a research direction with a plausible implementation path, not an experimental result. The Icefall helper establishes that a zero-encoder ILM calculation exists in the local RNN-T runtime, but does not prove the wrapper's model-specific graph/vocabulary compatibility or accuracy benefit. Next code action should be a small decoder integration behind an explicit non-default flag, first checked for scale-zero parity and finite score behavior on a known public dev sample. Only after that should a preregistered scale sweep proceed, and it still needs an untouched speaker cohort; existing spent test splits remain excluded.
 
+## Wrapper integration status
+
+The vendored inference entry point now exposes `fast_beam_search` and an optional `--ilme-scale` (default `0`, so no ILM subtraction). It builds the same trivial decoding graph used by Icefall's pretrained RNN-T example, and forwards configurable fast-search beam/state/context limits to `fast_beam_search_one_best`. Existing greedy and modified-beam defaults remain unchanged. This is an implementation change only: it has not been run against a model/audio sample, and no score or parity claim is made. Before experimental use, verify import resolution under the documented inference setup, scale-zero decode behavior, and agreement of vocabulary/graph IDs; then preregister a scale sweep on eligible development and untouched-speaker data.
+
 ## References
 
 - Zhou, Zheng, Schlüter, and Ney. 2021. [On Language Model Integration for RNN Transducer based Speech Recognition](https://arxiv.org/abs/2110.06841).
