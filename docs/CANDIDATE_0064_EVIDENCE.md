@@ -18,6 +18,8 @@ Candidate 0064 changes only the 2,000-element `joiner.output_linear.bias`. It wa
 
 The patch is `artifacts/candidates/0064-joiner-output-bias.pt` (SHA-256 `8acbcd7da571eb66e6b7878e1ec41605936dd69fdb1611b09315c9b34205216a`). Applying it to the parent yields checkpoint SHA-256 `6e1ba9558a3ebc0552caae4ae3976272996925390b45bac9a107a723fb8d5aff`; the parent checkpoint SHA-256 is `7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2`.
 
+**Training-data provenance:** The upstream model card lists evaluation benchmarks but does not publish the training mixture or a split-level overlap audit. A separate fine-tuned derivative reports its own use of FLEURS/VietMed and some test-text overlap; that information cannot be attributed to the official base checkpoint. Treat pretraining overlap as unknown. See [provenance audit 0082](MODEL_PROVENANCE_AUDIT_0082.md) for the source review.
+
 To materialize the candidate checkpoint, first obtain the parent checkpoint under its upstream MIT terms, then run:
 
 ```bash
