@@ -1,0 +1,180 @@
+{
+  "experiment_id": "0089-ilme-fleurs-fresh-speaker-discovery-confirmation",
+  "phase": "discovery_complete",
+  "status": "no_nonzero_scale_passed_wer_guardrail",
+  "registered_protocol": "experiments/0089-preregistration-ilme-fleurs-fresh-speakers.json",
+  "amendments": [
+    "experiments/0089-amendment-01-nonblank-ilme-correction.json",
+    "experiments/0089-amendment-02-nonstudy-scale-zero-preflight.json",
+    "experiments/0089-amendment-03-correct-metadata-hash.json",
+    "experiments/0089-amendment-04-analysis-shape-correction.json",
+    "experiments/0089-amendment-05-bootstrap-axis-correction.json"
+  ],
+  "source": {
+    "dataset": "google/fleurs vi_vn train",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "license": "CC-BY-4.0",
+    "train_tsv_sha256": "c714df11001942e0d1b3a00c0928828b30beb2e6331786032f7bf75d8ff88563",
+    "audio_archive_bytes": 1607278457,
+    "audio_archive_sha256": "016a568afc1909cfaf9efb1a2fc2f1d3311e646d9b52d05dc2e84ac0c17c34ce"
+  },
+  "frozen_model": {
+    "checkpoint_sha256": "7315ea2e15addfe796e673f0b4c9c5200e80371c029524fcc52f96161620eee2",
+    "precision": "FP32",
+    "weight_patch": null
+  },
+  "decoding": {
+    "method": "fast_beam_search",
+    "beam": 20,
+    "max_contexts": 8,
+    "max_states": 64,
+    "ilme_scales": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ],
+    "normalization": "lowercase, punctuation stripped, whitespace collapsed; digits preserved",
+    "runtime": "GPU Tesla T4"
+  },
+  "selection": {
+    "eligible_speakers": 805,
+    "discovery": {
+      "speakers": 200,
+      "utterances": 400,
+      "manifest_sha256": "bcc888e1bdd4a1734ad53e61f87da32105dd5033becde4f70119d4e874c425b3"
+    },
+    "confirmation": {
+      "speakers": 200,
+      "utterances": 400,
+      "manifest_sha256": "ba8f9b6afee20dc298464fa0e3b60913b1662a84f18ff26ce43e6a4bc57d5ee3",
+      "status": "selected and materialized locally; inference not run"
+    },
+    "exclusion_manifest_count": 10
+  },
+  "analysis": {
+    "primary_metric": "CER delta, percentage points",
+    "paired_uncertainty": "speaker-cluster percentile bootstrap 95% CI",
+    "bootstrap_replicates": 20000,
+    "seed": 20261130,
+    "WER_guardrail_upper_CI_max_percentage_points": 0.1,
+    "selected_scale": 0.0,
+    "confirmation_inference": "not run because no nonzero scale qualified; scale 0 remains the registered fallback",
+    "scale_results": [
+      {
+        "scale": 0.0,
+        "WER": 0.09089301503094606,
+        "CER": 0.0665839205637412,
+        "WER_delta_percentage_points": 0.0,
+        "WER_delta_95pct_CI_percentage_points": [
+          0.0,
+          0.0
+        ],
+        "CER_delta_percentage_points": 0.0,
+        "CER_delta_95pct_CI_percentage_points": [
+          0.0,
+          0.0
+        ],
+        "eligible_by_WER_guardrail": true,
+        "utterances": 400,
+        "speaker_clusters": 200,
+        "run_sha256": "a87ad8269051989bfb9984ede62547f222c9c06920b40eee188e198367820e93"
+      },
+      {
+        "scale": 0.05,
+        "WER": 0.09151193633952255,
+        "CER": 0.06524263292761051,
+        "WER_delta_percentage_points": 0.06189213085764922,
+        "WER_delta_95pct_CI_percentage_points": [
+          -0.03709904055718392,
+          0.17787343429512423
+        ],
+        "CER_delta_percentage_points": -0.13412876361306864,
+        "CER_delta_95pct_CI_percentage_points": [
+          -0.2512374517305176,
+          -0.024734796775749752
+        ],
+        "eligible_by_WER_guardrail": false,
+        "utterances": 400,
+        "speaker_clusters": 200,
+        "run_sha256": "6922e28b561d523d66c7f33e733901c5880e751a773da72dd8bb4856ec809b3c"
+      },
+      {
+        "scale": 0.1,
+        "WER": 0.09204244031830239,
+        "CER": 0.06490230621396541,
+        "WER_delta_percentage_points": 0.11494252873563288,
+        "WER_delta_95pct_CI_percentage_points": [
+          0.0,
+          0.2400972810455747
+        ],
+        "CER_delta_percentage_points": -0.16816143497757896,
+        "CER_delta_95pct_CI_percentage_points": [
+          -0.30051746044413363,
+          -0.04226185447687066
+        ],
+        "eligible_by_WER_guardrail": false,
+        "utterances": 400,
+        "speaker_clusters": 200,
+        "run_sha256": "10673b692057c5de983905fd9363c41efd140229a6e9a35bfd5f99f617d89ca8"
+      },
+      {
+        "scale": 0.2,
+        "WER": 0.09540229885057472,
+        "CER": 0.06566303651505445,
+        "WER_delta_percentage_points": 0.45092838196286594,
+        "WER_delta_95pct_CI_percentage_points": [
+          0.2675631472547809,
+          0.6459753882761854
+        ],
+        "CER_delta_percentage_points": -0.09208840486867459,
+        "CER_delta_95pct_CI_percentage_points": [
+          -0.27767040110663843,
+          0.08396867363841656
+        ],
+        "eligible_by_WER_guardrail": false,
+        "utterances": 400,
+        "speaker_clusters": 200,
+        "run_sha256": "acad2a7d52cf8ff3e8ce55777761a4be9889420847e6f065b9fb81bb8de9d712"
+      },
+      {
+        "scale": 0.4,
+        "WER": 0.14129089301503095,
+        "CER": 0.10307895579756567,
+        "WER_delta_percentage_points": 5.039787798408489,
+        "WER_delta_95pct_CI_percentage_points": [
+          4.25966554337173,
+          5.860635929617224
+        ],
+        "CER_delta_percentage_points": 3.649503523382447,
+        "CER_delta_95pct_CI_percentage_points": [
+          3.0705693839412374,
+          4.254131766711225
+        ],
+        "eligible_by_WER_guardrail": false,
+        "utterances": 400,
+        "speaker_clusters": 200,
+        "run_sha256": "dbf357569b4ca9830f5117f29039464bde216cc5e70734d224d1ef6cd16ab6da"
+      }
+    ]
+  },
+  "implementation_hashes": {
+    "selector_sha256": "30846914459adeba853cbff1bf870ab2b7781392eaf6cdf03ad6c703a8396f60",
+    "analysis_sha256": "a4d2ecc123be1d63d03aedc9a7a5e9fd19f294205614b73ea63c8b3bf3fdc4e3",
+    "inference_runner_sha256": "d72b176563101ad5e9dd1bf22c213b3ea7f92395b8a01ee1e03560a7bd041b0a",
+    "decoder_wrapper_sha256": "d7e96a31ec29ce91db6c9b6a9a762769c991b92811b5f8467cfc37b57a9da5ec",
+    "icefall_revision": "380850824ac01049cedcc6cd667fdbc6fd372496"
+  },
+  "runtime": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "torchaudio": "2.11.0+cu130",
+    "cuda": "13.0",
+    "k2": "1.24.4.dev20261124+cuda13.0.torch2.11.0",
+    "kaldifeat": "1.25.5.dev20261130+cuda13.0.torch2.11.0",
+    "sentencepiece": "0.2.2",
+    "jiwer": "4.0.0"
+  },
+  "retention": "Aggregate-only results are recorded here. Transcript-bearing manifests, audio, references, hypotheses, per-item metrics and run JSON files remain local under /tmp/ilme0089-cohorts and /tmp/ilme0089-runs; no per-item content is published."
+}
