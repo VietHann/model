@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """Run the official PyTorch inference path on FLEURS vi_vn dev."""
-import argparse, csv, json, math, re, string, subprocess, sys, time
+import argparse, csv, hashlib, json, math, re, string, subprocess, sys, time
 from pathlib import Path
 
 from jiwer import cer, process_words
 
 def normalize(s):
     return re.sub(r"\s+", " ", s.lower().translate(str.maketrans("", "", string.punctuation + "“”‘’…–—"))).strip()
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with path.open('rb') as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 def main():
     p=argparse.ArgumentParser()
@@ -45,6 +52,8 @@ def main():
                 if len(r)>=7: entries.append({'speaker_id':r[0],'filename':r[1],'reference':r[2],'gender':r[6]})
     if a.limit: entries=entries[:a.limit]
     source=(Path(__file__).resolve().parents[1]/'vendor/gipformer/infer_pytorch.py').resolve()
+    model_checkpoint=(a.model_dir/'model.pt').resolve()
+    checkpoint_sha256=sha256_file(model_checkpoint)
     audio_root=(a.split_dir/'audio'/'dev').resolve()
     audio_paths=[str(Path(e['audio']).resolve()) if a.manifest else str(audio_root/e['filename']) for e in entries]
     argv=[sys.executable,str(source),'--model-dir',str(a.model_dir.resolve()),'--device','cuda','--decoding-method',a.decoding_method,'--beam-size',str(a.beam_size),'--icefall-dir',str(Path('runtime/icefall').resolve())]
@@ -81,7 +90,7 @@ def main():
         manifest_license='CC-BY-4.0'; dataset_label='google/fleurs vi_vn dev'; split_label='dev only; official test untouched'
     default_output=(Path('reports/fleurs-dev-pytorch-greedy-cuda.json') if a.decoding_method=='greedy_search' else Path('reports/fleurs-dev-pytorch-'+a.decoding_method+('-ilme-'+str(a.ilme_scale) if a.decoding_method=='fast_beam_search' else '')+'.json'))
     output_path=a.output or default_output
-    result={'dataset':dataset_label,'license':manifest_license,'split':split_label,'manifest':str(a.manifest) if a.manifest else None,'model_precision':'pytorch_fp32','weight_patch':str(a.joiner_bias_patch) if a.joiner_bias_patch else None,'device':'cuda (Tesla T4)','decoder':a.decoding_method,'beam_size':a.beam_size if a.decoding_method=='modified_beam_search' else None,'fast_beam':a.fast_beam if a.decoding_method=='fast_beam_search' else None,'max_contexts':a.max_contexts if a.decoding_method=='fast_beam_search' else None,'max_states':a.max_states if a.decoding_method=='fast_beam_search' else None,'ilme_scale':a.ilme_scale if a.decoding_method=='fast_beam_search' else None,'normalization':'lowercase, punctuation stripped, whitespace collapsed; digits preserved','word_unit_note':'Vietnamese whitespace-token WER approximates syllable error rate; CER also reported','examples':len(outputs),'WER':words.wer,'CER':cer(refs,hyps),'WER_raw':raw.wer,'CER_raw':cer([x['reference'] for x in outputs],[x['hypothesis'] for x in outputs]),'substitutions':words.substitutions,'deletions':words.deletions,'insertions':words.insertions,'audio_seconds':audio,'inference_seconds_end_to_end':infer,'RTF':infer/audio,'wall_seconds_including_model_setup':time.perf_counter()-started,'items':outputs}
+    result={'dataset':dataset_label,'license':manifest_license,'split':split_label,'manifest':str(a.manifest) if a.manifest else None,'model_precision':'pytorch_fp32','model_checkpoint':str(model_checkpoint),'model_checkpoint_sha256':checkpoint_sha256,'weight_patch':str(a.joiner_bias_patch) if a.joiner_bias_patch else None,'device':'cuda (Tesla T4)','decoder':a.decoding_method,'beam_size':a.beam_size if a.decoding_method=='modified_beam_search' else None,'fast_beam':a.fast_beam if a.decoding_method=='fast_beam_search' else None,'max_contexts':a.max_contexts if a.decoding_method=='fast_beam_search' else None,'max_states':a.max_states if a.decoding_method=='fast_beam_search' else None,'ilme_scale':a.ilme_scale if a.decoding_method=='fast_beam_search' else None,'normalization':'lowercase, punctuation stripped, whitespace collapsed; digits preserved','word_unit_note':'Vietnamese whitespace-token WER approximates syllable error rate; CER also reported','examples':len(outputs),'WER':words.wer,'CER':cer(refs,hyps),'WER_raw':raw.wer,'CER_raw':cer([x['reference'] for x in outputs],[x['hypothesis'] for x in outputs]),'substitutions':words.substitutions,'deletions':words.deletions,'insertions':words.insertions,'audio_seconds':audio,'inference_seconds_end_to_end':infer,'RTF':infer/audio,'wall_seconds_including_model_setup':time.perf_counter()-started,'items':outputs}
     output_path.parent.mkdir(parents=True,exist_ok=True); output_path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='items'},ensure_ascii=False,indent=2)); print(f"Saved {output_path}")
 if __name__=='__main__': main()
