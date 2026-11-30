@@ -34,6 +34,18 @@ This is a research direction with a plausible implementation path, not an experi
 
 The vendored inference entry point now exposes `fast_beam_search` and an optional `--ilme-scale` (default `0`, so no ILM subtraction). It builds the same trivial decoding graph used by Icefall's pretrained RNN-T example, and forwards configurable fast-search beam/state/context limits to `fast_beam_search_one_best`. Existing greedy and modified-beam defaults remain unchanged. This is an implementation change only: it has not been run against a model/audio sample, and no score or parity claim is made. Before experimental use, verify import resolution under the documented inference setup, scale-zero decode behavior, and agreement of vocabulary/graph IDs; then preregister a scale sweep on eligible development and untouched-speaker data.
 
+The PyTorch FLEURS runner also accepts `--decoding-method fast_beam_search` and forwards `--ilme-scale`, beam, context, and state limits. Its output records those settings and chooses a decoder-specific default report path, retaining the existing greedy report filename. Example command (not run):
+
+```bash
+python scripts/evaluate_pytorch_fleurs.py \
+  --decoding-method fast_beam_search \
+  --ilme-scale 0.2 \
+  --fast-beam 20 --max-contexts 8 --max-states 64 \
+  --output reports/fleurs-dev-pytorch-ilme-020.json
+```
+
+This runner defaults to the FLEURS dev split. It is suitable for implementation checks only; it does not by itself provide fresh or independent evidence, and spent evaluation splits must remain excluded from tuning.
+
 ## References
 
 - Zhou, Zheng, Schlüter, and Ney. 2021. [On Language Model Integration for RNN Transducer based Speech Recognition](https://arxiv.org/abs/2110.06841).
