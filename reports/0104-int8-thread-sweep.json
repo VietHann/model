@@ -1,0 +1,83 @@
+{
+  "experiment": "0104",
+  "preregistration": "experiments/0104-int8-cpu-thread-sweep-preregistration.json",
+  "dataset": {
+    "id": "google/fleurs",
+    "config": "vi_vn",
+    "split": "dev",
+    "rows": 361,
+    "speakers": 149,
+    "audio_seconds": 4299.54,
+    "tsv_sha256": "c9bc17cede9765b1c75cb7a608f7066cb6bb6f8245cc75d721a5217a5dffb414",
+    "archive_sha256": "8821a394c99069409b3ce7bb5cd14b10b709f2ee2fea16f42b4701e1cc9ef673",
+    "sorted_filename_list_sha256": "86265b7f3c25b5ebbd37ddc06038164bbeb86bc8f6df4d8a58838998053f4301",
+    "references_or_hypotheses_retained": false,
+    "accuracy_computed": false
+  },
+  "model_hashes_verified": true,
+  "runtime": {
+    "python": "3.13.16",
+    "sherpa_onnx": "2.0.3+cuda13.cudnn9.onnxruntime1.28.2",
+    "gpu": "Tesla T4",
+    "gpu_index": 0,
+    "driver": "580.178.04",
+    "provider": "cuda"
+  },
+  "protocol_order": [
+    4,
+    1,
+    8,
+    2,
+    2,
+    8,
+    1,
+    4
+  ],
+  "settings": {
+    "1": {
+      "items_per_arm": 722,
+      "total_audio_seconds_per_arm": 8599.08,
+      "mean_latency_seconds": 0.38781251784765525,
+      "median_latency_seconds": 0.3678038385005493,
+      "p90_latency_seconds": 0.5431718488995102,
+      "p95_latency_seconds": 0.6209616279005781,
+      "aggregate_rtf": 0.03256169705201104,
+      "median_item_rtf": 0.03291322436471303
+    },
+    "2": {
+      "items_per_arm": 722,
+      "total_audio_seconds_per_arm": 8599.08,
+      "mean_latency_seconds": 0.36648650715096037,
+      "median_latency_seconds": 0.3488999685005183,
+      "p90_latency_seconds": 0.5002597471999252,
+      "p95_latency_seconds": 0.5720261708993343,
+      "aggregate_rtf": 0.030771112510058447,
+      "median_item_rtf": 0.03125343517785672
+    },
+    "4": {
+      "items_per_arm": 722,
+      "total_audio_seconds_per_arm": 8599.08,
+      "mean_latency_seconds": 0.577125464441819,
+      "median_latency_seconds": 0.5508419309990131,
+      "p90_latency_seconds": 0.7646824201003255,
+      "p95_latency_seconds": 0.8379306148502109,
+      "aggregate_rtf": 0.0484568797274817,
+      "median_item_rtf": 0.04924574180377701
+    },
+    "8": {
+      "items_per_arm": 722,
+      "total_audio_seconds_per_arm": 8599.08,
+      "mean_latency_seconds": 1.225795346336572,
+      "median_latency_seconds": 1.187313221500517,
+      "p90_latency_seconds": 1.620446360400092,
+      "p95_latency_seconds": 1.7904977127506747,
+      "aggregate_rtf": 0.10292080548791326,
+      "median_item_rtf": 0.1057600842217194
+    }
+  },
+  "limitations": [
+    "Descriptive repeated latency on one Tesla T4 and one familiar public dev split.",
+    "Thread setting changes multiple CPU scheduling costs and does not isolate individual operators.",
+    "Hypotheses were discarded; no accuracy comparison or production recommendation is made."
+  ]
+}
